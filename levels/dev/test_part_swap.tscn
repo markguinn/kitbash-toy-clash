@@ -11,14 +11,12 @@
 [ext_resource type="PackedScene" uid="uid://bobgrurpfdnwv" path="res://player/player.tscn" id="6_6wryq"]
 [ext_resource type="Script" uid="uid://18fy30k87d84" path="res://player/player_input_source.gd" id="7_ou8iv"]
 [ext_resource type="PackedScene" uid="uid://cw2lmpuyqr3hv" path="res://common/standard_camera.tscn" id="8_7ban1"]
+[ext_resource type="PackedScene" uid="uid://teatdqhb44se" path="res://player/art/player-druid.gltf" id="12_2l3r3"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_cvtr7"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_2je5g"]
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hchdm"]
 albedo_color = Color(0.23392558, 0.23392543, 0.2339254, 1)
-albedo_texture = SubResource("PlaceholderTexture2D_2je5g")
 uv1_scale = Vector3(10, 10, 10)
 texture_filter = 2
 
@@ -125,7 +123,12 @@ shape = SubResource("SphereShape3D_iynve")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1530899743]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 100, 0)
+light_energy = 0.2
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.0
+light_specular = 0.0
 directional_shadow_mode = 0
+directional_shadow_fade_start = 0.75
 
 [node name="Player" parent="." unique_id=1653260376 instance=ExtResource("6_6wryq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
@@ -138,3 +141,14 @@ metadata/_custom_type_script = "uid://18fy30k87d84"
 transform = Transform3D(1, 0, 0, 0, 0.64278764, 0.76604444, 0, -0.76604444, 0.64278764, 0, 25, 27)
 v_offset = 0.0
 min_distance = 25.0
+
+[node name="blockbench_export" parent="." unique_id=1409416175 instance=ExtResource("12_2l3r3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.341988, 0.5, 10.087172)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=46414317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.030943, 9.635794, 18.758175)
+shadow_enabled = true
+omni_range = 33.47
+omni_attenuation = 0.286
+
+[editable path="blockbench_export"]
