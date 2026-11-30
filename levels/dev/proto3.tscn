@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://xfplf03kdq1b" path="res://levels/dev/proto_2.gd" id="1_kfpyw"]
 [ext_resource type="PackedScene" uid="uid://cw2lmpuyqr3hv" path="res://common/standard_camera.tscn" id="2_tc58u"]
+[ext_resource type="PackedScene" uid="uid://cbk6sv3o2diu5" path="res://player/player_prototype_temp.tscn" id="5_58p52"]
 [ext_resource type="MeshLibrary" uid="uid://65rebllnphay" path="res://common/building-blocks/gridmap_meshes.tres" id="6_58p52"]
 [ext_resource type="Texture2D" uid="uid://mg6lqudn1f05" path="res://common/vfx/pixelated/crt-effect.png" id="14_lbjwt"]
-[ext_resource type="PackedScene" uid="uid://bobgrurpfdnwv" path="res://player/player.tscn" id="15_t82rj"]
 [ext_resource type="Script" uid="uid://18fy30k87d84" path="res://player/player_input_source.gd" id="16_1akfh"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hchdm"]
@@ -48,9 +48,6 @@ texture_filter = 2
 [sub_resource type="PlaneMesh" id="PlaneMesh_iynve"]
 material = SubResource("StandardMaterial3D_hchdm")
 size = Vector2(100, 100)
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_pgw5k"]
-viewport_path = NodePath("HealthBar/the/health")
 
 [node name="PrototypeLevel" type="Node3D" unique_id=987540971]
 script = ExtResource("1_kfpyw")
@@ -98,16 +95,6 @@ shape = SubResource("WorldBoundaryShape3D_iynve")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=692776542]
 mesh = SubResource("PlaneMesh_iynve")
 
-[node name="Player" parent="." unique_id=1653260376 instance=ExtResource("15_t82rj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-
-[node name="the" parent="Player/HealthBar" parent_id_path=PackedInt32Array(1653260376, 2009962165) index="0" unique_id=596231710]
-texture = SubResource("ViewportTexture_pgw5k")
-
-[node name="PlayerInputSource" type="Node" parent="Player" unique_id=286436842]
-script = ExtResource("16_1akfh")
-metadata/_custom_type_script = "uid://18fy30k87d84"
-
 [node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=1720288672]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.179497, 12.828768, -4.7030315)
 omni_range = 42.736
@@ -135,5 +122,8 @@ data = {
 }
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
-[editable path="Player"]
-[editable path="Player/Body"]
+[node name="Player" parent="." unique_id=1653260376 instance=ExtResource("5_58p52")]
+
+[node name="PlayerInputSource" type="Node" parent="Player" unique_id=286436842]
+script = ExtResource("16_1akfh")
+metadata/_custom_type_script = "uid://18fy30k87d84"

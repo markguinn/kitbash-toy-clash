@@ -3,13 +3,13 @@
 [ext_resource type="Texture2D" uid="uid://mg6lqudn1f05" path="res://common/vfx/pixelated/crt-effect.png" id="1_2u2g5"]
 [ext_resource type="Script" uid="uid://d0o1anlkqfg33" path="res://levels/level.gd" id="1_d47gn"]
 [ext_resource type="Material" uid="uid://o3vkef848hpm" path="res://common/vfx/pixelated/pixelated-material.tres" id="1_pomcm"]
-[ext_resource type="PackedScene" uid="uid://bobgrurpfdnwv" path="res://player/player.tscn" id="1_sxqe5"]
 [ext_resource type="MeshLibrary" uid="uid://b27p3wokfin6l" path="res://levels/dev/proto-mesh-lib.tres" id="2_sxqe5"]
 [ext_resource type="PackedScene" uid="uid://cw2lmpuyqr3hv" path="res://common/standard_camera.tscn" id="2_umuyv"]
 [ext_resource type="PackedScene" uid="uid://bmepk0rhitnsc" path="res://enemies/small_enemy/small_enemy_spawner.tscn" id="4_pomcm"]
 [ext_resource type="PackedScene" uid="uid://b64kv0p1jxrdi" path="res://enemies/big_enemy/big_enemy_spawner.tscn" id="5_pomcm"]
 [ext_resource type="Script" uid="uid://18fy30k87d84" path="res://player/player_input_source.gd" id="6_uv483"]
 [ext_resource type="PackedScene" uid="uid://dnacs0frc57fw" path="res://enemies/big_enemy/big_enemy.tscn" id="8_k4cv0"]
+[ext_resource type="PackedScene" uid="uid://cbk6sv3o2diu5" path="res://player/player_prototype_temp.tscn" id="10_tfm85"]
 [ext_resource type="PackedScene" uid="uid://gtfpiwnhfods" path="res://enemies/small_enemy/small_enemy.tscn" id="10_umuyv"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_iynve"]
@@ -102,13 +102,6 @@ omni_range = 20.0
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=347613716]
 environment = SubResource("Environment_iynve")
 
-[node name="Player" parent="." unique_id=1653260376 instance=ExtResource("1_sxqe5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-
-[node name="PlayerInputSource" type="Node" parent="Player" unique_id=2144815098]
-script = ExtResource("6_uv483")
-metadata/_custom_type_script = "uid://18fy30k87d84"
-
 [node name="ConfirmContinue" type="ConfirmationDialog" parent="." unique_id=20908460 groups=["confirm_dlg"]]
 unique_name_in_owner = true
 process_mode = 3
@@ -128,3 +121,9 @@ enemy_types = Array[PackedScene]([ExtResource("8_k4cv0")])
 [node name="Spawner" parent="." unique_id=1330096657 instance=ExtResource("4_pomcm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.435489, 0, 22)
 enemy_types = Array[PackedScene]([ExtResource("10_umuyv")])
+
+[node name="Player2" parent="." unique_id=1653260376 instance=ExtResource("10_tfm85")]
+
+[node name="PlayerInputSource" type="Node" parent="Player2" unique_id=2144815098]
+script = ExtResource("6_uv483")
+metadata/_custom_type_script = "uid://18fy30k87d84"

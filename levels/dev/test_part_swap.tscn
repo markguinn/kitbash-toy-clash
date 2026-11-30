@@ -8,9 +8,9 @@
 [ext_resource type="PackedScene" uid="uid://v13awrp2jboj" path="res://player/generic_temp/temp_body_2.tscn" id="4_wm7q0"]
 [ext_resource type="PackedScene" uid="uid://qf3m6pmicxlt" path="res://player/generic_temp/temp_body_3.tscn" id="5_2l3r3"]
 [ext_resource type="PackedScene" uid="uid://bs2y64dw5rmag" path="res://enemies/robot/robot_tank.tscn" id="5_wm7q0"]
-[ext_resource type="PackedScene" uid="uid://bobgrurpfdnwv" path="res://player/player.tscn" id="6_6wryq"]
 [ext_resource type="Script" uid="uid://18fy30k87d84" path="res://player/player_input_source.gd" id="7_ou8iv"]
 [ext_resource type="PackedScene" uid="uid://cw2lmpuyqr3hv" path="res://common/standard_camera.tscn" id="8_7ban1"]
+[ext_resource type="PackedScene" uid="uid://cbk6sv3o2diu5" path="res://player/player_prototype_temp.tscn" id="11_6wryq"]
 [ext_resource type="PackedScene" uid="uid://teatdqhb44se" path="res://player/art/player-druid.gltf" id="12_2l3r3"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_cvtr7"]
@@ -130,10 +130,10 @@ light_specular = 0.0
 directional_shadow_mode = 0
 directional_shadow_fade_start = 0.75
 
-[node name="Player" parent="." unique_id=1653260376 instance=ExtResource("6_6wryq")]
+[node name="Player2" parent="." unique_id=1666131239 instance=ExtResource("11_6wryq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
 
-[node name="PlayerInputSource" type="Node" parent="Player" unique_id=1788749723]
+[node name="PlayerInputSource" type="Node" parent="Player2" unique_id=1788749723]
 script = ExtResource("7_ou8iv")
 metadata/_custom_type_script = "uid://18fy30k87d84"
 

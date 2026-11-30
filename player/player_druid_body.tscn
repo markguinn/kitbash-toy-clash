@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://dek0jdqb6y3tm"]
+
+[ext_resource type="PackedScene" uid="uid://teatdqhb44se" path="res://player/art/player-druid.gltf" id="1_fjcm1"]
+[ext_resource type="Script" uid="uid://db0pangcdjqgw" path="res://common/body_parts/body_part_container.gd" id="2_4afp4"]
+[ext_resource type="Script" uid="uid://0ksdxe4wfcij" path="res://common/body_parts/body_part.gd" id="3_w436l"]
+[ext_resource type="Script" uid="uid://c5gdsahklbswm" path="res://common/body_parts/ranged_attack_body_part.gd" id="4_4bgkc"]
+[ext_resource type="PackedScene" uid="uid://0iap8bwrf2kj" path="res://player/projectile.tscn" id="5_7ep3m"]
+[ext_resource type="Script" uid="uid://dwctbgtrj80mq" path="res://common/stat_block.gd" id="6_7ep3m"]
+
+[sub_resource type="Resource" id="Resource_7ep3m"]
+script = ExtResource("6_7ep3m")
+attack_cooldown = 300
+metadata/_custom_type_script = "uid://dwctbgtrj80mq"
+
+[sub_resource type="Resource" id="Resource_4s4fs"]
+script = ExtResource("6_7ep3m")
+move_speed = 8.0
+turn_speed = 0.5
+min_collider_height = 7.0
+metadata/_custom_type_script = "uid://dwctbgtrj80mq"
+
+[sub_resource type="Animation" id="Animation_4bgkc"]
+resource_name = "RESET"
+
+[sub_resource type="Animation" id="Animation_7ep3m"]
+resource_name = "attack"
+
+[sub_resource type="Animation" id="Animation_3f7r5"]
+resource_name = "dash"
+
+[sub_resource type="Animation" id="Animation_12ite"]
+resource_name = "idle"
+
+[sub_resource type="Animation" id="Animation_niwrr"]
+resource_name = "special"
+
+[sub_resource type="Animation" id="Animation_qmi08"]
+resource_name = "walk"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4s4fs"]
+_data = {
+&"RESET": SubResource("Animation_4bgkc"),
+&"attack": SubResource("Animation_7ep3m"),
+&"dash": SubResource("Animation_3f7r5"),
+&"idle": SubResource("Animation_12ite"),
+&"special": SubResource("Animation_niwrr"),
+&"walk": SubResource("Animation_qmi08")
+}
+
+[node name="Body" unique_id=690284133 instance=ExtResource("1_fjcm1")]
+script = ExtResource("2_4afp4")
+
+[node name="torso" parent="root" parent_id_path=PackedInt32Array(1507628989) index="0" unique_id=200547320]
+script = ExtResource("3_w436l")
+has_slots = Array[int]([0, 2, 3])
+can_occupy_slots = Array[int]([1])
+active_slot = 1
+
+[node name="arm_l" parent="root/torso" index="0" unique_id=2050346086]
+script = ExtResource("3_w436l")
+can_occupy_slots = Array[int]([2])
+active_slot = 2
+
+[node name="arm_r" parent="root/torso" index="1" unique_id=428811997 node_paths=PackedStringArray("fire_position")]
+script = ExtResource("4_4bgkc")
+projectile_speed = 100.0
+projectile_tpl = ExtResource("5_7ep3m")
+fire_delay = 0.001
+fire_position = NodePath("staff/ProjectileStart")
+can_occupy_slots = Array[int]([3])
+stats = SubResource("Resource_7ep3m")
+active_slot = 3
+
+[node name="ProjectileStart" type="Marker3D" parent="root/torso/arm_r/staff" parent_id_path=PackedInt32Array(1613670191) index="0" unique_id=1486053642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26350594, 0.2775097, 0)
+
+[node name="head" parent="root/torso" index="2" unique_id=1450881187]
+script = ExtResource("3_w436l")
+can_occupy_slots = Array[int]([0])
+
+[node name="legs" parent="root" parent_id_path=PackedInt32Array(1507628989) index="1" unique_id=285873777]
+script = ExtResource("3_w436l")
+can_occupy_slots = Array[int]([4])
+stats = SubResource("Resource_4s4fs")
+active_slot = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1" unique_id=2109590146]
+libraries/ = SubResource("AnimationLibrary_4s4fs")

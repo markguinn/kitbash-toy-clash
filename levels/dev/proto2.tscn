@@ -6,7 +6,6 @@
 [ext_resource type="Script" uid="uid://s2pnkfeasrbj" path="res://common/vfx/pixelated/palette_injector.gd" id="3_asdw4"]
 [ext_resource type="Texture2D" uid="uid://mg6lqudn1f05" path="res://common/vfx/pixelated/crt-effect.png" id="3_ckf24"]
 [ext_resource type="Texture2D" uid="uid://b28byf47axofp" path="res://common/alt-palettes/aap-64-8x.png" id="5_6lio0"]
-[ext_resource type="PackedScene" uid="uid://bobgrurpfdnwv" path="res://player/player.tscn" id="5_eaxg1"]
 [ext_resource type="PackedScene" uid="uid://dqvrj27ervih7" path="res://player/generic_temp/temp_body_1.tscn" id="5_g1bde"]
 [ext_resource type="PackedScene" uid="uid://v13awrp2jboj" path="res://player/generic_temp/temp_body_2.tscn" id="6_unxl6"]
 [ext_resource type="Texture2D" uid="uid://dwlxi55n0kapm" path="res://common/alt-palettes/brazilian-afternoon-8x.png" id="6_wx8kr"]
@@ -21,6 +20,7 @@
 [ext_resource type="Script" uid="uid://18fy30k87d84" path="res://player/player_input_source.gd" id="17_lrfq1"]
 [ext_resource type="PackedScene" uid="uid://cval3opchqdx4" path="res://enemies/robot/robot_spawner.tscn" id="20_sehbl"]
 [ext_resource type="PackedScene" uid="uid://6kthxvx2vud2" path="res://enemies/robot/basic_robot.tscn" id="22_q6py8"]
+[ext_resource type="PackedScene" uid="uid://cbk6sv3o2diu5" path="res://player/player_prototype_temp.tscn" id="22_qsqhj"]
 [ext_resource type="PackedScene" uid="uid://bs2y64dw5rmag" path="res://enemies/robot/robot_tank.tscn" id="23_q6py8"]
 [ext_resource type="PackedScene" uid="uid://bpyf0wel0ps62" path="res://enemies/robot/flamethrower_robot.tscn" id="23_qsqhj"]
 
@@ -62,9 +62,6 @@ texture_filter = 2
 [sub_resource type="PlaneMesh" id="PlaneMesh_iynve"]
 material = SubResource("StandardMaterial3D_hchdm")
 size = Vector2(100, 100)
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_q6py8"]
-viewport_path = NodePath("HealthBar/the/health")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_iynve"]
 radius = 3.649
@@ -127,16 +124,6 @@ shape = SubResource("WorldBoundaryShape3D_iynve")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=692776542]
 mesh = SubResource("PlaneMesh_iynve")
-
-[node name="Player" parent="." unique_id=1653260376 instance=ExtResource("5_eaxg1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-
-[node name="the" parent="Player/HealthBar" parent_id_path=PackedInt32Array(1653260376, 2009962165) index="0" unique_id=596231710]
-texture = SubResource("ViewportTexture_q6py8")
-
-[node name="PlayerInputSource" type="Node" parent="Player" unique_id=286436842]
-script = ExtResource("17_lrfq1")
-metadata/_custom_type_script = "uid://18fy30k87d84"
 
 [node name="Human" parent="." unique_id=1797291781 instance=ExtResource("5_g1bde")]
 transform = Transform3D(-0.999397, 0, 0.034723062, 0, 1, 0, -0.034723062, 0, -0.999397, 17.481916, 2.1892014, -19.838047)
@@ -240,14 +227,18 @@ enemy_type_weight = Array[int]([1, 4, 2])
 spawn_min_seconds = 4.0
 spawn_max_seconds = 5.0
 
+[node name="Player" parent="." unique_id=1653260376 instance=ExtResource("22_qsqhj")]
+
+[node name="PlayerInputSource" type="Node" parent="Player" unique_id=286436842]
+script = ExtResource("17_lrfq1")
+metadata/_custom_type_script = "uid://18fy30k87d84"
+
 [connection signal="body_entered" from="Human/Area3D2" to="." method="_on_human_body_entered"]
 [connection signal="body_entered" from="SwordArm/Area3D2" to="." method="_on_sword_arm_body_entered"]
 [connection signal="body_entered" from="Horse/Area3D" to="." method="_on_horse_body_entered"]
 [connection signal="body_entered" from="GunArm/Area3D" to="." method="_on_gun_arm_body_entered"]
 [connection signal="body_entered" from="BigAx/Area3D" to="." method="_on_ax_body_entered"]
 
-[editable path="Player"]
-[editable path="Player/Body"]
 [editable path="Human"]
 [editable path="SwordArm"]
 [editable path="Horse"]

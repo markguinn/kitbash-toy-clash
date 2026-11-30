@@ -14,9 +14,10 @@
 [ext_resource type="Texture2D" uid="uid://cyx72ioxi226b" path="res://common/alt-palettes/mojave20-8x.png" id="11_8p5el"]
 [ext_resource type="Texture2D" uid="uid://2p5wmbj6psti" path="res://common/alt-palettes/soft4-8x.png" id="12_pso0b"]
 [ext_resource type="Texture2D" uid="uid://mg6lqudn1f05" path="res://common/vfx/pixelated/crt-effect.png" id="13_60tka"]
-[ext_resource type="PackedScene" uid="uid://bobgrurpfdnwv" path="res://player/player.tscn" id="14_rltm1"]
 [ext_resource type="Script" uid="uid://18fy30k87d84" path="res://player/player_input_source.gd" id="17_onds3"]
+[ext_resource type="PackedScene" uid="uid://cbk6sv3o2diu5" path="res://player/player_prototype_temp.tscn" id="18_onds3"]
 [ext_resource type="PackedScene" uid="uid://4ucppy0pqgqo" path="res://player/temp_robot_player.tscn" id="19_3nfyy"]
+[ext_resource type="PackedScene" uid="uid://cd61n8wlni80b" path="res://player/player_druid.tscn" id="19_jjqii"]
 [ext_resource type="MeshLibrary" uid="uid://b27p3wokfin6l" path="res://levels/dev/proto-mesh-lib.tres" id="21_6ckf2"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hchdm"]
@@ -116,25 +117,6 @@ shape = SubResource("WorldBoundaryShape3D_iynve")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=692776542]
 mesh = SubResource("PlaneMesh_iynve")
 
-[node name="Player" parent="." unique_id=1653260376 instance=ExtResource("14_rltm1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-
-[node name="PlayerInputSource" type="Node" parent="Player" unique_id=2008149081]
-script = ExtResource("17_onds3")
-keyboard_wasd = false
-controller_2 = false
-metadata/_custom_type_script = "uid://18fy30k87d84"
-
-[node name="Player2" parent="." unique_id=1681601076 instance=ExtResource("14_rltm1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 9.750935)
-
-[node name="PlayerInputSource" type="Node" parent="Player2" unique_id=1271504789]
-script = ExtResource("17_onds3")
-keyboard_arrows = false
-keyboard_wasd = false
-controller_1 = false
-metadata/_custom_type_script = "uid://18fy30k87d84"
-
 [node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=1720288672]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.179497, 12.828768, -4.7030315)
 light_energy = 5.0
@@ -166,7 +148,26 @@ metadata/_editor_floor_ = Vector3(0, 0, 0)
 [node name="Player3" parent="." unique_id=1572645721 instance=ExtResource("19_3nfyy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.565413, 0, 0)
 
-[node name="PlayerInputSource" type="Node" parent="Player3" unique_id=943777504]
+[node name="PlayerInputSource" type="Node" parent="Player3" unique_id=1070543293]
+script = ExtResource("17_onds3")
+keyboard_arrows = false
+keyboard_wasd = false
+controller_2 = false
+metadata/_custom_type_script = "uid://18fy30k87d84"
+
+[node name="Player2" parent="." unique_id=1653260376 instance=ExtResource("18_onds3")]
+
+[node name="PlayerInputSource" type="Node" parent="Player2" unique_id=2008149081]
+script = ExtResource("17_onds3")
+keyboard_wasd = false
+controller_1 = false
+controller_2 = false
+metadata/_custom_type_script = "uid://18fy30k87d84"
+
+[node name="Player" parent="." unique_id=1799659930 instance=ExtResource("19_jjqii")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.329531, 0, 1.2707367)
+
+[node name="PlayerInputSource" type="Node" parent="Player" unique_id=943777504]
 script = ExtResource("17_onds3")
 keyboard_arrows = false
 controller_1 = false
