@@ -7,20 +7,95 @@
 [ext_resource type="PackedScene" uid="uid://0iap8bwrf2kj" path="res://player/projectile.tscn" id="5_7ep3m"]
 [ext_resource type="Script" uid="uid://dwctbgtrj80mq" path="res://common/stat_block.gd" id="6_7ep3m"]
 
-[sub_resource type="Resource" id="Resource_7ep3m"]
-script = ExtResource("6_7ep3m")
-attack_cooldown = 300
-metadata/_custom_type_script = "uid://dwctbgtrj80mq"
-
-[sub_resource type="Resource" id="Resource_4s4fs"]
-script = ExtResource("6_7ep3m")
-move_speed = 8.0
-turn_speed = 0.5
-min_collider_height = 7.0
-metadata/_custom_type_script = "uid://dwctbgtrj80mq"
-
 [sub_resource type="Animation" id="Animation_4bgkc"]
 resource_name = "RESET"
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("root/torso/arm_l/armature/Skeleton3D:upper_arm_bone_l")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.13811737, -0.42772153, -0.27424213, 0.8501583)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("root/torso/arm_l/armature/Skeleton3D:lower_arm_bone_l")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0.69048244, -0.39854458, -0.2218882, 0.5613928)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("root/torso/arm_l/armature/Skeleton3D:static_arm_bone_l")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0, 0, 0.70710677, 0.70710677)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("root/torso/arm_r/armature2/Skeleton3D:upper_arm_bone_r")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0.2018454, 0.56228477, 0.12165683, 0.7926499)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("root/torso/arm_r/armature2/Skeleton3D:lower_arm_bone_r")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0.1065418, 0.68606037, -0.17075297, 0.699152)
+tracks/5/type = "rotation_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("root/torso/arm_r/armature2/Skeleton3D:staff_bone")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, -0.08875591, 0.019277105, -0.25531563, 0.9625823)
+tracks/6/type = "rotation_3d"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("root/torso/arm_r/armature2/Skeleton3D:static_arm_bone_r")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, 1, 0, 0, -0.70710677, 0.70710677)
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("root/torso/head/head_mesh:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/8/type = "rotation_3d"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("root/torso/head/armature3/Skeleton3D:static_braid_bone_r")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+tracks/9/type = "rotation_3d"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("root/torso/head/armature4/Skeleton3D:static_braid_bone_l")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("root/torso/cloak/cloak_hood:rotation")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_7ep3m"]
 resource_name = "attack"
@@ -30,6 +105,96 @@ resource_name = "dash"
 
 [sub_resource type="Animation" id="Animation_12ite"]
 resource_name = "idle"
+length = 10.000008631356806
+loop_mode = 1
+step = 0.083333336
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("root/torso/arm_l/armature/Skeleton3D:upper_arm_bone_l")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.21366149, -0.6619308, -0.22053099, 0.68378544)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("root/torso/arm_l/armature/Skeleton3D:lower_arm_bone_l")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0.4658128, -0.25742358, -0.32346174, 0.78238356)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("root/torso/arm_l/armature/Skeleton3D:static_arm_bone_l")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0, 0, 0.70710677, 0.70710677)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("root/torso/arm_r/armature2/Skeleton3D:upper_arm_bone_r")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0.2018454, 0.56228477, 0.12165683, 0.7926499)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("root/torso/arm_r/armature2/Skeleton3D:lower_arm_bone_r")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0.1065418, 0.68606037, -0.17075297, 0.699152)
+tracks/5/type = "rotation_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("root/torso/arm_r/armature2/Skeleton3D:staff_bone")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, -0.08875591, 0.019277105, -0.25531563, 0.9625823)
+tracks/6/type = "rotation_3d"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("root/torso/arm_r/armature2/Skeleton3D:static_arm_bone_r")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, 1, 0, 0, -0.70710677, 0.70710677)
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("root/torso/head/head_mesh:rotation")
+tracks/7/interp = 2
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 3.75, 5, 6.6666665, 8, 9.166667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0.6423236, 0), Vector3(0, 0.6423236, 0), Vector3(-0.3880989, -0.45342228, -0.10384206), Vector3(-0.3880989, -0.45342228, -0.10384206)]
+}
+tracks/8/type = "rotation_3d"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("root/torso/head/armature3/Skeleton3D:static_braid_bone_r")
+tracks/8/interp = 2
+tracks/8/loop_wrap = true
+tracks/8/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 3.75, 1, 0, 0, 0, 1, 5, 1, 0.27755502, 0, 0, 0.96070975, 6.6666665, 1, 0.27755502, 0, 0, 0.96070975, 8, 1, -0.038603906, 0.02136123, -0.19169371, 0.9804626, 9.166667, 1, -0.038603906, 0.02136123, -0.19169371, 0.9804626)
+tracks/9/type = "rotation_3d"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("root/torso/head/armature4/Skeleton3D:static_braid_bone_l")
+tracks/9/interp = 2
+tracks/9/loop_wrap = true
+tracks/9/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 3.75, 1, 0, 0, 0, 1, 5, 1, -0.28386807, 0.35660616, 0.009917368, 0.89002955, 6.6666665, 1, -0.28386807, 0.35660616, 0.009917368, 0.89002955, 8, 1, -0.11314383, -0.31571797, -0.012255093, 0.9420034, 9.166667, 1, -0.11314383, -0.31571797, -0.012255093, 0.9420034)
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("root/torso/cloak/cloak_hood:rotation")
+tracks/10/interp = 2
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 4, 5.1666665, 6.8333335, 8.25, 9.166667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0.3211406, 0), Vector3(0, 0.3211406, 0), Vector3(0, -0.44680429, 0), Vector3(0, -0.44680429, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_niwrr"]
 resource_name = "special"
@@ -47,42 +212,84 @@ _data = {
 &"walk": SubResource("Animation_qmi08")
 }
 
+[sub_resource type="Resource" id="Resource_7ep3m"]
+script = ExtResource("6_7ep3m")
+attack_cooldown = 300
+metadata/_custom_type_script = "uid://dwctbgtrj80mq"
+
+[sub_resource type="Resource" id="Resource_4s4fs"]
+script = ExtResource("6_7ep3m")
+move_speed = 8.0
+turn_speed = 0.5
+min_collider_height = 7.0
+metadata/_custom_type_script = "uid://dwctbgtrj80mq"
+
 [node name="Body" unique_id=690284133 instance=ExtResource("1_fjcm1")]
 script = ExtResource("2_4afp4")
 
-[node name="torso" parent="root" parent_id_path=PackedInt32Array(1507628989) index="0" unique_id=200547320]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="0" unique_id=2109590146]
+libraries/ = SubResource("AnimationLibrary_4s4fs")
+
+[node name="torso" parent="root" parent_id_path=PackedInt32Array(80359819) index="0" unique_id=1341909378]
 script = ExtResource("3_w436l")
 has_slots = Array[int]([0, 2, 3])
 can_occupy_slots = Array[int]([1])
 active_slot = 1
 
-[node name="arm_l" parent="root/torso" index="0" unique_id=2050346086]
+[node name="arm_l" parent="root/torso" index="0" unique_id=1690912794]
 script = ExtResource("3_w436l")
 can_occupy_slots = Array[int]([2])
 active_slot = 2
 
-[node name="arm_r" parent="root/torso" index="1" unique_id=428811997 node_paths=PackedStringArray("fire_position")]
+[node name="Skeleton3D" parent="root/torso/arm_l/armature" parent_id_path=PackedInt32Array(1031238664) index="0" unique_id=983363589]
+bones/0/rotation = Quaternion(0.13811739, -0.4277216, -0.27424216, 0.8501584)
+bones/0/scale = Vector3(1, 0.9999998, 1)
+bones/1/position = Vector3(0.99999976, 1.3650839e-07, -3.676369e-09)
+bones/1/rotation = Quaternion(0.69048244, -0.3985446, -0.2218882, 0.5613928)
+bones/1/scale = Vector3(1.0000004, 1.0000002, 0.9999998)
+
+[node name="arm_r" parent="root/torso" index="1" unique_id=1731440232 node_paths=PackedStringArray("fire_position")]
 script = ExtResource("4_4bgkc")
-projectile_speed = 100.0
+projectile_speed = 40.0
 projectile_tpl = ExtResource("5_7ep3m")
 fire_delay = 0.001
-fire_position = NodePath("staff/ProjectileStart")
+fire_position = NodePath("armature2/Skeleton3D/staff/ProjectileStart")
 can_occupy_slots = Array[int]([3])
 stats = SubResource("Resource_7ep3m")
 active_slot = 3
 
-[node name="ProjectileStart" type="Marker3D" parent="root/torso/arm_r/staff" parent_id_path=PackedInt32Array(1613670191) index="0" unique_id=1486053642]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26350594, 0.2775097, 0)
+[node name="Skeleton3D" parent="root/torso/arm_r/armature2" parent_id_path=PackedInt32Array(68660094) index="0" unique_id=1388593437]
+bones/0/rotation = Quaternion(0.2018454, 0.56228477, 0.12165683, 0.7926499)
+bones/0/scale = Vector3(0.9999999, 1, 1)
+bones/1/position = Vector3(-1.0000001, -7.772278e-08, 6.6923334e-08)
+bones/1/rotation = Quaternion(0.1065418, 0.68606037, -0.17075297, 0.699152)
+bones/1/scale = Vector3(0.9999998, 0.9999999, 1.0000002)
+bones/2/position = Vector3(-0.875, 1.1851205e-07, 4.7942357e-09)
+bones/2/rotation = Quaternion(-0.08875591, 0.019277105, -0.25531563, 0.9625823)
+bones/2/scale = Vector3(1.0000001, 1.0000004, 1.0000001)
 
-[node name="head" parent="root/torso" index="2" unique_id=1450881187]
+[node name="ProjectileStart" type="Marker3D" parent="root/torso/arm_r/armature2/Skeleton3D/staff" parent_id_path=PackedInt32Array(1381609767) index="0" unique_id=1486053642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5744915, 1.079638, 1.2381856)
+
+[node name="head" parent="root/torso" index="2" unique_id=1387988373]
 script = ExtResource("3_w436l")
 can_occupy_slots = Array[int]([0])
 
-[node name="legs" parent="root" parent_id_path=PackedInt32Array(1507628989) index="1" unique_id=285873777]
+[node name="head_mesh" parent="root/torso/head" index="0" unique_id=1560813931]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0.3874998, 0)
+
+[node name="Skeleton3D" parent="root/torso/head/armature3" parent_id_path=PackedInt32Array(1175313951) index="0" unique_id=358936958]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0)
+bones/2/scale = Vector3(1, 0.99999994, 0.99999994)
+
+[node name="Skeleton3D" parent="root/torso/head/armature4" parent_id_path=PackedInt32Array(591301018) index="0" unique_id=1359430681]
+bones/2/scale = Vector3(1, 1, 0.99999994)
+
+[node name="cloak_hood" parent="root/torso/cloak" parent_id_path=PackedInt32Array(1201969755) index="0" unique_id=1194191898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3687501, 0)
+
+[node name="legs" parent="root" parent_id_path=PackedInt32Array(80359819) index="1" unique_id=1563991857]
 script = ExtResource("3_w436l")
 can_occupy_slots = Array[int]([4])
 stats = SubResource("Resource_4s4fs")
 active_slot = 4
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1" unique_id=2109590146]
-libraries/ = SubResource("AnimationLibrary_4s4fs")
