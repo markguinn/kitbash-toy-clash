@@ -7,6 +7,7 @@ extends BodyPart
 @export var fire_cooldown_during_special := 0.01
 @export var fire_position: Node3D
 @export var fire_angle_deg: float = 0.0
+@export var forecast_particles: CPUParticles3D
 
 var fire_after: float = 0.0
 var in_special: bool = false
@@ -21,6 +22,8 @@ func _ready() -> void:
 
 func _on_attack_start(_dir: Vector3) -> void:
 	Log.debug(self, "on attack start", fire_delay)
+	if forecast_particles:
+		forecast_particles.restart()
 	fire_after = fire_delay
 
 

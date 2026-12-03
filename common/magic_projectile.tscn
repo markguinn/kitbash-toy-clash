@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://bvkhp4wy6hlco"]
+
+[ext_resource type="PackedScene" uid="uid://b8moantpwhplj" path="res://common/projectile.tscn" id="1_nmnbi"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_nmnbi"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_mr4vc"]
+radius = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nmnbi"]
+shading_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.9607843, 0.83137256, 0.03137255, 1)
+emission_enabled = true
+emission = Color(0.9607843, 0.83137256, 0.03137255, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_iynve"]
+material = SubResource("StandardMaterial3D_nmnbi")
+radial_segments = 12
+rings = 8
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nmnbi"]
+direction = Vector3(0, 1, 0)
+initial_velocity_max = 2.0
+gravity = Vector3(0, -20, 0)
+color = Color(0.9607843, 0.83137256, 0.03137255, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3lso6"]
+transparency = 2
+alpha_scissor_threshold = 0.1
+alpha_antialiasing_mode = 0
+disable_specular_occlusion = true
+vertex_color_use_as_albedo = true
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_mr4vc"]
+material = SubResource("StandardMaterial3D_3lso6")
+size = Vector2(0.2, 0.2)
+
+[sub_resource type="Curve" id="Curve_vtyfv"]
+_data = [Vector2(0, 0.2), 0.0, 0.8000001, 0, 1, Vector2(1, 1), 0.8000001, 0.0, 1, 0]
+point_count = 2
+metadata/_snap_enabled = true
+
+[node name="Projectile" unique_id=195468553 instance=ExtResource("1_nmnbi")]
+collision_mask = 13
+contact_monitor = true
+max_contacts_reported = 1
+lifetime_ms = 3000
+rotate_with_motion = false
+explode_on_impact = true
+explosion_size = 2.0
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=1706406970]
+shape = SubResource("SphereShape3D_nmnbi")
+
+[node name="HitBox" parent="." index="1" unique_id=1313874618]
+damage = 10.0
+
+[node name="CollisionShape3D" parent="HitBox" index="0" unique_id=1394909299]
+shape = SubResource("SphereShape3D_mr4vc")
+
+[node name="Body" type="MeshInstance3D" parent="." index="2" unique_id=889865049]
+mesh = SubResource("SphereMesh_iynve")
+
+[node name="TrailParticles" type="GPUParticles3D" parent="." index="3" unique_id=984737704]
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_nmnbi")
+draw_pass_1 = SubResource("QuadMesh_mr4vc")
+
+[node name="ExplosionParticles" type="CPUParticles3D" parent="." index="4" unique_id=1331788511]
+cast_shadow = 0
+custom_aabb = AABB(-10, -10, -10, 20, 20, 100)
+gi_mode = 0
+emitting = false
+amount = 50
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.8
+randomness = 0.5
+lifetime_randomness = 0.5
+mesh = SubResource("QuadMesh_mr4vc")
+direction = Vector3(0, 1, 0)
+gravity = Vector3(0, -45, 0)
+initial_velocity_min = 16.0
+initial_velocity_max = 32.0
+angular_velocity_min = -360.0
+angular_velocity_max = 360.0
+damping_min = 10.0
+damping_max = 10.0
+angle_min = -15.0
+angle_max = 15.0
+scale_amount_min = 4.0
+scale_amount_max = 4.0
+scale_amount_curve = SubResource("Curve_vtyfv")
+color = Color(0.9607843, 0.83137256, 0.03137255, 1)

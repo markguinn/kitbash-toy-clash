@@ -6,6 +6,52 @@
 [sub_resource type="ViewportTexture" id="ViewportTexture_5yshj"]
 viewport_path = NodePath("HealthBar/the/health")
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yw30f"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qjkh3"]
+animation = &"attack"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_boad6"]
+animation = &"special"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rgyib"]
+animation = &"dash"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_g6k8r"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_yw30f"]
+filter_enabled = true
+filters = ["root/torso", "root/torso/arm_l/armature/Skeleton3D:lower_arm_bone_l", "root/torso/arm_l/armature/Skeleton3D:static_arm_bone_l", "root/torso/arm_l/armature/Skeleton3D:upper_arm_bone_l", "root/torso/arm_r/armature2/Skeleton3D/staff/ProjectileStart/ForecastParticles", "root/torso/arm_r/armature2/Skeleton3D:lower_arm_bone_r", "root/torso/arm_r/armature2/Skeleton3D:staff_bone", "root/torso/arm_r/armature2/Skeleton3D:static_arm_bone_r", "root/torso/arm_r/armature2/Skeleton3D:upper_arm_bone_r", "root/torso/left_arm", "root/torso/left_arm/left_arm2", "root/torso/right_arm", "root/torso/right_arm/right_arm2"]
+fadein_time = 0.1
+fadeout_time = 0.1
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_rgyib"]
+
+[sub_resource type="AnimationNodeBlend3" id="AnimationNodeBlend3_hg6s5"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_7mkx2"]
+graph_offset = Vector2(-286.28662, -113.69168)
+nodes/output/position = Vector2(1160, 20)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_g6k8r")
+nodes/Animation/position = Vector2(-310, 140)
+"nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_yw30f")
+"nodes/Animation 2/position" = Vector2(-130, 260)
+"nodes/Animation 3/node" = SubResource("AnimationNodeAnimation_qjkh3")
+"nodes/Animation 3/position" = Vector2(270, 260)
+nodes/moving/node = SubResource("AnimationNodeBlend2_rgyib")
+nodes/moving/position = Vector2(90, 110)
+nodes/attack/node = SubResource("AnimationNodeOneShot_yw30f")
+nodes/attack/position = Vector2(500, 80)
+"nodes/Animation 4/node" = SubResource("AnimationNodeAnimation_boad6")
+"nodes/Animation 4/position" = Vector2(690, 250)
+"nodes/Animation 5/node" = SubResource("AnimationNodeAnimation_rgyib")
+"nodes/Animation 5/position" = Vector2(700, -100)
+nodes/overrides/node = SubResource("AnimationNodeBlend3_hg6s5")
+nodes/overrides/position = Vector2(930, 10)
+node_connections = [&"output", 0, &"overrides", &"moving", 0, &"Animation", &"moving", 1, &"Animation 2", &"attack", 0, &"moving", &"attack", 1, &"Animation 3", &"overrides", 0, &"Animation 5", &"overrides", 1, &"attack", &"overrides", 2, &"Animation 4"]
+
 [node name="Player" unique_id=1653260376 instance=ExtResource("1_lhtrt")]
 
 [node name="the" parent="HealthBar" parent_id_path=PackedInt32Array(2009962165) index="0" unique_id=596231710]
@@ -13,7 +59,10 @@ texture = SubResource("ViewportTexture_5yshj")
 
 [node name="AnimationTree" parent="." index="6" unique_id=695912119]
 root_node = NodePath("../Body")
+tree_root = SubResource("AnimationNodeBlendTree_7mkx2")
 anim_player = NodePath("../Body/AnimationPlayer")
+parameters/moving/blend_amount = 0.0
+parameters/overrides/blend_amount = 0.0
 
 [node name="Body" parent="." index="9" unique_id=690284133 instance=ExtResource("2_5yshj")]
 
