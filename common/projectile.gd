@@ -11,6 +11,8 @@ extends RigidBody3D
 @export var explode_on_time := false
 ## how much should the hit box scale up during the explosion?
 @export var explosion_size := 10.0
+## how much screen shake should happen during an explosion
+@export var explosion_shake := VFX.QUAKE
 
 @export_group("optional overrides")
 ## will automatically discover $ExplosionParticles. this is for a manual override
@@ -65,7 +67,7 @@ func explode() -> void:
 		return
 	explosion_particles.restart()
 	explosion_particles.show.call_deferred()
-	VFX.shake(VFX.SHORT, VFX.QUAKE)
+	VFX.shake(VFX.SHORT, explosion_shake)
 	if body:
 		body.hide()
 	hit_box.scale = Vector3.ONE * explosion_size

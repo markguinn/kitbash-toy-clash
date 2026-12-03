@@ -16,13 +16,13 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_751em"]
 render_priority = 0
 shader = ExtResource("2_8ifw7")
-shader_parameter/size = Vector2(4, 3)
-shader_parameter/quantization_algorithm = 0
+shader_parameter/size = Vector2(2, 2)
+shader_parameter/quantization_algorithm = 3
 shader_parameter/palette_texture = ExtResource("3_11uis")
 shader_parameter/palette_size = Vector2(9, 9)
 shader_parameter/creases = false
 shader_parameter/crease_slope_tol = 0.1
-shader_parameter/outline = false
+shader_parameter/outline = true
 shader_parameter/use_closest_point_in_pixel = false
 shader_parameter/outline_color = Color(0, 0, 0, 1)
 shader_parameter/depth_threshold = 0.8
@@ -47,4 +47,6 @@ cast_shadow = 0
 extra_cull_margin = 16384.0
 mesh = SubResource("QuadMesh_yrna3")
 script = ExtResource("4_abyr3")
+quantization_algorithm = 3
+outlines = true
 palettes = Array[Texture2D]([ExtResource("3_11uis"), ExtResource("5_scaes"), ExtResource("6_2c8k4"), ExtResource("7_85wn3"), ExtResource("8_pyaou"), ExtResource("9_667hj"), ExtResource("10_h21ma"), ExtResource("11_521fm"), ExtResource("12_akryl")])

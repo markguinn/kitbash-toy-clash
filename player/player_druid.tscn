@@ -23,7 +23,7 @@ animation = &"idle"
 
 [sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_yw30f"]
 filter_enabled = true
-filters = ["root/torso", "root/torso/arm_l/armature/Skeleton3D:lower_arm_bone_l", "root/torso/arm_l/armature/Skeleton3D:static_arm_bone_l", "root/torso/arm_l/armature/Skeleton3D:upper_arm_bone_l", "root/torso/arm_r/armature2/Skeleton3D/staff/ProjectileStart/ForecastParticles", "root/torso/arm_r/armature2/Skeleton3D:lower_arm_bone_r", "root/torso/arm_r/armature2/Skeleton3D:staff_bone", "root/torso/arm_r/armature2/Skeleton3D:static_arm_bone_r", "root/torso/arm_r/armature2/Skeleton3D:upper_arm_bone_r", "root/torso/left_arm", "root/torso/left_arm/left_arm2", "root/torso/right_arm", "root/torso/right_arm/right_arm2"]
+filters = ["root/torso", "root/torso/arm_l/armature/Skeleton3D:lower_arm_bone_l", "root/torso/arm_l/armature/Skeleton3D:static_arm_bone_l", "root/torso/arm_l/armature/Skeleton3D:upper_arm_bone_l", "root/torso/arm_r/armature2/Skeleton3D/staff/ProjectileStart/ForecastParticles", "root/torso/arm_r/armature2/Skeleton3D:lower_arm_bone_r", "root/torso/arm_r/armature2/Skeleton3D:staff_bone", "root/torso/arm_r/armature2/Skeleton3D:static_arm_bone_r", "root/torso/arm_r/armature2/Skeleton3D:upper_arm_bone_r", "root/torso/left_arm", "root/torso/left_arm/left_arm2", "root/torso/right_arm", "root/torso/right_arm/right_arm2", "root/torso:rotation", "root/torso:scale"]
 fadein_time = 0.1
 fadeout_time = 0.1
 
@@ -65,5 +65,11 @@ parameters/moving/blend_amount = 0.0
 parameters/overrides/blend_amount = 0.0
 
 [node name="Body" parent="." index="9" unique_id=690284133 instance=ExtResource("2_5yshj")]
+
+[node name="head_mesh" parent="Body/root/torso/head" parent_id_path=PackedInt32Array(690284133, 801923099) index="0" unique_id=909190197]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.99999994, 0, 0, 0, 0.9999999, 0, 0.3874998, 0)
+
+[node name="cloak_hood" parent="Body/root/torso/cloak" parent_id_path=PackedInt32Array(690284133, 2081410661) index="0" unique_id=746624535]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0.3687501, 0)
 
 [editable path="Body"]
