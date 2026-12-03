@@ -19,7 +19,7 @@ size = Vector3(3.157074, 3.586975, 1)
 [node name="blockbench_export" unique_id=820212657 instance=ExtResource("1_6e3uf")]
 script = ExtResource("2_wy3wo")
 
-[node name="left_arm" parent="root/torso" parent_id_path=PackedInt32Array(186194084) index="2" unique_id=479957023 node_paths=PackedStringArray("extra_nodes")]
+[node name="left_arm" parent="root/torso" parent_id_path=PackedInt32Array(1436805287) index="2" unique_id=1852355914 node_paths=PackedStringArray("extra_nodes")]
 script = ExtResource("2_it5jm")
 can_occupy_slots = Array[int]([2])
 extra_tracks = Array[String](["root/torso"])
@@ -39,6 +39,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.078537, 0.082455635, 0)
 shape = SubResource("BoxShape3D_iynve")
 debug_color = Color(0.9309958, 0.23757973, 0.28869233, 1)
 
-[node name="right_arm" parent="root/torso" parent_id_path=PackedInt32Array(186194084) index="3" unique_id=816751645]
+[node name="right_arm" parent="root/torso" parent_id_path=PackedInt32Array(1436805287) index="3" unique_id=2099142373]
 script = ExtResource("2_mo3dw")
 can_occupy_slots = Array[int]([3])
