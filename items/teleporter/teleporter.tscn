@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dai37pik80w13"]
+
+[ext_resource type="Script" uid="uid://bmbm231jv5a85" path="res://items/teleporter/teleporter.gd" id="1_abueq"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_iynve"]
+radius = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shwpk"]
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.9137255, 0.24705882, 0.007843138, 1)
+metallic = 0.88
+metallic_specular = 0.8
+emission_enabled = true
+emission = Color(0.9137255, 0.24705882, 0.007843138, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_iynve"]
+material = SubResource("StandardMaterial3D_shwpk")
+top_radius = 1.0
+bottom_radius = 1.0
+height = 0.1
+radial_segments = 32
+rings = 1
+
+[node name="Teleporter" type="Area3D" unique_id=782563933]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_abueq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1117589953]
+shape = SubResource("SphereShape3D_iynve")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=123839462]
+mesh = SubResource("CylinderMesh_iynve")

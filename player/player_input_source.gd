@@ -6,8 +6,11 @@ extends InputSource
 @export var controller_1: bool = true
 @export var controller_2: bool = true
 
+@export var is_enabled: bool = true
 
 func _input(event: InputEvent) -> void:
+	if not is_enabled:
+		return
 	if (
 		(keyboard_arrows and event.is_action_pressed("k1_attack")) or 
 		(keyboard_wasd and event.is_action_pressed("k2_attack")) or
@@ -31,6 +34,8 @@ func _input(event: InputEvent) -> void:
 		dash.emit()
 
 func get_move_dir() -> Vector2:
+	if not is_enabled:
+		return Vector2.ZERO
 	var cam: Camera3D = get_viewport().get_camera_3d()
 	var dir: Vector2 = Vector2.ZERO
 	if keyboard_arrows:

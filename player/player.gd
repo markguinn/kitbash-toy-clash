@@ -1,5 +1,7 @@
 class_name Player extends CharacterBody3D
 
+const GRAVITY = 100.0
+
 var cur_dir := Vector3(0.0, 0.0, 1.0)
 var cur_cam := 0
 var target_rot: float
@@ -67,6 +69,7 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	var dir:= input_source.get_move_dir() if not is_dashing else Coords.vec3_to_vec2(cur_dir)
+	var prev_y_vel := velocity.y
 
 	if visibility_notifier:
 		visibility_notifier.position = Coords.vec2_to_vec3(dir * 5.0, 2.0)
@@ -102,9 +105,9 @@ func _physics_process(delta: float) -> void:
 			body_mesh.rotation.y = target_rot
 		cur_dir = Coords.angle_to_vec3(body_mesh.rotation.y)
 
+	velocity.y = prev_y_vel
 	if not is_on_floor():
-		Log.d_info(self, "dropping")
-		velocity.y = -10.0
+		velocity.y -= GRAVITY * delta
 
 	move_and_slide()
 

@@ -63,6 +63,15 @@ script = ExtResource("2_ouiyl")
 target_scene = "uid://1v3fh6jbs7qx"
 metadata/_custom_type_script = "uid://6arxcfsx130h"
 
+[node name="Proto3" type="Button" parent="VBoxContainer" unique_id=1740031930]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Level Playground"
+script = ExtResource("2_ouiyl")
+target_scene = "uid://du6k1r740y7ug"
+is_primary = true
+metadata/_custom_type_script = "uid://6arxcfsx130h"
+
 [node name="TestTwoPlayer" type="Button" parent="VBoxContainer" unique_id=1963234811]
 layout_mode = 2
 size_flags_horizontal = 4
@@ -77,7 +86,6 @@ size_flags_horizontal = 4
 text = "Druid Gym"
 script = ExtResource("2_ouiyl")
 target_scene = "uid://ctjamigafagl3"
-is_primary = true
 metadata/_custom_type_script = "uid://6arxcfsx130h"
 
 [node name="Proto2" type="Button" parent="VBoxContainer" unique_id=1726603703]
@@ -86,15 +94,6 @@ size_flags_horizontal = 4
 text = "Robot Gym"
 script = ExtResource("2_ouiyl")
 target_scene = "uid://dprhdayetcchx"
-metadata/_custom_type_script = "uid://6arxcfsx130h"
-
-[node name="Proto3" type="Button" parent="VBoxContainer" unique_id=1740031930]
-layout_mode = 2
-size_flags_horizontal = 4
-text = "Building Blocks Gridmap
-"
-script = ExtResource("2_ouiyl")
-target_scene = "uid://du6k1r740y7ug"
 metadata/_custom_type_script = "uid://6arxcfsx130h"
 
 [node name="Control2" type="Control" parent="VBoxContainer" unique_id=1088315750]

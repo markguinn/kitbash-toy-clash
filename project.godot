@@ -270,8 +270,10 @@ c2_start={
 [layer_names]
 
 3d_physics/layer_1="World"
+3d_physics/layer_2="Player"
 3d_physics/layer_3="Enemy Hurtbox"
 3d_physics/layer_4="Player Hurtbox"
+3d_physics/layer_5="Interactions"
 
 [physics]
 
