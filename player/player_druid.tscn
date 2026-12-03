@@ -3,13 +3,13 @@
 [ext_resource type="PackedScene" uid="uid://bobgrurpfdnwv" path="res://player/player_base.tscn" id="1_lhtrt"]
 [ext_resource type="PackedScene" uid="uid://dek0jdqb6y3tm" path="res://player/player_druid_body.tscn" id="2_5yshj"]
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_7mkx2"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_5yshj"]
 viewport_path = NodePath("HealthBar/the/health")
 
 [node name="Player" unique_id=1653260376 instance=ExtResource("1_lhtrt")]
 
 [node name="the" parent="HealthBar" parent_id_path=PackedInt32Array(2009962165) index="0" unique_id=596231710]
-texture = SubResource("ViewportTexture_7mkx2")
+texture = SubResource("ViewportTexture_5yshj")
 
 [node name="AnimationTree" parent="." index="6" unique_id=695912119]
 root_node = NodePath("../Body")
