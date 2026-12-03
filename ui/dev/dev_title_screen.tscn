@@ -55,10 +55,26 @@ horizontal_alignment = 1
 layout_mode = 2
 size_flags_vertical = 3
 
+[node name="TestPartSwap" type="Button" parent="VBoxContainer" unique_id=1530172771]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Part Swap Test"
+script = ExtResource("2_ouiyl")
+target_scene = "uid://1v3fh6jbs7qx"
+metadata/_custom_type_script = "uid://6arxcfsx130h"
+
+[node name="TestTwoPlayer" type="Button" parent="VBoxContainer" unique_id=1963234811]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Two Player Test"
+script = ExtResource("2_ouiyl")
+target_scene = "uid://4l2oj0s0ovap"
+metadata/_custom_type_script = "uid://6arxcfsx130h"
+
 [node name="Proto1" type="Button" parent="VBoxContainer" unique_id=716290262]
 layout_mode = 2
 size_flags_horizontal = 4
-text = "Prototype #1 - blobs"
+text = "Druid Gym"
 script = ExtResource("2_ouiyl")
 target_scene = "uid://ctjamigafagl3"
 is_primary = true
@@ -67,7 +83,7 @@ metadata/_custom_type_script = "uid://6arxcfsx130h"
 [node name="Proto2" type="Button" parent="VBoxContainer" unique_id=1726603703]
 layout_mode = 2
 size_flags_horizontal = 4
-text = "Prototype #2 - Robots"
+text = "Robot Gym"
 script = ExtResource("2_ouiyl")
 target_scene = "uid://dprhdayetcchx"
 metadata/_custom_type_script = "uid://6arxcfsx130h"
@@ -79,22 +95,6 @@ text = "Building Blocks Gridmap
 "
 script = ExtResource("2_ouiyl")
 target_scene = "uid://du6k1r740y7ug"
-metadata/_custom_type_script = "uid://6arxcfsx130h"
-
-[node name="TestTwoPlayer" type="Button" parent="VBoxContainer" unique_id=1963234811]
-layout_mode = 2
-size_flags_horizontal = 4
-text = "Two Player Test"
-script = ExtResource("2_ouiyl")
-target_scene = "uid://4l2oj0s0ovap"
-metadata/_custom_type_script = "uid://6arxcfsx130h"
-
-[node name="TestPartSwap" type="Button" parent="VBoxContainer" unique_id=1530172771]
-layout_mode = 2
-size_flags_horizontal = 4
-text = "Part Swap Test"
-script = ExtResource("2_ouiyl")
-target_scene = "uid://1v3fh6jbs7qx"
 metadata/_custom_type_script = "uid://6arxcfsx130h"
 
 [node name="Control2" type="Control" parent="VBoxContainer" unique_id=1088315750]

@@ -8,10 +8,10 @@
 [ext_resource type="PackedScene" uid="uid://v13awrp2jboj" path="res://player/generic_temp/temp_body_2.tscn" id="4_wm7q0"]
 [ext_resource type="PackedScene" uid="uid://qf3m6pmicxlt" path="res://player/generic_temp/temp_body_3.tscn" id="5_2l3r3"]
 [ext_resource type="PackedScene" uid="uid://bs2y64dw5rmag" path="res://enemies/robot/robot_tank.tscn" id="5_wm7q0"]
+[ext_resource type="PackedScene" uid="uid://dek0jdqb6y3tm" path="res://player/player_druid_body.tscn" id="6_2l3r3"]
 [ext_resource type="Script" uid="uid://18fy30k87d84" path="res://player/player_input_source.gd" id="7_ou8iv"]
 [ext_resource type="PackedScene" uid="uid://cw2lmpuyqr3hv" path="res://common/standard_camera.tscn" id="8_7ban1"]
 [ext_resource type="PackedScene" uid="uid://cbk6sv3o2diu5" path="res://player/player_prototype_temp.tscn" id="11_6wryq"]
-[ext_resource type="PackedScene" uid="uid://teatdqhb44se" path="res://player/art/player-druid.gltf" id="12_2l3r3"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_cvtr7"]
 
@@ -80,6 +80,19 @@ shape = SubResource("SphereShape3D_iynve")
 [node name="RobotEnemy" parent="SwapTrigger6" unique_id=531610995 instance=ExtResource("5_wm7q0")]
 process_mode = 4
 
+[node name="SwapTrigger7" type="Area3D" parent="." unique_id=7541495]
+process_mode = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, 0)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_d53yu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SwapTrigger7" unique_id=602642577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("SphereShape3D_iynve")
+
+[node name="Body" parent="SwapTrigger7" unique_id=690284133 instance=ExtResource("6_2l3r3")]
+
 [node name="SwapTrigger3" type="Area3D" parent="." unique_id=1674917650]
 process_mode = 1
 collision_layer = 0
@@ -142,13 +155,8 @@ transform = Transform3D(1, 0, 0, 0, 0.64278764, 0.76604444, 0, -0.76604444, 0.64
 v_offset = 0.0
 min_distance = 25.0
 
-[node name="blockbench_export" parent="." unique_id=1409416175 instance=ExtResource("12_2l3r3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.341988, 0.5, 10.087172)
-
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=46414317]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.030943, 9.635794, 18.758175)
 shadow_enabled = true
 omni_range = 33.47
 omni_attenuation = 0.286
-
-[editable path="blockbench_export"]
