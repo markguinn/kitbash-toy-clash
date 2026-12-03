@@ -3,7 +3,11 @@
 [ext_resource type="PackedScene" uid="uid://bobgrurpfdnwv" path="res://player/player_base.tscn" id="1_lhtrt"]
 [ext_resource type="PackedScene" uid="uid://dek0jdqb6y3tm" path="res://player/player_druid_body.tscn" id="2_5yshj"]
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_5yshj"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5yshj"]
+radius = 1.0
+height = 5.0
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_7mkx2"]
 viewport_path = NodePath("HealthBar/the/health")
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yw30f"]
@@ -32,7 +36,6 @@ fadeout_time = 0.1
 [sub_resource type="AnimationNodeBlend3" id="AnimationNodeBlend3_hg6s5"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_7mkx2"]
-graph_offset = Vector2(-286.28662, -113.69168)
 nodes/output/position = Vector2(1160, 20)
 nodes/Animation/node = SubResource("AnimationNodeAnimation_g6k8r")
 nodes/Animation/position = Vector2(-310, 140)
@@ -54,10 +57,14 @@ node_connections = [&"output", 0, &"overrides", &"moving", 0, &"Animation", &"mo
 
 [node name="Player" unique_id=1653260376 instance=ExtResource("1_lhtrt")]
 
+[node name="CollisionShape3D" parent="." index="0" unique_id=497236600]
+shape = SubResource("CapsuleShape3D_5yshj")
+
 [node name="the" parent="HealthBar" parent_id_path=PackedInt32Array(2009962165) index="0" unique_id=596231710]
-texture = SubResource("ViewportTexture_5yshj")
+texture = SubResource("ViewportTexture_7mkx2")
 
 [node name="AnimationTree" parent="." index="6" unique_id=695912119]
+active = false
 root_node = NodePath("../Body")
 tree_root = SubResource("AnimationNodeBlendTree_7mkx2")
 anim_player = NodePath("../Body/AnimationPlayer")
@@ -66,10 +73,7 @@ parameters/overrides/blend_amount = 0.0
 
 [node name="Body" parent="." index="9" unique_id=690284133 instance=ExtResource("2_5yshj")]
 
-[node name="head_mesh" parent="Body/root/torso/head" parent_id_path=PackedInt32Array(690284133, 801923099) index="0" unique_id=909190197]
-transform = Transform3D(0.9999999, 0, 0, 0, 0.99999994, 0, 0, 0, 0.9999999, 0, 0.3874998, 0)
-
-[node name="cloak_hood" parent="Body/root/torso/cloak" parent_id_path=PackedInt32Array(690284133, 2081410661) index="0" unique_id=746624535]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0.3687501, 0)
+[node name="torso" parent="Body/root" parent_id_path=PackedInt32Array(690284133, 1142539083) index="0" unique_id=1315987545]
+transform = Transform3D(1.0000001, 0, 0, 0, 0.99999994, 0, 0, 0, 1.0000001, 0, 3.313, 0)
 
 [editable path="Body"]

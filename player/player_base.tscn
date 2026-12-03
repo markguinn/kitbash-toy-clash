@@ -59,7 +59,7 @@ fadeout_time = 0.1
 [sub_resource type="AnimationNodeBlend3" id="AnimationNodeBlend3_hg6s5"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_yw30f"]
-graph_offset = Vector2(-286.28662, -113.69168)
+graph_offset = Vector2(163.95366, -88.73169)
 nodes/output/position = Vector2(1160, 20)
 nodes/Animation/node = SubResource("AnimationNodeAnimation_g6k8r")
 nodes/Animation/position = Vector2(-310, 140)
@@ -144,11 +144,11 @@ autostart = true
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=695912119]
 tree_root = SubResource("AnimationNodeBlendTree_yw30f")
 advance_expression_base_node = NodePath("..")
-parameters/moving/blend_amount = 1.0
+parameters/moving/blend_amount = 0.0
 parameters/attack/active = false
 parameters/attack/internal_active = false
 parameters/attack/request = 0
-parameters/overrides/blend_amount = -1.0
+parameters/overrides/blend_amount = 0.0
 
 [node name="SwapPartsDialog" parent="." unique_id=1465497708 instance=ExtResource("6_g6k8r")]
 visible = false

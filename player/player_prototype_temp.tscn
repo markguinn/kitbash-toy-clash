@@ -3,28 +3,52 @@
 [ext_resource type="PackedScene" uid="uid://bobgrurpfdnwv" path="res://player/player_base.tscn" id="1_q44k3"]
 [ext_resource type="PackedScene" uid="uid://dqvrj27ervih7" path="res://player/generic_temp/temp_body_1.tscn" id="2_yitex"]
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_udcsl"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_q44k3"]
 viewport_path = NodePath("HealthBar/the/health")
 
 [node name="Player" unique_id=1653260376 instance=ExtResource("1_q44k3")]
 
 [node name="the" parent="HealthBar" parent_id_path=PackedInt32Array(2009962165) index="0" unique_id=596231710]
-texture = SubResource("ViewportTexture_udcsl")
+texture = SubResource("ViewportTexture_q44k3")
 
 [node name="AnimationTree" parent="." index="6" unique_id=695912119]
+active = false
 root_node = NodePath("../Body")
 anim_player = NodePath("../Body/AnimationPlayer")
 
 [node name="Body" parent="." index="9" unique_id=1797291781 instance=ExtResource("2_yitex")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9495478, 0)
 
-[node name="root" parent="Body" index="0" unique_id=552882059]
-transform = Transform3D(1, 0, 0, 0, 0.8870108, -0.4617486, 0, 0.4617486, 0.8870108, 0, 0, 0)
+[node name="left_arm" parent="Body/root/torso" parent_id_path=PackedInt32Array(1797291781, 2025258538) index="2" unique_id=854217006]
+transform = Transform3D(0.050046705, 0.008549627, -0.99871033, -0.99874675, 0.0009642227, -0.050040275, 0.00053515343, 0.999963, 0.008587168, 0.9375, 1.3125, 0)
 
-[node name="left_arm" parent="Body/root/torso" parent_id_path=PackedInt32Array(1797291781, 1802255423) index="2" unique_id=1755657759]
-transform = Transform3D(-0.20906815, -0.056022726, -0.976295, 0.25882074, -0.9659254, 2.6673079e-06, -0.94302833, -0.25268483, 0.21644406, 0.9375, 0.0625, 0)
+[node name="left_arm2" parent="Body/root/torso/left_arm" index="2" unique_id=1373055613]
+transform = Transform3D(0.99996305, 0.0085977325, 0, -0.008597733, 0.999963, 0, 0, 0, 1, 0.875, 0, 0)
 
-[node name="right_arm" parent="Body/root/torso" parent_id_path=PackedInt32Array(1797291781, 1802255423) index="3" unique_id=1287031517]
-transform = Transform3D(0.13052611, 0.0864101, 0.98767215, -1.5042122e-07, -0.9961947, 0.087155744, 0.9914449, -0.011376249, -0.13002941, -0.9375, 0.0625, 0)
+[node name="right_arm" parent="Body/root/torso" parent_id_path=PackedInt32Array(1797291781, 2025258538) index="3" unique_id=902314346]
+transform = Transform3D(0.05006054, 4.1523172e-08, -0.99874616, 0.99874616, -4.365658e-08, 0.05006054, -4.1523172e-08, -1, -4.365658e-08, -0.9375, 1.3125, 0)
+
+[node name="right_arm2" parent="Body/root/torso/right_arm" index="1" unique_id=356707748]
+transform = Transform3D(0.999963, -0.0085977325, 0, 0.0085977325, 0.999963, 0, 0, 0, 1, -0.875, 0, 0)
+
+[node name="legs" parent="Body/root" parent_id_path=PackedInt32Array(1797291781, 1256348653) index="1" unique_id=211529723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.002880238, 0)
+
+[node name="left_leg" parent="Body/root/legs" index="0" unique_id=625815119]
+transform = Transform3D(1, 0, 0, 0, 0.99991685, 0.012896402, 0, -0.012896402, 0.99991685, 0.3125, 1.875, 0)
+
+[node name="left_shin" parent="Body/root/legs/left_leg" index="1" unique_id=1717145925]
+transform = Transform3D(1, 0, 0, 0, 0.9997089, -0.024127085, 0, 0.024127085, 0.9997089, 0, -0.8125, 0)
+
+[node name="left_foot" parent="Body/root/legs/left_leg/left_shin" index="1" unique_id=1258857506]
+transform = Transform3D(1, 0, 0, 0, 0.99991685, 0.012896402, 0, -0.012896402, 0.99991685, 0, -0.9375, 0)
+
+[node name="right_leg" parent="Body/root/legs" index="1" unique_id=1452634160]
+transform = Transform3D(1, 0, 0, 0, 0.99991685, 0.012896402, 0, -0.012896402, 0.99991685, -0.3125, 1.875, 0)
+
+[node name="right_shin" parent="Body/root/legs/right_leg" index="1" unique_id=1769552314]
+transform = Transform3D(1, 0, 0, 0, 0.9997089, -0.024127085, 0, 0.024127085, 0.9997089, 0, -0.8125, 0)
+
+[node name="right_foot" parent="Body/root/legs/right_leg/right_shin" index="1" unique_id=2033244283]
+transform = Transform3D(1, 0, 0, 0, 0.9999168, 0.012896401, 0, -0.012896401, 0.9999168, 0, -0.9375, 0)
 
 [editable path="Body"]

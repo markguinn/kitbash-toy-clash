@@ -41,18 +41,19 @@ metadata/_custom_type_script = "uid://dwctbgtrj80mq"
 [node name="blockbench_export" unique_id=1797291781 instance=ExtResource("1_fug3q")]
 script = ExtResource("2_33150")
 
-[node name="torso" parent="root" parent_id_path=PackedInt32Array(1164343148) index="0" unique_id=2100511907]
+[node name="torso" parent="root" parent_id_path=PackedInt32Array(1256348653) index="0" unique_id=2025258538]
 script = ExtResource("3_rlt0s")
 has_slots = Array[int]([0, 2, 3])
 can_occupy_slots = Array[int]([1])
 stats = SubResource("Resource_gjhtx")
 
-[node name="head" parent="root/torso" index="1" unique_id=1484843447]
+[node name="head" parent="root/torso" index="1" unique_id=1841224565]
 script = ExtResource("3_rlt0s")
 can_occupy_slots = Array[int]([0])
 stats = SubResource("Resource_vs8el")
 
-[node name="left_arm" parent="root/torso" index="2" unique_id=803233479]
+[node name="left_arm" parent="root/torso" index="2" unique_id=854217006]
+transform = Transform3D(0.33791703, 0.2562658, -0.90561575, -0.75466835, -0.50119185, -0.42341757, -0.5623947, 0.82651955, 0.024034418, 0.9375, 1.3125, 0)
 script = ExtResource("4_nflsb")
 can_occupy_slots = Array[int]([2])
 extra_tracks = Array[String](["root/torso"])
@@ -70,13 +71,38 @@ metadata/_custom_type_script = "uid://bb7mqdux6xdrk"
 shape = SubResource("CapsuleShape3D_iynve")
 debug_color = Color(0.99215686, 0.039215688, 0.23137255, 1)
 
-[node name="right_arm" parent="root/torso" index="3" unique_id=1949786288]
+[node name="left_arm2" parent="root/torso/left_arm" index="2" unique_id=1373055613]
+transform = Transform3D(0.2148282, -0.9758628, -0.039250016, 0.9296154, 0.21663833, -0.29813272, 0.2994397, 0.027559895, 0.9537171, 0.875, 0, 0)
+
+[node name="right_arm" parent="root/torso" index="3" unique_id=902314346]
+transform = Transform3D(0.15419376, -0.14406171, 0.9774817, 0.9424976, -0.2754531, -0.18927157, 0.29651716, 0.9504587, 0.09330468, -0.9375, 1.3125, 0)
 script = ExtResource("3_rlt0s")
 can_occupy_slots = Array[int]([3])
 extra_tracks = Array[String](["root/torso"])
 stats = SubResource("Resource_k5sop")
 
-[node name="legs" parent="root" parent_id_path=PackedInt32Array(1164343148) index="1" unique_id=1109858301]
+[node name="right_arm2" parent="root/torso/right_arm" index="1" unique_id=356707748]
+transform = Transform3D(0.49817714, 0.86707526, 0, -0.86707526, 0.49817714, 0, 0, 0, 1, -0.875, 0, 0)
+
+[node name="legs" parent="root" parent_id_path=PackedInt32Array(1256348653) index="1" unique_id=211529723]
 script = ExtResource("3_rlt0s")
 can_occupy_slots = Array[int]([4])
 stats = SubResource("Resource_wd0vf")
+
+[node name="left_leg" parent="root/legs" index="0" unique_id=625815119]
+transform = Transform3D(1, 0, 0, 0, 0.9860878, 0.1662253, 0, -0.1662253, 0.9860878, 0.3125, 1.875, 0)
+
+[node name="left_shin" parent="root/legs/left_leg" index="1" unique_id=1717145925]
+transform = Transform3D(1, 0, 0, 0, 0.88826096, -0.45933917, 0, 0.45933917, 0.88826096, 0, -0.8125, 0)
+
+[node name="left_foot" parent="root/legs/left_leg/left_shin" index="1" unique_id=1258857506]
+transform = Transform3D(1, 0, 0, 0, 0.9472677, -0.3204433, 0, 0.3204433, 0.9472677, 0, -0.9375, 0)
+
+[node name="right_leg" parent="root/legs" index="1" unique_id=1452634160]
+transform = Transform3D(1, 0, 0, 0, 0.9305244, 0.3662299, 0, -0.3662299, 0.9305244, -0.3125, 1.875, 0)
+
+[node name="right_shin" parent="root/legs/right_leg" index="1" unique_id=1769552314]
+transform = Transform3D(1, 0, 0, 0, 0.8456445, -0.5337466, 0, 0.5337466, 0.8456445, 0, -0.8125, 0)
+
+[node name="right_foot" parent="root/legs/right_leg/right_shin" index="1" unique_id=2033244283]
+transform = Transform3D(1, 0, 0, 0, 0.97968453, -0.20054471, 0, 0.20054471, 0.97968453, 0, -0.9375, 0)
