@@ -103,6 +103,7 @@ func _physics_process(delta: float) -> void:
 		cur_dir = Coords.angle_to_vec3(body_mesh.rotation.y)
 
 	if not is_on_floor():
+		Log.d_info(self, "dropping")
 		velocity.y = -10.0
 
 	move_and_slide()

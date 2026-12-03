@@ -7,7 +7,7 @@
 radius = 1.0
 height = 5.0
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_7mkx2"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_5yshj"]
 viewport_path = NodePath("HealthBar/the/health")
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yw30f"]
@@ -61,15 +61,13 @@ node_connections = [&"output", 0, &"overrides", &"moving", 0, &"Animation", &"mo
 shape = SubResource("CapsuleShape3D_5yshj")
 
 [node name="the" parent="HealthBar" parent_id_path=PackedInt32Array(2009962165) index="0" unique_id=596231710]
-texture = SubResource("ViewportTexture_7mkx2")
+texture = SubResource("ViewportTexture_5yshj")
 
 [node name="AnimationTree" parent="." index="6" unique_id=695912119]
 active = false
 root_node = NodePath("../Body")
 tree_root = SubResource("AnimationNodeBlendTree_7mkx2")
 anim_player = NodePath("../Body/AnimationPlayer")
-parameters/moving/blend_amount = 0.0
-parameters/overrides/blend_amount = 0.0
 
 [node name="Body" parent="." index="9" unique_id=690284133 instance=ExtResource("2_5yshj")]
 

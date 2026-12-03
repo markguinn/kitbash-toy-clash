@@ -127,7 +127,7 @@ func measure(op_name: String, op_tag: StringName, warn_threshold = 1000) -> void
 func log_measurement(op_name: String, op_tag: String, ms: int, warn_threshold = 1000) -> void:
 	var format: String = Game.config.get_value("log_format", "PERF", "")
 	if format:
-		print_rich(format % [Now.msec, op_name, op_tag, ms])
+		print_rich(format % [Time.get_ticks_msec(), op_name, op_tag, ms])
 	if ms > warn_threshold:
 		warn("SLOW", op_name, op_tag, ":", ms, ">", warn_threshold)
 

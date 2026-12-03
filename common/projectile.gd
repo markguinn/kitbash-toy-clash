@@ -53,7 +53,7 @@ func _process(_delta: float) -> void:
 
 
 func start_clock() -> void:
-	created_at = Time.get_ticks_msec()
+	created_at = Now.msec
 
 
 func explode() -> void:

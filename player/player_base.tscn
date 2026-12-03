@@ -82,7 +82,6 @@ node_connections = [&"output", 0, &"overrides", &"moving", 0, &"Animation", &"mo
 [node name="Player" type="CharacterBody3D" unique_id=1653260376 groups=["player"]]
 collision_layer = 2
 collision_mask = 3
-motion_mode = 1
 script = ExtResource("1_nvxhs")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=497236600]

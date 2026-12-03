@@ -39,7 +39,24 @@ import_script/path=""
 materials/extract=2
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"block-trim": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://common/building-blocks/block-trim.tres",
+"use_external/path": "uid://dj26yowwev888"
+}
+},
+"nodes": {
+"PATH:handrail": {
+"generate/physics": true,
+"physics/shape_type": 3
+},
+"PATH:handrail_001": {
+"import/skip_import": true
+}
+}
+}
 fbx/importer=0
 fbx/allow_geometry_helper_nodes=false
 fbx/embedded_image_handling=1

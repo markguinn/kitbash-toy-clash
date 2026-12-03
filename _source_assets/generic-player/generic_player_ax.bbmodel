@@ -4937,8 +4937,8 @@
       "shade": true,
       "mirror_uv": false,
       "autouv": 0,
-      "isOpen": true,
-      "primary_selected": false
+      "isOpen": false,
+      "primary_selected": true
     },
     {
       "name": "legs",
@@ -4960,8 +4960,8 @@
       "shade": true,
       "mirror_uv": false,
       "autouv": 0,
-      "isOpen": true,
-      "primary_selected": true
+      "isOpen": false,
+      "primary_selected": false
     },
     {
       "name": "left_leg",
@@ -5167,7 +5167,7 @@
       "shade": true,
       "mirror_uv": false,
       "autouv": 0,
-      "isOpen": true,
+      "isOpen": false,
       "primary_selected": false
     },
     {
@@ -5201,7 +5201,7 @@
       "children": [
         {
           "uuid": "989344b2-1760-b6d8-5dab-a8a3236afc8b",
-          "isOpen": true,
+          "isOpen": false,
           "children": [
             "71447400-26e0-8e27-d3d9-addda3bcbcd6",
             {
@@ -5223,7 +5223,7 @@
             },
             {
               "uuid": "74ea0f8c-e983-37c6-b473-114b6ac6f382",
-              "isOpen": true,
+              "isOpen": false,
               "children": [
                 {
                   "uuid": "5549a5bb-7899-ea4c-2dd1-80fd80cb1fe2",
@@ -5242,7 +5242,7 @@
         },
         {
           "uuid": "8dab6f0b-c8cc-d47e-22fd-17f12f0f61bd",
-          "isOpen": true,
+          "isOpen": false,
           "children": [
             {
               "uuid": "5cadb5fa-4802-4c06-06ab-6c0fe2b66b18",
