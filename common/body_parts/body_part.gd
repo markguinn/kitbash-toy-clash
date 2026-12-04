@@ -241,6 +241,7 @@ func _do_replacement(
 	cloned_part.active_slot = active_slot
 	# TODO: this probably won't hold up. We'll probably need some ways to override it
 	cloned_part.position = dest_part.position
+	cloned_part.rotation = Vector3.ZERO
 	Log.debug(self, "adding main cloned part at", cloned_part.position, cloned_part.global_position)
 
 	# restore the parts that we want to keep (e.g. arms on the torso)
@@ -320,6 +321,8 @@ func _do_replacement(
 				if add:
 					Log.debug(self, "Animation", anim_name, "adding track", i, "for src", nps, np.get_concatenated_subnames())
 					src_anim.copy_track(i, dest_anim)
+					if !is_equal_approx(src_anim.length, dest_anim.length):
+						_stretch_track(dest_anim, dest_anim.get_track_count() - 1, src_anim.length)
 					if attack_oneshot and src_part.stats.attack_cooldown > 0:
 						attack_oneshot.set_filter_path(np, true)
 						Log.debug(self, "Animation", anim_name, "filtering attack track", i, "for src", nps)
@@ -331,3 +334,12 @@ func _do_replacement(
 					#	# what? probably convert to string and then replace src prefix with dest?
 
 	return cloned_part
+
+
+func _stretch_track(dest_anim: Animation, track_idx: int, src_anim_len: float) -> void:
+	var ratio: float = dest_anim.length / src_anim_len
+	Log.debug(self, "stretching track", track_idx, "from", src_anim_len, "to", dest_anim.length, "ratio", ratio)
+	for i in range(dest_anim.track_get_key_count(track_idx)):
+		var orig_time := dest_anim.track_get_key_time(track_idx, i)
+		dest_anim.track_set_key_time(track_idx, i, orig_time * ratio)
+		Log.debug(self, "track", track_idx, "key", i, "from time", orig_time, "to time", orig_time * ratio)
