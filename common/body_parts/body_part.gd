@@ -219,6 +219,7 @@ func _do_replacement(
 	part_paths_to_keep.assign(parts_to_keep.map(func(bp: BodyPart): return dest_anim_root.get_path_to(bp).get_concatenated_names()))
 
 	Log.debug(self, "Swapping", src_part, "for", dest_part, "src path=", src_part_path, "dest path=", dest_part_path)
+	Log.debug(self, "paths to keep", part_paths_to_keep)
 
 	# replace any extra mesh nodes the src body calls out first
 	for extra_node in src_part.extra_nodes:
@@ -229,6 +230,7 @@ func _do_replacement(
 			old_node.queue_free()
 		var cloned_node: Node3D = extra_node.duplicate()
 		host.add_child(cloned_node)
+		Log.debug(self, "adding extra node", np, old_node)
 
 	# replace the main mesh node
 	host.remove_child(self)
@@ -239,6 +241,7 @@ func _do_replacement(
 	cloned_part.active_slot = active_slot
 	# TODO: this probably won't hold up. We'll probably need some ways to override it
 	cloned_part.position = dest_part.position
+	Log.debug(self, "adding main cloned part at", cloned_part.position, cloned_part.global_position)
 
 	# restore the parts that we want to keep (e.g. arms on the torso)
 	for new_child_part: BodyPart in cloned_part.get_child_body_parts():
@@ -250,6 +253,7 @@ func _do_replacement(
 				old_child_part.position = new_child_part.position
 				old_child_part.active_parent_part = cloned_part
 				new_child_part.queue_free()
+				Log.debug(self, "reparenting", old_child_part.get_path())
 				break
 
 	# replace the animations, first by removing conflicting animation tracks
@@ -269,7 +273,7 @@ func _do_replacement(
 			var nps: String = np.get_concatenated_names()
 
 			if part_paths_to_keep.find_custom(func(ptk: String): return nps.begins_with(ptk)) >= 0:
-				Log.debug(self, "Animation", anim_name, "skipping track", i - 1, "for dest", nps)
+				Log.debug(self, "Animation", anim_name, "skipping track", i - 1, "for dest", nps, np.get_concatenated_subnames())
 				continue
 
 			var remove := false
@@ -300,7 +304,7 @@ func _do_replacement(
 				var nps: String = np.get_concatenated_names()
 
 				if part_paths_to_keep.find_custom(func(ptk: String): return nps.begins_with(ptk)) >= 0:
-					Log.debug(self, "Animation", anim_name, "skipping track", i - 1, "for src", nps)
+					Log.debug(self, "Animation", anim_name, "skipping track", i - 1, "for src", nps, np.get_concatenated_subnames())
 					continue
 
 				var add := false
@@ -314,7 +318,7 @@ func _do_replacement(
 						add = true
 
 				if add:
-					Log.debug(self, "Animation", anim_name, "adding track", i, "for src", nps)
+					Log.debug(self, "Animation", anim_name, "adding track", i, "for src", nps, np.get_concatenated_subnames())
 					src_anim.copy_track(i, dest_anim)
 					if attack_oneshot and src_part.stats.attack_cooldown > 0:
 						attack_oneshot.set_filter_path(np, true)

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://du6k1r740y7ug"]
 
-[ext_resource type="Script" uid="uid://xfplf03kdq1b" path="res://levels/dev/proto_2.gd" id="1_kfpyw"]
+[ext_resource type="Script" uid="uid://d0o1anlkqfg33" path="res://levels/level.gd" id="1_c58hy"]
 [ext_resource type="PackedScene" uid="uid://cw2lmpuyqr3hv" path="res://common/standard_camera.tscn" id="2_tc58u"]
 [ext_resource type="PackedScene" uid="uid://cd61n8wlni80b" path="res://player/player_druid.tscn" id="5_pgw5k"]
 [ext_resource type="MeshLibrary" uid="uid://65rebllnphay" path="res://common/building-blocks/gridmap_meshes.tres" id="6_58p52"]
@@ -55,7 +55,7 @@ material = SubResource("StandardMaterial3D_hchdm")
 size = Vector2(300, 300)
 
 [node name="PrototypeLevel" type="Node3D" unique_id=987540971]
-script = ExtResource("1_kfpyw")
+script = ExtResource("1_c58hy")
 metadata/_custom_type_script = "uid://d0o1anlkqfg33"
 
 [node name="StandardCamera" parent="." unique_id=1236166285 instance=ExtResource("2_tc58u")]
@@ -162,7 +162,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.888805, 0, 8)
 [node name="Door - button" parent="." unique_id=742848459 node_paths=PackedStringArray("switch") instance=ExtResource("10_bj5u2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.934994, 0, 20.000692)
 requires_key = false
-switch = NodePath("")
+switch = NodePath("../FloorSwitch")
 close_when_switch_rearms = true
 
 [node name="FloorSwitch" parent="." unique_id=1285190563 instance=ExtResource("11_c58hy")]
