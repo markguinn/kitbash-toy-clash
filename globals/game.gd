@@ -4,6 +4,8 @@ const TITLE_SCREEN = "res://ui/dev/dev_title_screen.tscn"
 
 signal enemy_died(enemy, hit_box)
 signal player_died(enemy, hit_box)
+signal player_added(player: Player, name: String)
+signal player_removed(player: Player)
 signal scene_changed
 
 var confirm_dlg: AcceptDialog

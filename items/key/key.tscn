@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cbnvd4p7i3nbc"]
+
+[ext_resource type="PackedScene" uid="uid://d2b6x3h0ycf65" path="res://common/collectable.tscn" id="1_wdtj7"]
+[ext_resource type="PackedScene" uid="uid://c08a1uhrkl6ns" path="res://items/key/art/wind_up_key.gltf" id="2_gyavp"]
+[ext_resource type="Script" uid="uid://b7gny6ds6gheg" path="res://common/rotating.gd" id="3_hfu35"]
+
+[node name="CollectableKey" unique_id=1849066248 instance=ExtResource("1_wdtj7")]
+inventory_type = 1
+
+[node name="wind_up_key" parent="." index="1" unique_id=1315340920 instance=ExtResource("2_gyavp")]
+script = ExtResource("3_hfu35")
+rotate_speed = 90.0

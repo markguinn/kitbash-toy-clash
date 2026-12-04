@@ -2,6 +2,10 @@ class_name Player extends CharacterBody3D
 
 const GRAVITY = 100.0
 
+
+@export var inventory: Inventory = Inventory.new()
+
+
 var cur_dir := Vector3(0.0, 0.0, 1.0)
 var cur_cam := 0
 var target_rot: float

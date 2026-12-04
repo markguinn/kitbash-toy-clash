@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c08a1uhrkl6ns"
-path="res://.godot/imported/wind_up_key.gltf-311538e728ac31934c01fc3268c8c606.scn"
+path="res://.godot/imported/wind_up_key.gltf-083f3a69e9c4490811568fd8b3d3f786.scn"
 
 [deps]
 
-source_file="res://_source_assets/key/wind_up_key.gltf"
-dest_files=["res://.godot/imported/wind_up_key.gltf-311538e728ac31934c01fc3268c8c606.scn"]
+source_file="res://items/key/art/wind_up_key.gltf"
+dest_files=["res://.godot/imported/wind_up_key.gltf-083f3a69e9c4490811568fd8b3d3f786.scn"]
 
 [params]
 

@@ -56,12 +56,14 @@ func _on_node_added(node: Node) -> void:
 	if node is Player:
 		if not node in players:
 			players.append(node)
+			Game.player_added.emit(node, node.name)
 	## Detect more node types here if you like ...
 	#elif node is 
 
 func _on_node_removed(node: Node) -> void:
 	if node is Player:
 		players.erase(node)
+		Game.player_removed.emit(node)
 	## Detect more node types here if you like ...
 	#elif node is
 	

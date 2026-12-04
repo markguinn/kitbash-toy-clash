@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b4cp2qceytdh1"]
+
+[ext_resource type="Script" uid="uid://bms88l37waxns" path="res://ui/hud/hud.gd" id="1_4d6w6"]
+[ext_resource type="PackedScene" uid="uid://c0shl1jrf10s5" path="res://ui/hud/player_info.tscn" id="1_xmswo"]
+
+[node name="HUD" type="CanvasLayer" unique_id=709233409]
+script = ExtResource("1_4d6w6")
+
+[node name="PlayerInfoContainer" type="VBoxContainer" parent="." unique_id=2069380869]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+grow_horizontal = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-32, 32)
+theme_override_constants/separation = 48
+
+[node name="PlayerInfoTemplate" parent="PlayerInfoContainer" unique_id=1843411692 instance=ExtResource("1_xmswo")]
+layout_mode = 2
