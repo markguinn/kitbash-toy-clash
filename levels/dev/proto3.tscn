@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cd61n8wlni80b" path="res://player/player_druid.tscn" id="5_pgw5k"]
 [ext_resource type="MeshLibrary" uid="uid://65rebllnphay" path="res://common/building-blocks/gridmap_meshes.tres" id="6_58p52"]
 [ext_resource type="PackedScene" uid="uid://dai37pik80w13" path="res://items/teleporter/teleporter.tscn" id="7_mf8xq"]
+[ext_resource type="PackedScene" uid="uid://cjbnfhwfk1ff3" path="res://items/health/cheeseburger_item.tscn" id="8_ii45p"]
 [ext_resource type="Texture2D" uid="uid://mg6lqudn1f05" path="res://common/vfx/pixelated/crt-effect.png" id="14_lbjwt"]
 [ext_resource type="Script" uid="uid://18fy30k87d84" path="res://player/player_input_source.gd" id="16_1akfh"]
 
@@ -140,3 +141,6 @@ target = NodePath("../Teleporter")
 
 [node name="Teleporter3" parent="." unique_id=806053466 instance=ExtResource("7_mf8xq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.725779, 0, 6.953491)
+
+[node name="Collectable" parent="." unique_id=1849066248 instance=ExtResource("8_ii45p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 5, 0)

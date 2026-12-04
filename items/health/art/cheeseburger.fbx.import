@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://be42q20ivm60d"
-path="res://.godot/imported/cheeseburger.fbx-d736c56e9a465b151574cfc78205de11.scn"
+path="res://.godot/imported/cheeseburger.fbx-6c3ca0a98480948058f1df6b399625e4.scn"
 
 [deps]
 
-source_file="res://common/props/cheeseburger.fbx"
-dest_files=["res://.godot/imported/cheeseburger.fbx-d736c56e9a465b151574cfc78205de11.scn"]
+source_file="res://items/health/art/cheeseburger.fbx"
+dest_files=["res://.godot/imported/cheeseburger.fbx-6c3ca0a98480948058f1df6b399625e4.scn"]
 
 [params]
 

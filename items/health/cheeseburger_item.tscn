@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cjbnfhwfk1ff3"]
+
+[ext_resource type="PackedScene" uid="uid://d2b6x3h0ycf65" path="res://common/collectable.tscn" id="1_veytr"]
+[ext_resource type="PackedScene" uid="uid://be42q20ivm60d" path="res://items/health/art/cheeseburger.fbx" id="2_h7khy"]
+
+[node name="Collectable" unique_id=1849066248 instance=ExtResource("1_veytr")]
+add_health = 100.0
+
+[node name="cheeseburger" parent="." index="1" unique_id=579965000 instance=ExtResource("2_h7khy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22174066, 0)

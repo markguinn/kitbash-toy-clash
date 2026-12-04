@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://d2b6x3h0ycf65"]
+
+[ext_resource type="Script" uid="uid://dq47v4lcu8ynx" path="res://common/collectable.gd" id="1_1ociu"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_iynve"]
+radius = 1.0
+
+[node name="Collectable" type="Area3D" unique_id=1849066248]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_1ociu")
+metadata/_custom_type_script = "uid://dq47v4lcu8ynx"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=70504578]
+shape = SubResource("SphereShape3D_iynve")

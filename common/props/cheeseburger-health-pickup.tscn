@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bnmev8dkhj381"]
 
-[ext_resource type="PackedScene" uid="uid://be42q20ivm60d" path="res://common/props/cheeseburger.fbx" id="1_cl63f"]
+[ext_resource type="PackedScene" uid="uid://be42q20ivm60d" path="res://items/health/art/cheeseburger.fbx" id="1_cl63f"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_vpsdc"]
 height = 0.8
