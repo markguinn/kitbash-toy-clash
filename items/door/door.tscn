@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://masq2gdr0im6"]
+
+[ext_resource type="Script" uid="uid://c70upc6ueygm7" path="res://items/door/door.gd" id="1_uneyj"]
+[ext_resource type="PackedScene" uid="uid://clekgh5vnjbn5" path="res://common/building-blocks/block-rail.fbx" id="2_ftoqu"]
+[ext_resource type="Material" uid="uid://wleqlijjiaqp" path="res://common/building-blocks/mat-black-trim.tres" id="3_iux4v"]
+[ext_resource type="FontFile" uid="uid://2g03ikvmbjhk" path="res://common/fonts/Handjet-Medium.ttf" id="4_sux38"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iynve"]
+size = Vector3(4, 4, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bj5u2"]
+size = Vector3(2.5, 0.3, 1.3)
+
+[node name="Door" type="Area3D" unique_id=1215191364]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_uneyj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1256248783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_iynve")
+
+[node name="Mesh" parent="." unique_id=2091159225 instance=ExtResource("2_ftoqu")]
+transform = Transform3D(-1.3987645e-07, 0, 2, 0, 6, 0, -3.2, 0, -8.742278e-08, 2.3, 0, 0)
+
+[node name="handrail" parent="Mesh" index="0" unique_id=1199193325]
+surface_material_override/0 = ExtResource("3_iux4v")
+
+[node name="StaticBody3D" parent="Mesh/handrail" index="0" unique_id=1699017102]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Mesh/handrail/StaticBody3D" index="0" unique_id=1519961104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = SubResource("BoxShape3D_bj5u2")
+
+[node name="LockedLabel" type="Label3D" parent="." unique_id=1849287810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 0)
+pixel_size = 0.02
+billboard = 1
+render_priority = 2
+outline_render_priority = 1
+text = "locked
+"
+font = ExtResource("4_sux38")
+font_size = 100
+outline_size = 20
+uppercase = true
+
+[editable path="Mesh"]

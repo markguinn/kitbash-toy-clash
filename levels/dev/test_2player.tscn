@@ -145,29 +145,29 @@ data = {
 }
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
-[node name="Player3" parent="." unique_id=1572645721 instance=ExtResource("19_3nfyy")]
+[node name="Robot (Controller)" parent="." unique_id=1572645721 instance=ExtResource("19_3nfyy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.565413, 0, 0)
 
-[node name="PlayerInputSource" type="Node" parent="Player3" unique_id=1070543293]
+[node name="PlayerInputSource" type="Node" parent="Robot (Controller)" unique_id=1070543293]
 script = ExtResource("17_onds3")
 keyboard_arrows = false
 keyboard_wasd = false
 controller_2 = false
 metadata/_custom_type_script = "uid://18fy30k87d84"
 
-[node name="Player2" parent="." unique_id=1653260376 instance=ExtResource("18_onds3")]
+[node name="Proto Guy (Arrows)" parent="." unique_id=1653260376 instance=ExtResource("18_onds3")]
 
-[node name="PlayerInputSource" type="Node" parent="Player2" unique_id=2008149081]
+[node name="PlayerInputSource" type="Node" parent="Proto Guy (Arrows)" unique_id=2008149081]
 script = ExtResource("17_onds3")
 keyboard_wasd = false
 controller_1 = false
 controller_2 = false
 metadata/_custom_type_script = "uid://18fy30k87d84"
 
-[node name="Player" parent="." unique_id=1799659930 instance=ExtResource("19_jjqii")]
+[node name="Druid (WASD)" parent="." unique_id=1799659930 instance=ExtResource("19_jjqii")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.329531, 0, 1.2707367)
 
-[node name="PlayerInputSource" type="Node" parent="Player" unique_id=943777504]
+[node name="PlayerInputSource" type="Node" parent="Druid (WASD)" unique_id=943777504]
 script = ExtResource("17_onds3")
 keyboard_arrows = false
 controller_1 = false
