@@ -4,13 +4,22 @@ extends Area3D
 signal opened
 signal closed
 
-@export var requires_key: bool = true
-@export var open_vector: Vector3 = Vector3.DOWN * 5.0
-@export var is_open: bool = false
-@export var animation_seconds: float = 1.0
-@export var close_after_seconds: float = 0.0
-
-# TODO: open with a switch
+## If set, the door only opens with a key and it removes the key from inventory
+@export var requires_key := true
+## If set, the door only opens when a switch is triggered (can't be used with requires_key)
+@export var switch: Switch
+## If true, and if a switch is present, the door will close when the switch rearms.
+## If false, the door will remain open indefinitely (unless close_after_seconds is set)
+@export var close_when_switch_rearms := false
+## If non-zero, the door will close again this many seconds after the player moves out of range.
+## If zero, the door remains open indefinitely (unless tied to a switch)
+@export var close_after_seconds := 0.0
+## Does the door start out open?
+@export var is_open := false
+## How quickly does the door animate open?
+@export var animation_seconds := 0.4
+## What direction and how far the door opens
+@export var open_vector := Vector3.DOWN * 5.0
 
 @onready var locked_label: Label3D = $LockedLabel
 @onready var mesh: Node3D = $Mesh
@@ -22,6 +31,16 @@ var tween: Tween
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+	
+	if switch:
+		if close_when_switch_rearms:
+			switch.triggered.connect(open)
+			switch.rearmed.connect(close)
+		else:
+			switch.triggered.connect(toggle)
+		if requires_key:
+			Log.warn(self, get_path().get_concatenated_names(), "has both requires_key and a trigger switch. The former will be ignored.")
+
 	locked_label.hide()
 	initial_mesh_position = mesh.position
 	mesh.position = _get_target_position()
@@ -47,6 +66,8 @@ func _on_body_exited(body: Node3D) -> void:
 
 
 func _can_open(player: Player) -> bool:
+	if switch:
+		return false
 	if requires_key:
 		return player.inventory.keys > 0
 	return true
