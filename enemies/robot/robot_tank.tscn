@@ -19,7 +19,7 @@ size = Vector3(5, 4, 5)
 [sub_resource type="BoxShape3D" id="BoxShape3D_w1bxk"]
 size = Vector3(3.4, 4, 4)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_lelyb"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_vp254"]
 viewport_path = NodePath("HealthBar/the/health")
 
 [sub_resource type="Resource" id="Resource_66cjj"]
@@ -244,7 +244,7 @@ max_hp = 10.0
 transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 8.5, 0)
 
 [node name="the" parent="HealthBar" index="0" unique_id=216841935]
-texture = SubResource("ViewportTexture_lelyb")
+texture = SubResource("ViewportTexture_vp254")
 
 [node name="HealthLabel" parent="." index="5" unique_id=37585518]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
@@ -260,19 +260,19 @@ metadata/_custom_type_script = "uid://do6mjhni753bt"
 [node name="Body" parent="." index="7" unique_id=773430635 instance=ExtResource("3_tiqdl")]
 script = ExtResource("3_oih8a")
 
-[node name="legs" parent="Body/root" parent_id_path=PackedInt32Array(773430635, 1556839309) index="0" unique_id=1805942936]
+[node name="legs" parent="Body/root" parent_id_path=PackedInt32Array(773430635, 1117179621) index="0" unique_id=1734931013]
 script = ExtResource("5_doxng")
 can_occupy_slots = Array[int]([4])
 stats = SubResource("Resource_66cjj")
 active_slot = 4
 
-[node name="tread_l" parent="Body/root/legs" index="0" unique_id=239969440]
+[node name="tread_l" parent="Body/root/legs" index="1" unique_id=1342506490]
 surface_material_override/0 = SubResource("StandardMaterial3D_vp254")
 
-[node name="tread_r" parent="Body/root/legs" index="1" unique_id=74646485]
+[node name="tread_r" parent="Body/root/legs" index="2" unique_id=934186418]
 surface_material_override/0 = SubResource("StandardMaterial3D_doxng")
 
-[node name="head" parent="Body/root" parent_id_path=PackedInt32Array(773430635, 1556839309) index="1" unique_id=461390052 node_paths=PackedStringArray("fire_position")]
+[node name="head" parent="Body/root" parent_id_path=PackedInt32Array(773430635, 1117179621) index="1" unique_id=111925818 node_paths=PackedStringArray("fire_position")]
 script = ExtResource("5_lelyb")
 projectile_speed = 20.0
 projectile_tpl = ExtResource("8_oih8a")
@@ -282,8 +282,9 @@ fire_position = NodePath("barrel/Marker3D")
 fire_angle_deg = 45.0
 can_occupy_slots = Array[int]([0, 1])
 stats = SubResource("Resource_lelyb")
+active_slot = 1
 
-[node name="Marker3D" type="Marker3D" parent="Body/root/head/barrel" parent_id_path=PackedInt32Array(773430635, 1234300540) index="0" unique_id=1579489756]
+[node name="Marker3D" type="Marker3D" parent="Body/root/head/barrel" parent_id_path=PackedInt32Array(773430635, 1955338132) index="0" unique_id=1579489756]
 transform = Transform3D(1, 0, 0, 0, 0.7071067, 0.7071068, 0, -0.7071068, 0.7071067, 0, 3.92991, 0.15615511)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Body" index="1" unique_id=779853400]

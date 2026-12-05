@@ -18,37 +18,34 @@ anim_player = NodePath("../Body/AnimationPlayer")
 
 [node name="Body" parent="." index="9" unique_id=1797291781 instance=ExtResource("2_yitex")]
 
-[node name="left_arm" parent="Body/root/torso" parent_id_path=PackedInt32Array(1797291781, 2025258538) index="2" unique_id=854217006]
-transform = Transform3D(0.050046705, 0.008549627, -0.99871033, -0.99874675, 0.0009642227, -0.050040275, 0.00053515343, 0.999963, 0.008587168, 0.9375, 1.3125, 0)
+[node name="left_arm" parent="Body/root/torso" parent_id_path=PackedInt32Array(1797291781, 817642681) index="1" unique_id=1910494262]
+transform = Transform3D(0.043619365, -4.1804725e-08, -0.99904823, -0.99904823, -4.3669786e-08, -0.043619365, -4.1804725e-08, 1, -4.3669786e-08, 0.9375, 1.3125, 0)
 
-[node name="left_arm2" parent="Body/root/torso/left_arm" index="2" unique_id=1373055613]
-transform = Transform3D(0.99996305, 0.0085977325, 0, -0.008597733, 0.999963, 0, 0, 0, 1, 0.875, 0, 0)
+[node name="left_arm2" parent="Body/root/torso/left_arm" index="0" unique_id=1369320330]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0.875, 0, 0)
 
-[node name="right_arm" parent="Body/root/torso" parent_id_path=PackedInt32Array(1797291781, 2025258538) index="3" unique_id=902314346]
-transform = Transform3D(0.05006054, 4.1523172e-08, -0.99874616, 0.99874616, -4.365658e-08, 0.05006054, -4.1523172e-08, -1, -4.365658e-08, -0.9375, 1.3125, 0)
+[node name="right_arm" parent="Body/root/torso" parent_id_path=PackedInt32Array(1797291781, 817642681) index="2" unique_id=1972625295]
+transform = Transform3D(0.04361936, 4.1804725e-08, -0.9990482, 0.9990482, -4.3669786e-08, 0.04361936, -4.180472e-08, -1, -4.3669782e-08, -0.9375, 1.3125, 0)
 
-[node name="right_arm2" parent="Body/root/torso/right_arm" index="1" unique_id=356707748]
-transform = Transform3D(0.999963, -0.0085977325, 0, 0.0085977325, 0.999963, 0, 0, 0, 1, -0.875, 0, 0)
+[node name="right_arm2" parent="Body/root/torso/right_arm" index="0" unique_id=1130359163]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, -0.875, 0, 0)
 
-[node name="legs" parent="Body/root" parent_id_path=PackedInt32Array(1797291781, 1256348653) index="1" unique_id=211529723]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.002880238, 0)
+[node name="left_leg" parent="Body/root/legs" parent_id_path=PackedInt32Array(1797291781, 1951550675) index="0" unique_id=1350383172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3125, 1.875, 0)
 
-[node name="left_leg" parent="Body/root/legs" index="0" unique_id=625815119]
-transform = Transform3D(1, 0, 0, 0, 0.99991685, 0.012896402, 0, -0.012896402, 0.99991685, 0.3125, 1.875, 0)
+[node name="left_shin" parent="Body/root/legs/left_leg" index="0" unique_id=724708878]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, -0.8125, 0)
 
-[node name="left_shin" parent="Body/root/legs/left_leg" index="1" unique_id=1717145925]
-transform = Transform3D(1, 0, 0, 0, 0.9997089, -0.024127085, 0, 0.024127085, 0.9997089, 0, -0.8125, 0)
+[node name="left_foot" parent="Body/root/legs/left_leg/left_shin" index="0" unique_id=1742658632]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9375, 0)
 
-[node name="left_foot" parent="Body/root/legs/left_leg/left_shin" index="1" unique_id=1258857506]
-transform = Transform3D(1, 0, 0, 0, 0.99991685, 0.012896402, 0, -0.012896402, 0.99991685, 0, -0.9375, 0)
+[node name="right_leg" parent="Body/root/legs" parent_id_path=PackedInt32Array(1797291781, 1951550675) index="1" unique_id=980887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3125, 1.875, 0)
 
-[node name="right_leg" parent="Body/root/legs" index="1" unique_id=1452634160]
-transform = Transform3D(1, 0, 0, 0, 0.99991685, 0.012896402, 0, -0.012896402, 0.99991685, -0.3125, 1.875, 0)
+[node name="right_shin" parent="Body/root/legs/right_leg" index="0" unique_id=10824665]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, -0.8125, 0)
 
-[node name="right_shin" parent="Body/root/legs/right_leg" index="1" unique_id=1769552314]
-transform = Transform3D(1, 0, 0, 0, 0.9997089, -0.024127085, 0, 0.024127085, 0.9997089, 0, -0.8125, 0)
-
-[node name="right_foot" parent="Body/root/legs/right_leg/right_shin" index="1" unique_id=2033244283]
-transform = Transform3D(1, 0, 0, 0, 0.9999168, 0.012896401, 0, -0.012896401, 0.9999168, 0, -0.9375, 0)
+[node name="right_foot" parent="Body/root/legs/right_leg/right_shin" index="0" unique_id=2106115055]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, -0.9375, 0)
 
 [editable path="Body"]

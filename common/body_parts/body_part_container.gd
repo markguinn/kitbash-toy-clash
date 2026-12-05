@@ -177,6 +177,10 @@ func _calc_stats() -> void:
 	stats.merge(parts)
 
 
+func _calc_height() -> float:
+	# TODO
+	return 5.0
+
 func _on_parts_changed(old_part: BodyPart, new_part: BodyPart) -> void:
 	Log.debug(self, host.name, "Parts changed. old", old_part.name, "new", new_part.name)
 	parts = []
@@ -186,9 +190,11 @@ func _on_parts_changed(old_part: BodyPart, new_part: BodyPart) -> void:
 	Log.debug(self, host.name, "Body parts", parts.map(func(n): return n.name))
 
 	# resize the collision shape if needed
-	if primary_collider and primary_collider.shape and primary_collider.shape is CapsuleShape3D:
-		var shape: CapsuleShape3D = primary_collider.shape
-		if not is_equal_approx(shape.height, stats.min_collider_height):
-			shape.height = stats.min_collider_height
-			Log.debug(self, host.name, "updating collider height", shape.height)
+	# TODO: fix this... but maybe we don't actually need to?
+	#if primary_collider and primary_collider.shape and primary_collider.shape is CapsuleShape3D:
+		#var shape: CapsuleShape3D = primary_collider.shape
+		#var new_height: float = _calc_height()
+		#if not is_equal_approx(shape.height, new_height):
+			#shape.height = stats.min_collider_height
+			#Log.debug(self, host.name, "updating collider height", shape.height)
 	

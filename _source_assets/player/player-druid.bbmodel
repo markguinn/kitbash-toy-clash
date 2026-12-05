@@ -1195,7 +1195,7 @@
     {
       "name": "skirt",
       "color": 6,
-      "origin": [0, -4, 0],
+      "origin": [0, 0, 0],
       "rotation": [0, 0, 0],
       "shading": "flat",
       "export": true,
@@ -4529,7 +4529,7 @@
     {
       "name": "braid_r",
       "color": 9,
-      "origin": [-5, 0, 6],
+      "origin": [-5, 3, 6],
       "rotation": [0, 0, 0],
       "shading": "flat",
       "export": true,
@@ -4805,7 +4805,7 @@
     {
       "name": "braid_l",
       "color": 9,
-      "origin": [5, -2, 6],
+      "origin": [5, 0, 6],
       "rotation": [0, 0, 0],
       "shading": "flat",
       "export": true,
@@ -12068,7 +12068,7 @@
       "export": true,
       "locked": false,
       "scope": 0,
-      "origin": [4, 27, 0],
+      "origin": [4, 31, 0],
       "rotation": [0, 0, -175],
       "length": 24,
       "width": 2,
@@ -12093,7 +12093,7 @@
       "export": true,
       "locked": false,
       "scope": 0,
-      "origin": [-4, 27, 0],
+      "origin": [-4, 31, 0],
       "rotation": [0, 0, 175],
       "length": 24,
       "width": 2,
@@ -12118,7 +12118,7 @@
       "export": true,
       "locked": false,
       "scope": 0,
-      "origin": [0, -4, 0],
+      "origin": [0, 0, 0],
       "rotation": [0, 0, 0],
       "length": 40,
       "width": 2,
@@ -12715,7 +12715,7 @@
       "export": true,
       "locked": false,
       "scope": 0,
-      "origin": [-5, -4, 6],
+      "origin": [-5, -1, 6],
       "rotation": [0, 0, 0],
       "length": 8,
       "width": 2,
@@ -12782,7 +12782,7 @@
       "export": true,
       "locked": false,
       "scope": 0,
-      "origin": [5, -4, 0],
+      "origin": [5, -2, 0],
       "rotation": [0, 0, 0],
       "length": 8,
       "width": 2,
@@ -12842,7 +12842,7 @@
       "export": true,
       "locked": false,
       "scope": 0,
-      "origin": [-5, -4, 6],
+      "origin": [-5, -1, 6],
       "rotation": [0, 0, 0],
       "length": 8,
       "width": 2,
@@ -12871,7 +12871,7 @@
       "export": true,
       "locked": false,
       "scope": 0,
-      "origin": [5, -4, 0],
+      "origin": [5, -2, 0],
       "rotation": [0, 0, 0],
       "length": 8,
       "width": 2,
@@ -12916,7 +12916,7 @@
       "export": true,
       "locked": false,
       "scope": 0,
-      "origin": [0, -7, 0],
+      "origin": [0, 4, 0],
       "rotation": [0, 0, 0],
       "length": 8,
       "width": 2,
@@ -12951,7 +12951,7 @@
       "export": true,
       "locked": false,
       "scope": 0,
-      "origin": [0, -17, -6],
+      "origin": [0, -6, -6],
       "rotation": [0, 0, 0],
       "length": 8,
       "width": 2,
@@ -12997,7 +12997,7 @@
       "export": true,
       "locked": false,
       "scope": 0,
-      "origin": [9, -17, -6],
+      "origin": [9, -6, -6],
       "rotation": [0, 0, 0],
       "length": 8,
       "width": 2,
@@ -13047,7 +13047,7 @@
       "export": true,
       "locked": false,
       "scope": 0,
-      "origin": [-9, -17, -6],
+      "origin": [-9, -6, -6],
       "rotation": [0, 0, 0],
       "length": 8,
       "width": 2,
@@ -13111,7 +13111,7 @@
       "mirror_uv": false,
       "autouv": 0,
       "isOpen": true,
-      "primary_selected": true
+      "primary_selected": false
     },
     {
       "name": "torso",
@@ -13125,7 +13125,7 @@
         "properties": {},
         "temp_data": {}
       },
-      "origin": [0, 53, 0],
+      "origin": [0, 49, 0],
       "rotation": [0, 0, 0],
       "color": 0,
       "children": [],
@@ -13179,7 +13179,7 @@
       "shade": true,
       "mirror_uv": false,
       "autouv": 0,
-      "isOpen": true,
+      "isOpen": false,
       "primary_selected": false
     },
     {
@@ -13194,7 +13194,7 @@
         "properties": {},
         "temp_data": {}
       },
-      "origin": [0, 70, 0],
+      "origin": [0, 67, 0],
       "rotation": [0, 0, 0],
       "color": 0,
       "children": [],
@@ -13202,7 +13202,7 @@
       "shade": true,
       "mirror_uv": false,
       "autouv": 0,
-      "isOpen": true,
+      "isOpen": false,
       "primary_selected": false
     },
     {
@@ -13217,7 +13217,7 @@
         "properties": {},
         "temp_data": {}
       },
-      "origin": [0, 4, 0],
+      "origin": [0, 0, 0],
       "rotation": [0, 0, 0],
       "color": 0,
       "children": [],
@@ -13248,7 +13248,7 @@
       "shade": true,
       "mirror_uv": false,
       "autouv": 0,
-      "isOpen": true,
+      "isOpen": false,
       "primary_selected": false
     }
   ],
@@ -13293,7 +13293,7 @@
             },
             {
               "uuid": "8b06fc4a-e5e6-6c8f-5a18-31ea1630d8ae",
-              "isOpen": true,
+              "isOpen": false,
               "children": [
                 {
                   "uuid": "36329b59-d8ba-cb4e-2698-fd0a19c9918f",
@@ -13330,7 +13330,7 @@
             },
             {
               "uuid": "db95a4e1-a7bf-e5a6-f8f1-f15f940c71ed",
-              "isOpen": true,
+              "isOpen": false,
               "children": [
                 {
                   "uuid": "7d8b0bf6-7824-487a-04bd-550180950016",
@@ -13384,7 +13384,7 @@
             "a8f41233-1445-ae27-eae1-be97c8a65dc2",
             {
               "uuid": "3c50d45c-b14d-ad44-6e46-29623f46334f",
-              "isOpen": true,
+              "isOpen": false,
               "children": [
                 "18632baf-9895-3217-f31f-6d333d293d7e",
                 "f8d4abe7-220a-500d-00ea-5d3b6f360a21",

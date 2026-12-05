@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://c778iqbs0ok47" path="res://common/vfx/flame-emitter.tscn" id="4_isp1o"]
 [ext_resource type="Material" uid="uid://divhuogeusi1v" path="res://common/vfx/flame-particle-mat.tres" id="5_j00q0"]
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_vms1h"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_j00q0"]
 viewport_path = NodePath("HealthBar/the/health")
 
 [sub_resource type="Resource" id="Resource_6myvr"]
@@ -30,11 +30,17 @@ height = 0.8
 [node name="RobotEnemy" unique_id=1807322689 instance=ExtResource("1_8d2fy")]
 
 [node name="the" parent="HealthBar" parent_id_path=PackedInt32Array(38360166) index="0" unique_id=216841935]
-texture = SubResource("ViewportTexture_vms1h")
+texture = SubResource("ViewportTexture_j00q0")
 
-[node name="torso" parent="Body/root" parent_id_path=PackedInt32Array(1350397396, 917119247) index="0" unique_id=611024050]
+[node name="torso" parent="Body/root" parent_id_path=PackedInt32Array(1350397396, 1388694283) index="0" unique_id=224424446]
 script = ExtResource("2_j00q0")
 stats = SubResource("Resource_6myvr")
+
+[node name="right_top_finger" parent="Body/root/torso/right_arm/right_forearm/right_hand" parent_id_path=PackedInt32Array(1350397396, 747850842) index="1" unique_id=1789799306]
+transform = Transform3D(1, 0, 0, 0, 0.9762486, -0.21665327, 0, 0.21665327, 0.9762486, 0, 0, 0)
+
+[node name="right_bottom_finger" parent="Body/root/torso/right_arm/right_forearm/right_hand" parent_id_path=PackedInt32Array(1350397396, 747850842) index="2" unique_id=399798344]
+transform = Transform3D(1, 0, 0, 0, 0.9762486, 0.21665327, 0, -0.21665327, 0.9762486, 0, 0, 0)
 
 [node name="FlameEmitter" parent="Body/root/torso" index="5" unique_id=1061110755 instance=ExtResource("4_isp1o")]
 unique_name_in_owner = true

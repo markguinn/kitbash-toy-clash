@@ -41,8 +41,9 @@ enum Slot {
 ## See body_part.gd#merge for how this stats are aggregated
 @export var stats: StatBlock = StatBlock.new()
 
-@export_group("Optional overrides")
 @export var active_slot: Slot
+
+@export_group("Optional overrides")
 @export var active_parent_part: BodyPart # null means the container is the parent
 @export var container: BodyPartContainer
 
@@ -174,24 +175,6 @@ func replace_with_body_part(src_part: BodyPart) -> BodyPart:
 		attack_oneshot
 	)
 
-	#Log.debug(self, "---------------------------------------")
-	#for cloned_kid in cloned_part.get_child_body_parts():
-		#for original_kid in original_kids:
-			## TODO: this will need adjustment when we get multiple arms on one torso
-			#if cloned_kid.active_slot == original_kid.active_slot:
-				#Log.debug(self, cloned_kid.name, "=>", original_kid.name, "---------------------------------------")
-				#cloned_kid.print_tree_pretty()
-				#original_kid.print_tree_pretty()
-				##_do_replacement(
-					##original_kid,
-					##dest_anim_root,
-					##original_anim_lib,
-					##cloned_kid,
-					##dest_anim_root,
-					##dest_anim_lib,
-					##attack_oneshot
-				##)
-
 	dest_player.clear_caches()
 	container.parts_changed.emit(self, cloned_part)
 	queue_free()
@@ -200,8 +183,6 @@ func replace_with_body_part(src_part: BodyPart) -> BodyPart:
 	return cloned_part
 
 
-# TODO: work with the anim libraries instead of the players and pass them in
-# this method probably shouldn't call any global stuff (e.g get_parent below!)
 func _do_replacement(
 	src_part: BodyPart,
 	src_anim_root: Node,
@@ -257,21 +238,35 @@ func _do_replacement(
 				Log.debug(self, "reparenting", old_child_part.get_path())
 				break
 
+	# adjust the height of the torso if swapping out the legs and they're different
+	# lengths. this is needed because the two are siblings but visually depend on each
+	# other. i left them independent originally to give us more animation options.
+	# you could imagine legs being attached to the torso or vice versa, but i'm going
+	# to stick with that original decision for now and thus we need to do this
+	var torso_pos_diff := Vector3.ZERO
+	var torso_track_path := ""
+	if active_slot == Slot.legs and src_part.container:
+		var dest_torso := container._find_body_part(Slot.torso)
+		var src_torso := src_part.container._find_body_part(Slot.torso)
+		if dest_torso and src_torso:
+			torso_track_path = dest_anim_root.get_path_to(dest_torso).get_concatenated_names()
+			torso_pos_diff = (src_torso.position - src_part.position) - (dest_torso.position - position)
+			Log.debug(self, "adjusting torso position from", dest_torso.position, "by", torso_pos_diff, "to", dest_torso.position + torso_pos_diff)
+			dest_torso.position += torso_pos_diff
+
 	# replace the animations, first by removing conflicting animation tracks
 	# from the destination (i.e. tracks referencing the node(s) we're replacinig)
 	for anim_name in dest_anim_library.get_animation_list():
-		if (
-			not dest_anim_library.has_animation(anim_name)
-			# I think we still want to remove the animation tracks from the active animation library,
-			# even if those animations don't exist for the new part. This may not prove to be true though.
-			#or not src_anim_library.has_animation(anim_name):
-		):
-			continue
 		var dest_anim: Animation = dest_anim_library.get_animation(anim_name)
+		var torso_pos_track := -1
 
 		for i in range(dest_anim.get_track_count(), 0, -1):
 			var np: NodePath = dest_anim.track_get_path(i - 1)
 			var nps: String = np.get_concatenated_names()
+
+			if nps == torso_track_path and dest_anim.track_get_type(i - 1) == Animation.TrackType.TYPE_POSITION_3D:
+				Log.debug(self, "found torso pos track", np, i - 1)
+				torso_pos_track  = i - 1
 
 			if part_paths_to_keep.find_custom(func(ptk: String): return nps.begins_with(ptk)) >= 0:
 				Log.debug(self, "Animation", anim_name, "skipping track", i - 1, "for dest", nps, np.get_concatenated_subnames())
@@ -332,6 +327,13 @@ func _do_replacement(
 					# TODO: if we hit this case where the parts aren't 1 for 1, we'll need this
 					#if src_part_path != dest_part_path:
 					#	# what? probably convert to string and then replace src prefix with dest?
+
+		# if the torso height is changing, and any animation track pins it, we need to adjust the key frames
+		if torso_pos_track >= 0 and torso_pos_diff.length() > 0:
+			for i in range(dest_anim.track_get_key_count(torso_pos_track)):
+				var cur_val = dest_anim.track_get_key_value(torso_pos_track, i)
+				dest_anim.track_set_key_value(torso_pos_track, i, cur_val + torso_pos_diff)
+				Log.debug(self, "adjusting torso position track", torso_pos_track, "key", i, "from", cur_val, "to", cur_val + torso_pos_diff)
 
 	return cloned_part
 
