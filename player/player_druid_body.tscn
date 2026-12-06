@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://teatdqhb44se" path="res://player/art/player-druid.gltf" id="1_fjcm1"]
 [ext_resource type="Script" uid="uid://db0pangcdjqgw" path="res://common/body_parts/body_part_container.gd" id="2_4afp4"]
+[ext_resource type="AudioStream" uid="uid://q8nr6i1y151j" path="res://common/sfx/woosh_short_1.wav" id="3_3f7r5"]
 [ext_resource type="Script" uid="uid://0ksdxe4wfcij" path="res://common/body_parts/body_part.gd" id="3_w436l"]
 [ext_resource type="Script" uid="uid://c5gdsahklbswm" path="res://common/body_parts/ranged_attack_body_part.gd" id="4_4bgkc"]
 [ext_resource type="PackedScene" uid="uid://bvkhp4wy6hlco" path="res://common/magic_projectile.tscn" id="5_7ep3m"]
@@ -438,6 +439,21 @@ tracks/25/keys = {
 "update": 0,
 "values": [Vector3(1.0000001, 0.99999994, 1.0000001), Vector3(1.0000001, 0.99999994, 1.0000001), Vector3(0.95, 0.95, 0.95), Vector3(1.0000001, 0.99999994, 1.0000001)]
 }
+tracks/26/type = "audio"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("root/torso/arm_r/armature2/Skeleton3D/staff/AudioStreamPlayer3D")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("3_3f7r5")
+}],
+"times": PackedFloat32Array(0.3)
+}
+tracks/26/use_blend = true
 
 [sub_resource type="Animation" id="Animation_3f7r5"]
 resource_name = "dash"
@@ -1070,24 +1086,24 @@ script = ExtResource("2_4afp4")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="0" unique_id=2109590146]
 libraries/ = SubResource("AnimationLibrary_4s4fs")
 
-[node name="torso" parent="root" parent_id_path=PackedInt32Array(1923796584) index="0" unique_id=1819668704]
+[node name="torso" parent="root" parent_id_path=PackedInt32Array(157956607) index="0" unique_id=306273937]
 transform = Transform3D(1.0000001, 0, 0, 0, 0.99999994, 0, 0, 0, 1.0000001, 0, 3.0625, 0)
 script = ExtResource("3_w436l")
 has_slots = Array[int]([0, 2, 3])
 can_occupy_slots = Array[int]([1])
 active_slot = 1
 
-[node name="arm_l" parent="root/torso" index="1" unique_id=913494207]
+[node name="arm_l" parent="root/torso" index="1" unique_id=761123479]
 script = ExtResource("3_w436l")
 can_occupy_slots = Array[int]([2])
 active_slot = 2
 
-[node name="Skeleton3D" parent="root/torso/arm_l/armature" parent_id_path=PackedInt32Array(1833804267) index="0" unique_id=1589509608]
+[node name="Skeleton3D" parent="root/torso/arm_l/armature" parent_id_path=PackedInt32Array(2028343751) index="0" unique_id=305446575]
 transform = Transform3D(0.9942013, 0, -0.10753508, 0.03115165, 0.9571211, 0.28800845, 0.102924086, -0.28968826, 0.95157105, 0, 0, 0)
 bones/0/rotation = Quaternion(0.21366149, -0.6619308, -0.22053099, 0.68378544)
 bones/1/rotation = Quaternion(0.4658128, -0.25742358, -0.32346174, 0.78238356)
 
-[node name="arm_r" parent="root/torso" index="2" unique_id=1090010099 node_paths=PackedStringArray("fire_position")]
+[node name="arm_r" parent="root/torso" index="2" unique_id=1509292654 node_paths=PackedStringArray("fire_position")]
 script = ExtResource("4_4bgkc")
 projectile_speed = 40.0
 projectile_tpl = ExtResource("5_7ep3m")
@@ -1097,12 +1113,12 @@ can_occupy_slots = Array[int]([3])
 stats = SubResource("Resource_7ep3m")
 active_slot = 3
 
-[node name="Skeleton3D" parent="root/torso/arm_r/armature2" parent_id_path=PackedInt32Array(1147616605) index="0" unique_id=1841628659]
+[node name="Skeleton3D" parent="root/torso/arm_r/armature2" parent_id_path=PackedInt32Array(1221075785) index="0" unique_id=1495317131]
 bones/0/rotation = Quaternion(0.2018454, 0.56228477, 0.12165683, 0.7926499)
 bones/1/rotation = Quaternion(0.1065418, 0.68606037, -0.17075297, 0.699152)
 bones/2/rotation = Quaternion(-0.08875591, 0.019277105, -0.25531563, 0.9625823)
 
-[node name="staff" parent="root/torso/arm_r/armature2/Skeleton3D" index="0" unique_id=239163013]
+[node name="staff" parent="root/torso/arm_r/armature2/Skeleton3D" index="0" unique_id=315087819]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
 
 [node name="ProjectileStart" type="Marker3D" parent="root/torso/arm_r/armature2/Skeleton3D/staff" index="0" unique_id=1486053642]
@@ -1133,29 +1149,31 @@ scale_amount_min = 0.1
 scale_amount_max = 0.2
 color = Color(0.9607843, 0.83137256, 0.03137255, 1)
 
-[node name="head" parent="root/torso" index="3" unique_id=1367435845]
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="root/torso/arm_r/armature2/Skeleton3D/staff" index="1" unique_id=836735331]
+
+[node name="head" parent="root/torso" index="3" unique_id=48360993]
 script = ExtResource("3_w436l")
 can_occupy_slots = Array[int]([0])
 
-[node name="head_mesh" parent="root/torso/head" index="0" unique_id=1922910456]
+[node name="head_mesh" parent="root/torso/head" index="0" unique_id=412151981]
 transform = Transform3D(0.9999999, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0.075, 0)
 
-[node name="Skeleton3D" parent="root/torso/head/armature3" parent_id_path=PackedInt32Array(1088749154) index="0" unique_id=418389495]
+[node name="Skeleton3D" parent="root/torso/head/armature3" parent_id_path=PackedInt32Array(1972831602) index="0" unique_id=1748849110]
 transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0)
 bones/0/rotation = Quaternion(-0.009604944, -3.8910613e-09, -0.10144095, 0.9947952)
 
-[node name="cloak_hood" parent="root/torso/cloak" parent_id_path=PackedInt32Array(1480194460) index="0" unique_id=1789142750]
+[node name="cloak_hood" parent="root/torso/cloak" parent_id_path=PackedInt32Array(1506210836) index="0" unique_id=1440330737]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3687501, 0)
 
-[node name="Skeleton3D" parent="root/torso/cloak/armature5" parent_id_path=PackedInt32Array(308828962) index="0" unique_id=1934734826]
+[node name="Skeleton3D" parent="root/torso/cloak/armature5" parent_id_path=PackedInt32Array(197318247) index="0" unique_id=630269251]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
 
-[node name="legs" parent="root" parent_id_path=PackedInt32Array(1923796584) index="1" unique_id=237904604]
+[node name="legs" parent="root" parent_id_path=PackedInt32Array(157956607) index="1" unique_id=691461909]
 script = ExtResource("3_w436l")
 can_occupy_slots = Array[int]([4])
 stats = SubResource("Resource_4s4fs")
 active_slot = 4
 
-[node name="Skeleton3D" parent="root/legs/armature6" parent_id_path=PackedInt32Array(368414122) index="0" unique_id=924152042]
+[node name="Skeleton3D" parent="root/legs/armature6" parent_id_path=PackedInt32Array(1959609181) index="0" unique_id=35651253]
 bones/0/rotation = Quaternion(0, 0, 0.99904823, -0.04361901)
 bones/1/rotation = Quaternion(0, 0, 0.99904823, 0.04361901)
