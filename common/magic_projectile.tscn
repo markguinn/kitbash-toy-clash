@@ -30,16 +30,6 @@ material = ExtResource("2_mr4vc")
 [sub_resource type="Gradient" id="Gradient_wjhdf"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nmnbi"]
-emission_shape = 1
-emission_sphere_radius = 1.0
-direction = Vector3(0, 1, 0)
-initial_velocity_max = 2.0
-gravity = Vector3(0, -20, 0)
-scale_min = 0.5
-scale_max = 0.5
-color = Color(0.9607843, 0.83137256, 0.03137255, 1)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3lso6"]
 shading_mode = 0
 disable_ambient_light = true
@@ -95,14 +85,7 @@ scale_amount_max = 0.1
 color = Color(1, 1, 0, 1)
 color_ramp = SubResource("Gradient_wjhdf")
 
-[node name="GPU_TrailParticles" type="GPUParticles3D" parent="." index="4" unique_id=984737704]
-visible = false
-amount = 40
-lifetime = 0.3
-process_material = SubResource("ParticleProcessMaterial_nmnbi")
-draw_pass_1 = SubResource("QuadMesh_mr4vc")
-
-[node name="ExplosionParticles" type="CPUParticles3D" parent="." index="5" unique_id=1331788511]
+[node name="ExplosionParticles" type="CPUParticles3D" parent="." index="4" unique_id=1331788511]
 cast_shadow = 0
 custom_aabb = AABB(-10, -10, -10, 20, 20, 100)
 gi_mode = 0
