@@ -27,11 +27,18 @@ func start_transition_animation() -> void:
 	if not %titlescreenCamera: print("ERROR: missing %titlescreenCamera")
 	if not %titlescreenCameraFinalPosition: print("ERROR: missing %titlescreenCameraFinalPosition")
 	if not %startGameSound: print("ERROR: missing %startGameSound")
+	if not %aQuarter: print("ERROR: missing %aQuarter")
 	%startGameSound.play()
+	# tween the camera towards the arcade machine
 	var tween := create_tween()
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.set_ease(Tween.EASE_IN_OUT)
 	tween.tween_property(%titlescreenCamera, "global_position", %titlescreenCameraFinalPosition.global_position, 2.0)
+	# tween as if we're INSERTING COIN
+	var tween2 := create_tween()
+	tween2.set_trans(Tween.TRANS_SINE)
+	tween2.set_ease(Tween.EASE_IN_OUT)
+	tween2.tween_property(%aQuarter, "transform", %aQuarterFinalPosition.transform, 2.0)
 
 func _on_pressed() -> void:
 	if target_scene:

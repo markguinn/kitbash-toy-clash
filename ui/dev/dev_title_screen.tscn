@@ -9,7 +9,8 @@
 [ext_resource type="Material" uid="uid://sy51m5lfobi0" path="res://ui/title-grid-material.tres" id="4_venh2"]
 [ext_resource type="Script" uid="uid://b1r38nw6r8fnc" path="res://common/props/arcade_rotate.gd" id="5_ltgga"]
 [ext_resource type="PackedScene" uid="uid://ba828alotwrnl" path="res://common/props/pile_of_parts.tscn" id="5_venh2"]
-[ext_resource type="AudioStream" uid="uid://baw6mnfb8vm47" path="res://enemies/robot/sfx/robot_newschool_9.wav" id="10_ceoqe"]
+[ext_resource type="PackedScene" uid="uid://gff8v0qn2qe6" path="res://common/props/25-cents.fbx" id="6_rak4g"]
+[ext_resource type="AudioStream" uid="uid://b4vvmrjkll3s3" path="res://enemies/robot/sfx/robot_vox_oldschool_7.wav" id="11_rak4g"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_vpsdc"]
 material = ExtResource("4_venh2")
@@ -113,6 +114,14 @@ anim_speed_max = 8.0
 [node name="pile-of-parts" parent="SubViewportContainer/SubViewport/Node3D" unique_id=363158288 instance=ExtResource("5_venh2")]
 transform = Transform3D(-0.33380687, 0, 0.9426415, 0, 1, 0, -0.9426415, 0, -0.33380687, -7.32, 0, 6.075)
 
+[node name="aQuarter" parent="SubViewportContainer/SubViewport/Node3D" unique_id=1299528559 instance=ExtResource("6_rak4g")]
+unique_name_in_owner = true
+transform = Transform3D(0.4330127, -0.25, -1.0927847e-08, 0, -2.1855694e-08, 0.5, -0.25, -0.4330127, -1.8927587e-08, -6, 0, -2)
+
+[node name="aQuarterFinalPosition" type="Node3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=69374170]
+unique_name_in_owner = true
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 0.99999994, 0, -0.99999994, 0, -4.3711385e-08, 6, 3.5, -1)
+
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1477254935]
 layout_mode = 2
 
@@ -186,6 +195,6 @@ metadata/_custom_type_script = "uid://7b24u8emy6rq"
 
 [node name="startGameSound" type="AudioStreamPlayer2D" parent="." unique_id=1971765519]
 unique_name_in_owner = true
-stream = ExtResource("10_ceoqe")
+stream = ExtResource("11_rak4g")
 volume_db = 24.0
-pitch_scale = 0.5
+pitch_scale = 0.25
