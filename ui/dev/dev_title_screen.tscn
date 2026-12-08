@@ -6,7 +6,11 @@
 [ext_resource type="Material" uid="uid://buy7kvweqnhqo" path="res://ui/title-particle-material.tres" id="3_qxjhs"]
 [ext_resource type="PackedScene" uid="uid://b0hw2xk4d5jkb" path="res://common/props/arcade-machine-lowpoly-csg.fbx" id="4_4o8pb"]
 [ext_resource type="Material" uid="uid://b2v8ykowrwiec" path="res://ui/title-font-material.tres" id="4_i3ouj"]
+[ext_resource type="Material" uid="uid://sy51m5lfobi0" path="res://ui/title-grid-material.tres" id="4_venh2"]
 [ext_resource type="Script" uid="uid://b1r38nw6r8fnc" path="res://common/props/arcade_rotate.gd" id="5_ltgga"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_vpsdc"]
+material = ExtResource("4_venh2")
 
 [sub_resource type="Environment" id="Environment_kdu0b"]
 background_mode = 1
@@ -41,6 +45,10 @@ render_target_update_mode = 4
 [node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=925347054]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 0.99999994, 0, 8.742278e-08, 0, -1, 0, 4.5, -16)
 fov = 45.0
+
+[node name="grid" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=1691524190]
+transform = Transform3D(1024, 0, 0, 0, -4.476046e-05, 1024, 0, -1024, -4.476046e-05, 0, 0, 0)
+mesh = SubResource("QuadMesh_vpsdc")
 
 [node name="arcade-machine-lowpoly-csg" parent="SubViewportContainer/SubViewport/Node3D" unique_id=1216190895 instance=ExtResource("4_4o8pb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)

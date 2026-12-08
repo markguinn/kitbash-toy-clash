@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://sy51m5lfobi0"]
+
+[ext_resource type="Texture2D" uid="uid://cd8a8gvtt8g2d" path="res://ui/grid.png" id="1_xx7i0"]
+
+[resource]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+albedo_color = Color(0, 0.63529414, 0.972549, 1)
+albedo_texture = ExtResource("1_xx7i0")
+uv1_scale = Vector3(256, 256, 256)
