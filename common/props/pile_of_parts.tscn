@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://ba828alotwrnl"]
+
+[ext_resource type="PackedScene" uid="uid://da2ibgbhap6kr" path="res://common/body_parts/muscle-arm.fbx" id="1_2h57d"]
+[ext_resource type="PackedScene" uid="uid://be42q20ivm60d" path="res://items/health/art/cheeseburger.fbx" id="2_us4nv"]
+[ext_resource type="PackedScene" uid="uid://br8jsasa44oji" path="res://_source_assets/generic-player/generic_player2.gltf" id="3_ouwke"]
+[ext_resource type="PackedScene" uid="uid://b4u0rv6qktl6d" path="res://_source_assets/generic-player/generic_head.gltf" id="4_hgw2w"]
+[ext_resource type="PackedScene" uid="uid://b2l11710ia1vv" path="res://enemies/robot/art/robot1.gltf" id="5_lxobg"]
+[ext_resource type="PackedScene" uid="uid://c22n4vomwu1cs" path="res://enemies/robot/art/robot2.gltf" id="6_lmc10"]
+[ext_resource type="PackedScene" uid="uid://cv584hbxnujil" path="res://enemies/robot/art/tank_shell.gltf" id="7_gwe1l"]
+[ext_resource type="PackedScene" uid="uid://cquxkiw4a2sc1" path="res://enemies/robot/art/robot-spawner.gltf" id="8_uss7l"]
+[ext_resource type="PackedScene" uid="uid://c08a1uhrkl6ns" path="res://items/key/art/wind_up_key.gltf" id="9_bn3b4"]
+[ext_resource type="PackedScene" uid="uid://teatdqhb44se" path="res://player/art/player-druid.gltf" id="10_0ghi3"]
+[ext_resource type="PackedScene" uid="uid://dyo24c5cbdobb" path="res://player/generic_temp/generic_player_ax.gltf" id="11_031fk"]
+[ext_resource type="PackedScene" uid="uid://bng6sl0sm81dy" path="res://player/generic_temp/generic_player_mods.gltf" id="12_x8w6i"]
+[ext_resource type="PackedScene" uid="uid://8vp6ah0ylg5v" path="res://common/building-blocks/block-riser.fbx" id="13_ow4fh"]
+[ext_resource type="PackedScene" uid="uid://clekgh5vnjbn5" path="res://common/building-blocks/block-rail.fbx" id="14_hgw2w"]
+[ext_resource type="PackedScene" uid="uid://doo45gmdtkad3" path="res://common/building-blocks/block-box.fbx" id="16_lmc10"]
+
+[node name="pile-of-parts" type="Node3D" unique_id=363158288]
+
+[node name="muscle-arm" parent="." unique_id=587992015 instance=ExtResource("1_2h57d")]
+transform = Transform3D(0.4330127, 0.25, -1.0927847e-08, 0, -2.1855694e-08, -0.5, -0.25, 0.4330127, -1.8927587e-08, 4.498301, 0, -0.76938677)
+
+[node name="cheeseburger" parent="." unique_id=1416740368 instance=ExtResource("2_us4nv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8431064, 0, 1.9273622)
+
+[node name="blockbench_export" parent="." unique_id=1337152116 instance=ExtResource("3_ouwke")]
+transform = Transform3D(0.9659258, -0.25881913, 3.656529e-08, -3.785517e-08, 0, 1, -0.25881913, -0.9659258, -9.797641e-09, -3.1451163, 0, -2.8818498)
+
+[node name="blockbench_export2" parent="." unique_id=2119289683 instance=ExtResource("4_hgw2w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6161532, 0, -0.38964248)
+
+[node name="blockbench_export3" parent="." unique_id=2069311959 instance=ExtResource("5_lxobg")]
+transform = Transform3D(-0.70710677, 0.49999997, -0.49999997, 0, -0.70710677, -0.70710677, -0.70710677, -0.49999997, 0.49999997, -3.0094726, 4, 1.0370727)
+
+[node name="blockbench_export4" parent="." unique_id=1976803654 instance=ExtResource("6_lmc10")]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -1.8730717, 2, -3.9343686)
+
+[node name="blockbench_export5" parent="." unique_id=1516616765 instance=ExtResource("7_gwe1l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.035540223, 0, 3.5365562)
+
+[node name="blockbench_export6" parent="." unique_id=717225902 instance=ExtResource("8_uss7l")]
+transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, 5.134983, 0, 0.6040391)
+
+[node name="wind_up_key" parent="." unique_id=1364341784 instance=ExtResource("9_bn3b4")]
+transform = Transform3D(0.8660254, 0.5, -2.1855694e-08, 0, -4.371139e-08, -1, -0.5, 0.8660254, -3.7855173e-08, 3.0553286, 1.1920929e-07, 0.70480895)
+
+[node name="blockbench_export7" parent="." unique_id=427480675 instance=ExtResource("10_0ghi3")]
+transform = Transform3D(0.8365164, -0.50000006, -0.22414388, -0.25881907, -4.222196e-08, -0.96592593, 0.4829629, 0.8660254, -0.12940957, -2.187632, 0, -1.7017155)
+
+[node name="blockbench_export8" parent="." unique_id=877264426 instance=ExtResource("11_031fk")]
+transform = Transform3D(0.9659258, 1.131334e-08, 0.25881904, 0.25881904, -4.222196e-08, -0.9659258, 0, 1, -4.371139e-08, 3.7366517, 0, -5.052826)
+
+[node name="blockbench_export9" parent="." unique_id=1534607047 instance=ExtResource("12_x8w6i")]
+transform = Transform3D(0.70710677, 0.49999997, 0.49999997, -0.70710677, 0.49999997, 0.49999997, 0, -0.70710677, 0.70710677, 0.30615067, 0, 2.2165725)
+
+[node name="block-riser" parent="." unique_id=1736666678 instance=ExtResource("13_ow4fh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1355815, 0, -0.33312893)
+
+[node name="block-rail" parent="." unique_id=1126821433 instance=ExtResource("14_hgw2w")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -1.8911242, 0, -4.981958)
+
+[node name="block-box" parent="." unique_id=2098834492 instance=ExtResource("16_lmc10")]
+transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, 5.848015, 0, -5.029544)

@@ -8,6 +8,7 @@
 [ext_resource type="Material" uid="uid://b2v8ykowrwiec" path="res://ui/title-font-material.tres" id="4_i3ouj"]
 [ext_resource type="Material" uid="uid://sy51m5lfobi0" path="res://ui/title-grid-material.tres" id="4_venh2"]
 [ext_resource type="Script" uid="uid://b1r38nw6r8fnc" path="res://common/props/arcade_rotate.gd" id="5_ltgga"]
+[ext_resource type="PackedScene" uid="uid://ba828alotwrnl" path="res://common/props/pile_of_parts.tscn" id="5_venh2"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_vpsdc"]
 material = ExtResource("4_venh2")
@@ -60,7 +61,7 @@ transform = Transform3D(0.8711254, -0.26718578, 0.41201007, 0, 0.8390208, 0.5440
 [node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/SubViewport/Node3D" unique_id=1350067424]
 environment = SubResource("Environment_kdu0b")
 
-[node name="title-sparks" type="CPUParticles3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=265319625]
+[node name="title-logo-particles" type="CPUParticles3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=265319625]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
 amount = 1024
 lifetime = 4.0
@@ -80,6 +81,31 @@ color_ramp = SubResource("Gradient_qxjhs")
 hue_variation_max = 1.0
 anim_speed_min = 8.0
 anim_speed_max = 8.0
+
+[node name="bottom-particles" type="CPUParticles3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=1398911840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4, 0)
+amount = 2400
+lifetime = 7.0
+preprocess = 5.0
+mesh = SubResource("QuadMesh_kdu0b")
+emission_shape = 3
+emission_box_extents = Vector3(14, 1, 1)
+direction = Vector3(0, 1, 0)
+spread = 5.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.25
+initial_velocity_max = 0.5
+angular_velocity_min = -45.0
+angular_velocity_max = 45.0
+angle_max = 360.0
+color = Color(1, 0, 0, 1)
+color_ramp = SubResource("Gradient_qxjhs")
+hue_variation_max = 1.0
+anim_speed_min = 8.0
+anim_speed_max = 8.0
+
+[node name="pile-of-parts" parent="SubViewportContainer/SubViewport/Node3D" unique_id=363158288 instance=ExtResource("5_venh2")]
+transform = Transform3D(-0.33380687, 0, 0.9426415, 0, 1, 0, -0.9426415, 0, -0.33380687, -7.32, 0, 6.075)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1477254935]
 layout_mode = 2
