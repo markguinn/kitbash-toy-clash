@@ -9,6 +9,7 @@
 [ext_resource type="Material" uid="uid://sy51m5lfobi0" path="res://ui/title-grid-material.tres" id="4_venh2"]
 [ext_resource type="Script" uid="uid://b1r38nw6r8fnc" path="res://common/props/arcade_rotate.gd" id="5_ltgga"]
 [ext_resource type="PackedScene" uid="uid://ba828alotwrnl" path="res://common/props/pile_of_parts.tscn" id="5_venh2"]
+[ext_resource type="AudioStream" uid="uid://baw6mnfb8vm47" path="res://enemies/robot/sfx/robot_newschool_9.wav" id="10_ceoqe"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_vpsdc"]
 material = ExtResource("4_venh2")
@@ -43,9 +44,14 @@ render_target_update_mode = 4
 
 [node name="Node3D" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=1163020507]
 
-[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=925347054]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 0.99999994, 0, 8.742278e-08, 0, -1, 0, 4.5, -16)
+[node name="titlescreenCamera" type="Camera3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=925347054]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 0.99999994, 0, 1.509958e-07, 0, -1, 0, 4.5, -16)
 fov = 45.0
+
+[node name="titlescreenCameraFinalPosition" type="Node3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=230921365]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 0.99999994, 0, 1.509958e-07, 0, -1, 6, 5, -1)
 
 [node name="grid" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=1691524190]
 transform = Transform3D(1024, 0, 0, 0, -4.476046e-05, 1024, 0, -1024, -4.476046e-05, 0, 0, 0)
@@ -177,3 +183,9 @@ horizontal_alignment = 1
 script = ExtResource("2_7840x")
 file_path = "res://version.txt"
 metadata/_custom_type_script = "uid://7b24u8emy6rq"
+
+[node name="startGameSound" type="AudioStreamPlayer2D" parent="." unique_id=1971765519]
+unique_name_in_owner = true
+stream = ExtResource("10_ceoqe")
+volume_db = 24.0
+pitch_scale = 0.5

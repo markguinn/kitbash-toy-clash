@@ -22,8 +22,22 @@ func _ready() -> void:
 	if is_primary:
 		grab_focus()
 
+func start_transition_animation() -> void:
+	print("starting scene change transition anim...")
+	if not %titlescreenCamera: print("ERROR: missing %titlescreenCamera")
+	if not %titlescreenCameraFinalPosition: print("ERROR: missing %titlescreenCameraFinalPosition")
+	if not %startGameSound: print("ERROR: missing %startGameSound")
+	%startGameSound.play()
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_SINE)
+	tween.set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(%titlescreenCamera, "global_position", %titlescreenCameraFinalPosition.global_position, 2.0)
 
 func _on_pressed() -> void:
 	if target_scene:
+		# walk toward the arcade console and instert a coin
+		start_transition_animation()
+		# wait for two seconds, then switch levels
+		await get_tree().create_timer(2.0).timeout
 		Game.change_scene(target_scene, params)
 	pass
