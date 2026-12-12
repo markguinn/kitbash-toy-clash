@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://n1f6hx1p5eeu" path="res://player/druid_staff.gd" id="5_3f7r5"]
 [ext_resource type="PackedScene" uid="uid://bvkhp4wy6hlco" path="res://common/magic_projectile.tscn" id="5_7ep3m"]
 [ext_resource type="Script" uid="uid://dwctbgtrj80mq" path="res://common/stat_block.gd" id="6_7ep3m"]
+[ext_resource type="Script" uid="uid://bb7mqdux6xdrk" path="res://common/hit_box.gd" id="8_12ite"]
 
 [sub_resource type="Animation" id="Animation_4bgkc"]
 resource_name = "RESET"
@@ -385,6 +386,30 @@ tracks/39/keys = {
 "update": 0,
 "values": [0.4]
 }
+tracks/40/type = "value"
+tracks/40/imported = false
+tracks/40/enabled = true
+tracks/40/path = NodePath("root/legs/armature6/Skeleton3D/skirt:position")
+tracks/40/interp = 1
+tracks/40/loop_wrap = true
+tracks/40/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/41/type = "value"
+tracks/41/imported = false
+tracks/41/enabled = true
+tracks/41/path = NodePath("root/legs/armature6/Skeleton3D/skirt:scale")
+tracks/41/interp = 1
+tracks/41/loop_wrap = true
+tracks/41/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_7ep3m"]
 resource_name = "attack"
@@ -610,7 +635,7 @@ tracks/25/keys = {
 tracks/26/type = "audio"
 tracks/26/imported = false
 tracks/26/enabled = true
-tracks/26/path = NodePath("root/torso/arm_r/armature2/Skeleton3D/staff/AudioStreamPlayer3D")
+tracks/26/path = NodePath("root/torso/arm_r/Attack SFX")
 tracks/26/interp = 1
 tracks/26/loop_wrap = true
 tracks/26/keys = {
@@ -1192,7 +1217,7 @@ tracks/23/keys = {
 tracks/24/type = "audio"
 tracks/24/imported = false
 tracks/24/enabled = true
-tracks/24/path = NodePath("root/torso/arm_r/armature2/Skeleton3D/staff/AudioStreamPlayer3D")
+tracks/24/path = NodePath("root/torso/arm_r/Attack SFX")
 tracks/24/interp = 1
 tracks/24/loop_wrap = true
 tracks/24/keys = {
@@ -1295,10 +1320,10 @@ tracks/32/path = NodePath("root:position")
 tracks/32/interp = 1
 tracks/32/loop_wrap = true
 tracks/32/keys = {
-"times": PackedFloat32Array(0, 2.9, 3),
-"transitions": PackedFloat32Array(2.143547, 0.4061261, 1),
+"times": PackedFloat32Array(0, 2.8, 3, 3.1, 3.7),
+"transitions": PackedFloat32Array(2.143547, 2.0000012, 0.5, 1.6245049, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, 3, 0), Vector3(0, 0, 0)]
+"values": [Vector3(0, 0, 0), Vector3(0, 2, 0), Vector3(0, 0, 0), Vector3(0, -0.5, 0), Vector3(0, 0, 0)]
 }
 tracks/33/type = "value"
 tracks/33/imported = false
@@ -1343,7 +1368,7 @@ tracks/36/path = NodePath("root/legs/DustParticles:emitting")
 tracks/36/interp = 1
 tracks/36/loop_wrap = true
 tracks/36/keys = {
-"times": PackedFloat32Array(0, 3, 3.9),
+"times": PackedFloat32Array(0, 3, 3.4),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, true, false]
@@ -1385,6 +1410,30 @@ tracks/39/keys = {
 "args": [],
 "method": &"start_blast"
 }]
+}
+tracks/40/type = "value"
+tracks/40/imported = false
+tracks/40/enabled = true
+tracks/40/path = NodePath("root/legs/armature6/Skeleton3D/skirt:position")
+tracks/40/interp = 1
+tracks/40/loop_wrap = true
+tracks/40/keys = {
+"times": PackedFloat32Array(0, 3, 3.1, 3.7),
+"transitions": PackedFloat32Array(1, 0.5, 1.5157167, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0.5, 0), Vector3(0, 0, 0)]
+}
+tracks/41/type = "value"
+tracks/41/imported = false
+tracks/41/enabled = true
+tracks/41/path = NodePath("root/legs/armature6/Skeleton3D/skirt:scale")
+tracks/41/interp = 1
+tracks/41/loop_wrap = true
+tracks/41/keys = {
+"times": PackedFloat32Array(0, 3, 3.1, 3.7),
+"transitions": PackedFloat32Array(1, 0.5, 1.5157167, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(1, 0.85, 1), Vector3(1, 1, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_qmi08"]
@@ -1609,27 +1658,27 @@ tracks/25/keys = {
 }
 tracks/26/type = "value"
 tracks/26/imported = false
-tracks/26/enabled = true
+tracks/26/enabled = false
 tracks/26/path = NodePath("root/legs/DustParticles:emitting")
 tracks/26/interp = 1
 tracks/26/loop_wrap = true
 tracks/26/keys = {
-"times": PackedFloat32Array(0, 0.33333334, 0.6666667, 1),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0.16666663),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [true, true, true, true]
+"values": [true]
 }
 tracks/27/type = "value"
 tracks/27/imported = false
-tracks/27/enabled = true
+tracks/27/enabled = false
 tracks/27/path = NodePath("root/legs/DustParticles:amount")
 tracks/27/interp = 1
 tracks/27/loop_wrap = true
 tracks/27/keys = {
-"times": PackedFloat32Array(0.16666667),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.6666667),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [4]
+"values": [4, 4]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4s4fs"]
@@ -1647,6 +1696,9 @@ script = ExtResource("6_7ep3m")
 attack_cooldown = 350
 special_cooldown = 5000
 metadata/_custom_type_script = "uid://dwctbgtrj80mq"
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_iynve"]
+radius = 30.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7ep3m"]
 render_priority = 1
@@ -1736,6 +1788,21 @@ can_occupy_slots = Array[int]([3])
 stats = SubResource("Resource_7ep3m")
 active_slot = 3
 
+[node name="Attack SFX" type="AudioStreamPlayer3D" parent="root/torso/arm_r" index="0" unique_id=836735331]
+transform = Transform3D(0.9999999, 0, 0, 0, 1.0000001, 0, 0, 0, 0.9999999, 0, 0, 0)
+
+[node name="Special HitBox" type="Area3D" parent="root/torso/arm_r" index="1" unique_id=988726964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, 0)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("8_12ite")
+damage = 100.0
+metadata/_custom_type_script = "uid://bb7mqdux6xdrk"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="root/torso/arm_r/Special HitBox" index="0" unique_id=382196712]
+shape = SubResource("SphereShape3D_iynve")
+debug_color = Color(0.99058026, 0.06194756, 0.18710479, 0.41960785)
+
 [node name="Skeleton3D" parent="root/torso/arm_r/armature2" parent_id_path=PackedInt32Array(1161381965) index="0" unique_id=950114160]
 transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1, 0, 0, 0)
 bones/0/rotation = Quaternion(0.2018454, 0.56228477, 0.12165683, 0.7926499)
@@ -1800,8 +1867,6 @@ scale_amount_max = 0.8
 scale_amount_curve = SubResource("Curve_3f7r5")
 color = Color(0.9607843, 0.83137256, 0.03137255, 1)
 
-[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="root/torso/arm_r/armature2/Skeleton3D/staff" index="1" unique_id=836735331]
-
 [node name="head" parent="root/torso" index="2" unique_id=1289729517]
 script = ExtResource("3_w436l")
 can_occupy_slots = Array[int]([0])
@@ -1864,8 +1929,6 @@ bones/1/scale = Vector3(1, 1.0000005, 1.0000001)
 emitting = false
 amount = 20
 lifetime = 0.4
-one_shot = true
-explosiveness = 0.61
 randomness = 0.63
 lifetime_randomness = 0.78
 mesh = SubResource("SphereMesh_l7t1d")
