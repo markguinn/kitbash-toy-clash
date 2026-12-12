@@ -55,7 +55,6 @@ size = Vector2(2, 2)
 [node name="StandardCamera" type="Camera3D" unique_id=1236166285 groups=["camera_options"]]
 transform = Transform3D(1, 0, 0, 0, 0.64278764, 0.76604444, 0, -0.76604444, 0.64278764, 0, 0, 0)
 environment = SubResource("Environment_01681")
-v_offset = -2.0
 projection = 1
 size = 40.0
 near = 0.001

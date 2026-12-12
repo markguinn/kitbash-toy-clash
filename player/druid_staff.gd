@@ -2,6 +2,7 @@ class_name DruidStaffBodyPart
 extends RangedAttackBodyPart
 
 @onready var special_hit_box: HitBox = $"Special HitBox"
+@onready var special_forecast_particles: CPUParticles3D = %"Special ForecastParticles"
 
 func _ready() -> void:
 	super._ready()
@@ -14,10 +15,22 @@ func start_blast() -> void:
 	special_hit_box.enable()
 
 
-func _on_special_start(_dir: Vector3) -> void:
+func little_tremor(intensity: float = VFX.TREMOR) -> void:
+	VFX.shake(VFX.SHORT, intensity * 0.3)
+	VFX.flash(VFX.SHORT, intensity, VFX.Flash.BLAND)
+
+
+func _on_special_start(dir: Vector3) -> void:
 	in_special = true
+	container.can_move = false
+	var cam := get_viewport().get_camera_3d()
+	var facing_cam := Coords.angle_to_vec3(-Coords.vec3_to_angle(dir) + cam.rotation.y)
+	special_forecast_particles.emission_ring_axis = facing_cam
 
 
 func _on_special_end(_dir: Vector3) -> void:
 	special_hit_box.disable()
 	in_special = false
+	# WARNING: if there are other things that freeze the body in place
+	# this may not age well
+	container. can_move = true 

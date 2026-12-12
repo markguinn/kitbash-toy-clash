@@ -80,7 +80,7 @@ func flash(seconds = MID, intensity = QUAKE, type = Flash.NEUTRAL) ->void:
 		env.glow_bloom = intensity * vfx_intensity_setting
 		match type:
 			Flash.LIGHT:
-				env.adjustment_brightness = 1.0 + 2.0 * intensity * vfx_intensity_setting
+				env.adjustment_brightness = 1.0 + 2.5 * intensity * vfx_intensity_setting
 			Flash.DARK:
 				env.glow_bloom = 0.0 # bloom doesn't look nice with this one
 				env.adjustment_brightness = 1.0 - intensity * 1.2
