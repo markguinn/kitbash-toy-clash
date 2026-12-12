@@ -13,10 +13,29 @@
 [ext_resource type="Texture2D" uid="uid://cyx72ioxi226b" path="res://common/alt-palettes/mojave20-8x.png" id="11_521fm"]
 [ext_resource type="Texture2D" uid="uid://2p5wmbj6psti" path="res://common/alt-palettes/soft4-8x.png" id="12_akryl"]
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hchdm"]
+
+[sub_resource type="Sky" id="Sky_hchdm"]
+sky_material = SubResource("ProceduralSkyMaterial_hchdm")
+
+[sub_resource type="Environment" id="Environment_01681"]
+background_mode = 2
+sky = SubResource("Sky_hchdm")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.2
+glow_enabled = true
+glow_bloom = 0.31
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.08729244, 0.09909239, 0.11745364, 1)
+fog_density = 0.8566
+adjustment_enabled = true
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_751em"]
 render_priority = 0
 shader = ExtResource("2_8ifw7")
-shader_parameter/size = Vector2(2, 2)
+shader_parameter/size = Vector2(4, 3)
 shader_parameter/quantization_algorithm = 0
 shader_parameter/palette_texture = ExtResource("3_11uis")
 shader_parameter/palette_size = Vector2(9, 9)
@@ -35,6 +54,7 @@ size = Vector2(2, 2)
 
 [node name="StandardCamera" type="Camera3D" unique_id=1236166285 groups=["camera_options"]]
 transform = Transform3D(1, 0, 0, 0, 0.64278764, 0.76604444, 0, -0.76604444, 0.64278764, 0, 0, 0)
+environment = SubResource("Environment_01681")
 v_offset = -2.0
 projection = 1
 size = 40.0

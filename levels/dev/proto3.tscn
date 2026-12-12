@@ -12,24 +12,6 @@
 [ext_resource type="Texture2D" uid="uid://mg6lqudn1f05" path="res://common/vfx/pixelated/crt-effect.png" id="14_lbjwt"]
 [ext_resource type="Script" uid="uid://18fy30k87d84" path="res://player/player_input_source.gd" id="16_1akfh"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hchdm"]
-
-[sub_resource type="Sky" id="Sky_hchdm"]
-sky_material = SubResource("ProceduralSkyMaterial_hchdm")
-
-[sub_resource type="Environment" id="Environment_iynve"]
-background_mode = 2
-sky = SubResource("Sky_hchdm")
-ambient_light_source = 2
-ambient_light_color = Color(1, 1, 1, 1)
-ambient_light_energy = 0.2
-glow_enabled = true
-glow_bloom = 0.31
-fog_enabled = true
-fog_mode = 1
-fog_light_color = Color(0.08729244, 0.09909239, 0.11745364, 1)
-fog_density = 0.8566
-
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_iynve"]
 
 [sub_resource type="Gradient" id="Gradient_eaxg1"]
@@ -74,9 +56,6 @@ dialog_text = "You can end your run here or use a magic crystal to continue. You
 dialog_autowrap = true
 cancel_button_text = "End Run"
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=347613716]
-environment = SubResource("Environment_iynve")
-
 [node name="[crt effect]" type="CanvasLayer" parent="." unique_id=2027285743]
 layer = 2
 visible = false
@@ -99,6 +78,7 @@ stretch_mode = 2
 shape = SubResource("WorldBoundaryShape3D_iynve")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=692776542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0823364, -0.00012207031, -4.96167)
 mesh = SubResource("PlaneMesh_iynve")
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=1720288672]

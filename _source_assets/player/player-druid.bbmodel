@@ -22,7 +22,7 @@
       "color": 6,
       "origin": [0, 49, 0],
       "rotation": [0, 0, 0],
-      "shading": "flat",
+      "shading": "smooth",
       "export": true,
       "visibility": true,
       "locked": false,
@@ -1197,7 +1197,7 @@
       "color": 6,
       "origin": [0, 0, 0],
       "rotation": [0, 0, 0],
-      "shading": "flat",
+      "shading": "smooth",
       "export": true,
       "visibility": true,
       "locked": false,
@@ -2153,7 +2153,7 @@
       "color": 6,
       "origin": [0, -4, 0],
       "rotation": [0, 0, 0],
-      "shading": "flat",
+      "shading": "smooth",
       "export": true,
       "visibility": true,
       "locked": false,
@@ -2678,7 +2678,7 @@
       "color": 6,
       "origin": [0, -4, 0],
       "rotation": [0, 0, 0],
-      "shading": "flat",
+      "shading": "smooth",
       "export": true,
       "visibility": true,
       "locked": false,
@@ -3203,7 +3203,7 @@
       "color": 1,
       "origin": [28, -4, 0],
       "rotation": [0, 0, 0],
-      "shading": "flat",
+      "shading": "smooth",
       "export": true,
       "visibility": true,
       "locked": false,
@@ -3498,7 +3498,7 @@
       "color": 1,
       "origin": [-28, -4, 0],
       "rotation": [0, 0, 0],
-      "shading": "flat",
+      "shading": "smooth",
       "export": true,
       "visibility": true,
       "locked": false,
@@ -3793,7 +3793,7 @@
       "color": 5,
       "origin": [0, 57.3, 0],
       "rotation": [0, 0, 0],
-      "shading": "flat",
+      "shading": "smooth",
       "export": true,
       "visibility": true,
       "locked": false,
@@ -4104,7 +4104,7 @@
       "color": 5,
       "origin": [0, -27, 0],
       "rotation": [0, 0, 0],
-      "shading": "flat",
+      "shading": "smooth",
       "export": true,
       "visibility": true,
       "locked": false,
@@ -5083,7 +5083,7 @@
       "color": 2,
       "origin": [0, 68.2, 0],
       "rotation": [0, 0, 0],
-      "shading": "flat",
+      "shading": "smooth",
       "export": true,
       "visibility": true,
       "locked": false,
@@ -9582,7 +9582,7 @@
       "color": 5,
       "origin": [-27, 0, 0],
       "rotation": [0, 0, 0],
-      "shading": "flat",
+      "shading": "smooth",
       "export": true,
       "visibility": true,
       "locked": false,
@@ -11754,7 +11754,7 @@
       "color": 5,
       "origin": [0, 60.9, 0],
       "rotation": [0, 0, 0],
-      "shading": "flat",
+      "shading": "smooth",
       "export": true,
       "visibility": true,
       "locked": false,
@@ -12697,7 +12697,7 @@
       "allow_mirror_modeling": true
     },
     {
-      "isOpen": true,
+      "isOpen": false,
       "uuid": "7d8b0bf6-7824-487a-04bd-550180950016",
       "type": "armature",
       "name": "armature",
@@ -12764,7 +12764,7 @@
       "allow_mirror_modeling": true
     },
     {
-      "isOpen": true,
+      "isOpen": false,
       "uuid": "5350c6f3-a1db-af81-16d3-0be68f0a53be",
       "type": "armature",
       "name": "armature",
@@ -13156,7 +13156,7 @@
       "shade": true,
       "mirror_uv": false,
       "autouv": 0,
-      "isOpen": false,
+      "isOpen": true,
       "primary_selected": false
     },
     {
@@ -13179,7 +13179,7 @@
       "shade": true,
       "mirror_uv": false,
       "autouv": 0,
-      "isOpen": false,
+      "isOpen": true,
       "primary_selected": false
     },
     {
@@ -13202,7 +13202,7 @@
       "shade": true,
       "mirror_uv": false,
       "autouv": 0,
-      "isOpen": false,
+      "isOpen": true,
       "primary_selected": false
     },
     {
@@ -13248,7 +13248,7 @@
       "shade": true,
       "mirror_uv": false,
       "autouv": 0,
-      "isOpen": false,
+      "isOpen": true,
       "primary_selected": false
     }
   ],
@@ -13263,7 +13263,7 @@
           "children": [
             {
               "uuid": "f9eb51c0-77a9-542f-d545-35f7935e7e92",
-              "isOpen": false,
+              "isOpen": true,
               "children": [
                 {
                   "uuid": "fa202889-adfc-780f-23c6-dd6b07072f68",
@@ -13293,7 +13293,7 @@
             },
             {
               "uuid": "8b06fc4a-e5e6-6c8f-5a18-31ea1630d8ae",
-              "isOpen": false,
+              "isOpen": true,
               "children": [
                 {
                   "uuid": "36329b59-d8ba-cb4e-2698-fd0a19c9918f",
@@ -13330,11 +13330,11 @@
             },
             {
               "uuid": "db95a4e1-a7bf-e5a6-f8f1-f15f940c71ed",
-              "isOpen": false,
+              "isOpen": true,
               "children": [
                 {
                   "uuid": "7d8b0bf6-7824-487a-04bd-550180950016",
-                  "isOpen": true,
+                  "isOpen": false,
                   "children": [
                     "3d516038-fe0d-3c86-6a05-6b6e923c5a33",
                     {
@@ -13357,7 +13357,7 @@
                 },
                 {
                   "uuid": "5350c6f3-a1db-af81-16d3-0be68f0a53be",
-                  "isOpen": true,
+                  "isOpen": false,
                   "children": [
                     "7030c61b-55ab-0231-1bce-7567f1f17aae",
                     {
@@ -13384,7 +13384,7 @@
             "a8f41233-1445-ae27-eae1-be97c8a65dc2",
             {
               "uuid": "3c50d45c-b14d-ad44-6e46-29623f46334f",
-              "isOpen": false,
+              "isOpen": true,
               "children": [
                 "18632baf-9895-3217-f31f-6d333d293d7e",
                 "f8d4abe7-220a-500d-00ea-5d3b6f360a21",

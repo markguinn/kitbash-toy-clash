@@ -122,7 +122,8 @@ func _attack() -> void:
 	is_attacking = true
 	animation_tree.set("parameters/attack/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 	body_root.attack_start.emit(cur_dir)
-	await animation_player.animation_finished
+	await animation_tree.animation_started
+	await animation_tree.animation_finished
 	body_root.attack_end.emit(cur_dir)
 	is_attacking = false
 
@@ -131,16 +132,11 @@ func _special_attack() -> void:
 	if not body_root.can_special:
 		return
 	is_attacking = true
-	_tween_overrides_blend(1)
 	body_root.special_start.emit(cur_dir)
-	# TODO: this is just temporary. i think we'll want to either
-	# based this on the animation (and make it a one-shot) or 
-	# let the body parts send the special_end event and have total control
-	# or maybe put it in the stat block. let's cross that bridge after
-	# we've designed some of these though
-	await get_tree().create_timer(2.0).timeout
+	animation_tree.set("parameters/special/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+	await animation_tree.animation_started
+	await animation_tree.animation_finished
 	body_root.special_end.emit(cur_dir)
-	_tween_overrides_blend(0)
 	is_attacking = false
 
 
@@ -148,11 +144,11 @@ func _dash() -> void:
 	if not body_root.can_dash:
 		return
 	is_dashing = true
-	_tween_overrides_blend(-1)
+	animation_tree.set("parameters/dash/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 	body_root.dash_start.emit(cur_dir)
-	await get_tree().create_timer(body_root.stats.dash_length).timeout
+	await animation_tree.animation_started
+	await animation_tree.animation_finished
 	body_root.dash_end.emit(cur_dir)
-	_tween_overrides_blend(0)
 	is_dashing = false
 
 
