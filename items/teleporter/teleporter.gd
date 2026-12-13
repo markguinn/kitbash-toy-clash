@@ -42,9 +42,9 @@ func _on_body_entered(body: Node3D) -> void:
 		if target:
 			teleport_start.emit(body)
 			_do_teleport.call_deferred(body, target)
-			target.extra_flash = EXTRA_FLASH_AMOUNT
 		else:
 			particles.restart()
+			VFX.shake(VFX.SHORT, VFX.TREMOR / 2)
 			body.velocity.y = BOUNCE_VELOCITY
 
 
@@ -55,11 +55,13 @@ func _do_teleport(body: Player, dest: Node3D) -> void:
 	
 	# TODO: fun sfx
 	particles.restart()
+	VFX.shake(VFX.SHORT, VFX.TREMOR / 2)
 	var tween := create_tween()
 	tween.set_ease(Tween.EASE_IN)
 	tween.set_trans(Tween.TRANS_QUAD)
 	tween.tween_property(body, "scale", Vector3.ONE * 0.1, BODY_ANIM_TIME)
 	tween.parallel().tween_property(body, "rotation", end_rot, BODY_ANIM_TIME)
+	tween.parallel().tween_property(body, "global_position", global_position, BODY_ANIM_TIME)
 	await tween.finished
 	
 	body.global_position = dest.global_position
@@ -68,8 +70,11 @@ func _do_teleport(body: Player, dest: Node3D) -> void:
 	# the rotation before the animation starts and then the start
 	# and end values look the same?
 	body.rotation = start_rot
+	VFX.flash(VFX.SHORT, VFX.TREMOR, VFX.Flash.LIGHT)
+	VFX.shake(VFX.SHORT, VFX.TREMOR / 2)
 
 	target.particles.restart()
+	target.extra_flash = EXTRA_FLASH_AMOUNT
 	tween = create_tween()
 	tween.set_ease(Tween.EASE_OUT)
 	tween.set_trans(Tween.TRANS_QUAD)
