@@ -1,33 +1,95 @@
 [gd_scene format=3 uid="uid://dai37pik80w13"]
 
 [ext_resource type="Script" uid="uid://bmbm231jv5a85" path="res://items/teleporter/teleporter.gd" id="1_abueq"]
+[ext_resource type="Material" uid="uid://btpoknpmy7qmm" path="res://common/projectile-trail-material.tres" id="2_82pv5"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_iynve"]
 radius = 1.0
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_abueq"]
+noise_type = 3
+frequency = 0.03
+fractal_lacunarity = 1.5
+fractal_gain = 0.8
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_82pv5"]
+resource_local_to_scene = true
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_abueq")
+seamless = true
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shwpk"]
-vertex_color_use_as_albedo = true
-albedo_color = Color(0.9137255, 0.24705882, 0.007843138, 1)
-metallic = 0.88
-metallic_specular = 0.8
+resource_local_to_scene = true
+albedo_texture = SubResource("NoiseTexture2D_82pv5")
 emission_enabled = true
-emission = Color(0.9137255, 0.24705882, 0.007843138, 1)
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.0
+uv1_scale = Vector3(1.5, 1, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_iynve"]
+resource_local_to_scene = true
 material = SubResource("StandardMaterial3D_shwpk")
-top_radius = 1.0
-bottom_radius = 1.0
+top_radius = 2.0
+bottom_radius = 2.0
 height = 0.1
-radial_segments = 32
+radial_segments = 16
 rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_abueq"]
+albedo_color = Color(0.029506557, 0.029506557, 0.029506557, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_abueq"]
+material = SubResource("StandardMaterial3D_abueq")
+inner_radius = 1.8
+outer_radius = 2.2
+rings = 32
+ring_segments = 4
+
+[sub_resource type="QuadMesh" id="QuadMesh_dcyhi"]
+material = ExtResource("2_82pv5")
+
+[sub_resource type="Gradient" id="Gradient_ftb8w"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
 [node name="Teleporter" type="Area3D" unique_id=782563933]
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("1_abueq")
+pulse_range = 0.3
+flash_speed = 1.0
+flash_intensity = 0.3
+flash_curve = 14.928512
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1117589953]
 shape = SubResource("SphereShape3D_iynve")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=123839462]
 mesh = SubResource("CylinderMesh_iynve")
+
+[node name="OuterEdge" type="MeshInstance3D" parent="." unique_id=252191739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("TorusMesh_abueq")
+
+[node name="Particles" type="CPUParticles3D" parent="." unique_id=268300413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+cast_shadow = 0
+emitting = false
+amount = 100
+one_shot = true
+explosiveness = 1.0
+randomness = 0.83
+lifetime_randomness = 0.8
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("QuadMesh_dcyhi")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 5.0
+emission_ring_radius = 2.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 1, 0)
+initial_velocity_max = 1.0
+scale_amount_min = 0.1
+scale_amount_max = 0.1
+color_ramp = SubResource("Gradient_ftb8w")

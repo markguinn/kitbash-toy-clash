@@ -140,15 +140,26 @@ func _get_env() -> Environment:
 		return cam.environment
 	return null
 
+
+func get_shake_offset(strength: float = 1.0, speed: float = SHAKE_SPEED) -> Vector2:
+	var noise_idx := Time.get_ticks_msec() * speed
+	return Vector2(
+		noise.get_noise_2d(1, noise_idx) * strength,
+		noise.get_noise_2d(100, noise_idx) * strength,
+	)
+
+func get_smooth_shake_offset(strength: float = 1.0, speed: float = SHAKE_SPEED) -> Vector2:
+	var noise_idx := Now.sec * speed
+	return Vector2(
+		cos(noise_idx) * strength,
+		sin(noise_idx) * strength,
+	)
+
 func _process(delta: float) -> void:
 	var cam: Camera3D = get_viewport().get_camera_3d()
 	if not cam: return
 	if shake_strength > 0.0:
 		shake_strength = move_toward(shake_strength, 0.0, shake_decay * delta)
-		var noise_idx := Time.get_ticks_msec() * SHAKE_SPEED
-		var shake_offset := Vector2(
-			noise.get_noise_2d(1, noise_idx),
-			noise.get_noise_2d(100, noise_idx),
-		)
-		cam.h_offset = shake_offset.x * shake_strength
-		cam.v_offset = shake_offset.y * shake_strength
+		var shake_offset := get_shake_offset(shake_strength)
+		cam.h_offset = shake_offset.x
+		cam.v_offset = shake_offset.y

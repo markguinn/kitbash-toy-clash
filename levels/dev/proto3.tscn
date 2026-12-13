@@ -124,6 +124,7 @@ target = NodePath("../Teleporter")
 
 [node name="Teleporter3" parent="." unique_id=806053466 instance=ExtResource("7_mf8xq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.725779, 0, 6.953491)
+color = Color(0.28216815, 0.6047233, 0.32195923, 1)
 
 [node name="CollectableBurger" parent="." unique_id=1849066248 instance=ExtResource("8_ii45p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 5, 0)
