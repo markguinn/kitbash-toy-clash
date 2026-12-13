@@ -87,9 +87,9 @@ func change_scene(new_scene_path: String, params = {}) -> void:
 	container.remove_child(cur_scene)
 	container.add_child(new_instance)
 	cur_scene.queue_free()
-	var t = get_tree()
-	if t:
-		await get_tree().physics_frame
+	#var t = get_tree()
+	#if t:
+		#await get_tree().physics_frame
 	#StateManager.manage_scene.call_deferred(new_instance, new_scene_path, params)
 	scene_changed.emit.call_deferred()
 #
@@ -97,6 +97,7 @@ func change_scene(new_scene_path: String, params = {}) -> void:
 		#VFX.white_in()
 #
 	is_changing = false
+	Log.info(self, "scene change complete")
 
 
 func quit_to_title() -> void:

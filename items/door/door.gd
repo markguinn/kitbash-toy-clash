@@ -11,6 +11,8 @@ signal closed
 ## If true, and if a switch is present, the door will close when the switch rearms.
 ## If false, the door will remain open indefinitely (unless close_after_seconds is set)
 @export var close_when_switch_rearms := false
+## If true, the door's relationship to keys and switches is inverted
+@export var inverted := false
 ## If non-zero, the door will close again this many seconds after the player moves out of range.
 ## If zero, the door remains open indefinitely (unless tied to a switch)
 @export var close_after_seconds := 0.0
@@ -34,8 +36,12 @@ func _ready() -> void:
 	
 	if switch:
 		if close_when_switch_rearms:
-			switch.triggered.connect(open)
-			switch.rearmed.connect(close)
+			if inverted:
+				switch.rearmed.connect(open)
+				switch.triggered.connect(close)
+			else:
+				switch.triggered.connect(open)
+				switch.rearmed.connect(close)
 		else:
 			switch.triggered.connect(toggle)
 		if requires_key:
@@ -67,8 +73,13 @@ func _on_body_exited(body: Node3D) -> void:
 
 func _can_open(player: Player) -> bool:
 	if switch:
-		return false
+		if inverted:
+			return !switch.is_triggered
+		else:
+			return switch.is_triggered
 	if requires_key:
+		if inverted:
+			return player.inventory.keys == 0 # will we use this? maybe? seems kinda wild
 		return player.inventory.keys > 0
 	return true
 

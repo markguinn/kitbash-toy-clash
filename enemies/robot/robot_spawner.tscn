@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://xldcauwg5ipv" path="res://enemies/spawner.tscn" id="1_f0pr2"]
 [ext_resource type="PackedScene" uid="uid://6kthxvx2vud2" path="res://enemies/robot/basic_robot.tscn" id="2_a612p"]
 [ext_resource type="PackedScene" uid="uid://cquxkiw4a2sc1" path="res://enemies/robot/art/robot-spawner.gltf" id="2_ve2p4"]
+[ext_resource type="PackedScene" uid="uid://bpyf0wel0ps62" path="res://enemies/robot/flamethrower_robot.tscn" id="3_itf83"]
 [ext_resource type="Texture2D" uid="uid://33mlkdw3htne" path="res://enemies/robot/art/robot-spawner_0.png" id="4_6kx27"]
 [ext_resource type="Texture2D" uid="uid://4mlap3lbjrd2" path="res://common/vfx/flame-particle-tex.png" id="5_tm7aj"]
 
@@ -12,7 +13,7 @@ size = Vector3(8, 10, 8)
 [sub_resource type="BoxShape3D" id="BoxShape3D_tm7aj"]
 size = Vector3(8.2, 10, 8.2)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_tm7aj"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_6kx27"]
 viewport_path = NodePath("HealthBar/the/health")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6kx27"]
@@ -260,8 +261,9 @@ point_count = 2
 metadata/_snap_enabled = true
 
 [node name="RobotSpawner" unique_id=1330096657 instance=ExtResource("1_f0pr2")]
-enemy_type = ExtResource("2_a612p")
-spawn_seconds = 5.0
+enemy_types = Array[PackedScene]([ExtResource("2_a612p"), ExtResource("3_itf83")])
+enemy_type_weight = Array[int]([20, 1])
+spawn_max_seconds = 10.0
 
 [node name="CollisionShape3D" parent="." index="0" unique_id=723521642]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
@@ -280,7 +282,7 @@ transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 13.680382, 0)
 [node name="the" parent="HealthBar" index="0" unique_id=1753161793]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5135441, 0)
 render_priority = 2
-texture = SubResource("ViewportTexture_tm7aj")
+texture = SubResource("ViewportTexture_6kx27")
 
 [node name="HealthLabel" parent="." index="4" unique_id=506479108]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.361246, 0)
@@ -289,31 +291,31 @@ render_priority = 2
 [node name="Body" parent="." index="5" unique_id=1906375604 instance=ExtResource("2_ve2p4")]
 transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
 
-[node name="top" parent="Body/root" parent_id_path=PackedInt32Array(1906375604, 1772651598) index="2" unique_id=905141506]
+[node name="top" parent="Body/root" parent_id_path=PackedInt32Array(1906375604, 1420814219) index="2" unique_id=1180129682]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07180246, 0)
 
-[node name="sphere" parent="Body/root/top" index="1" unique_id=1325692254]
+[node name="sphere" parent="Body/root/top" index="1" unique_id=1501974556]
 surface_material_override/0 = SubResource("StandardMaterial3D_6kx27")
 
-[node name="sphere2" parent="Body/root/top" index="2" unique_id=1874133380]
+[node name="sphere2" parent="Body/root/top" index="2" unique_id=2028004612]
 surface_material_override/0 = SubResource("StandardMaterial3D_looog")
 
-[node name="sphere3" parent="Body/root/top" index="3" unique_id=654023430]
+[node name="sphere3" parent="Body/root/top" index="3" unique_id=255361607]
 surface_material_override/0 = SubResource("StandardMaterial3D_looog")
 
-[node name="sphere4" parent="Body/root/top" index="4" unique_id=1021480225]
+[node name="sphere4" parent="Body/root/top" index="4" unique_id=815880007]
 surface_material_override/0 = SubResource("StandardMaterial3D_6kx27")
 
-[node name="sphere5" parent="Body/root/top" index="5" unique_id=1784042876]
+[node name="sphere5" parent="Body/root/top" index="5" unique_id=1607220301]
 surface_material_override/0 = SubResource("StandardMaterial3D_looog")
 
-[node name="sphere6" parent="Body/root/top" index="6" unique_id=242286061]
+[node name="sphere6" parent="Body/root/top" index="6" unique_id=67849579]
 surface_material_override/0 = SubResource("StandardMaterial3D_looog")
 
-[node name="sphere7" parent="Body/root/top" index="7" unique_id=1457882268]
+[node name="sphere7" parent="Body/root/top" index="7" unique_id=250919322]
 surface_material_override/0 = SubResource("StandardMaterial3D_looog")
 
-[node name="sphere8" parent="Body/root/top" index="8" unique_id=1226127620]
+[node name="sphere8" parent="Body/root/top" index="8" unique_id=1849727934]
 surface_material_override/0 = SubResource("StandardMaterial3D_looog")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="6" unique_id=720406468]

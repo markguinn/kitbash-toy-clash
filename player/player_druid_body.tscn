@@ -1914,7 +1914,6 @@ scale_amount_max = 0.2
 color = Color(0.9607843, 0.83137256, 0.03137255, 1)
 
 [node name="Special ForecastParticles" type="CPUParticles3D" parent="root/torso/arm_r/armature2/Skeleton3D/staff/ProjectileStart" index="1" unique_id=1452058533]
-unique_name_in_owner = true
 emitting = false
 amount = 150
 lifetime = 0.7

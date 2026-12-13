@@ -2,7 +2,7 @@ class_name DruidStaffBodyPart
 extends RangedAttackBodyPart
 
 @onready var special_hit_box: HitBox = $"Special HitBox"
-@onready var special_forecast_particles: CPUParticles3D = %"Special ForecastParticles"
+@onready var special_forecast_particles: CPUParticles3D = $"armature2/Skeleton3D/staff/ProjectileStart/Special ForecastParticles"
 
 func _ready() -> void:
 	super._ready()

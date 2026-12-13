@@ -148,13 +148,21 @@ script = ExtResource("2_ouiyl")
 target_scene = "uid://1v3fh6jbs7qx"
 metadata/_custom_type_script = "uid://6arxcfsx130h"
 
+[node name="Proto4" type="Button" parent="VBoxContainer" unique_id=915861262]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Gameplay Test"
+script = ExtResource("2_ouiyl")
+target_scene = "uid://dk2e5l8u3ficf"
+is_primary = true
+metadata/_custom_type_script = "uid://6arxcfsx130h"
+
 [node name="Proto3" type="Button" parent="VBoxContainer" unique_id=1740031930]
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Level Playground"
 script = ExtResource("2_ouiyl")
 target_scene = "uid://du6k1r740y7ug"
-is_primary = true
 metadata/_custom_type_script = "uid://6arxcfsx130h"
 
 [node name="TestTwoPlayer" type="Button" parent="VBoxContainer" unique_id=1963234811]
