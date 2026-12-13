@@ -8,7 +8,7 @@ signal player_died(enemy, hit_box)
 signal player_added(player: Player, name: String)
 @warning_ignore("unused_signal")
 signal player_removed(player: Player)
-signal scene_changed
+signal scene_changed(new_scene: Node3D)
 
 var confirm_dlg: AcceptDialog
 var pick_dlg
@@ -91,7 +91,7 @@ func change_scene(new_scene_path: String, params = {}) -> void:
 	#if t:
 		#await get_tree().physics_frame
 	#StateManager.manage_scene.call_deferred(new_instance, new_scene_path, params)
-	scene_changed.emit.call_deferred()
+	scene_changed.emit.call_deferred(new_instance)
 #
 	#if fade_in:
 		#VFX.white_in()

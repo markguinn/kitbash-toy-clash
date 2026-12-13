@@ -204,5 +204,6 @@ metadata/_custom_type_script = "uid://7b24u8emy6rq"
 [node name="startGameSound" type="AudioStreamPlayer2D" parent="." unique_id=1971765519]
 unique_name_in_owner = true
 stream = ExtResource("11_rak4g")
-volume_db = 24.0
+volume_db = -6.0
 pitch_scale = 0.25
+bus = &"Echo"

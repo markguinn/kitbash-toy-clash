@@ -1,5 +1,7 @@
 class_name Level extends Node3D
 
+@export_enum("bounce", "focus", "boss") var music: String = "focus"
+
 #region Properties
 
 static var current: Level

@@ -4,7 +4,30 @@
 [ext_resource type="PackedScene" uid="uid://d258f6hbtesvg" path="res://ui/dev/dev_title_screen.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://b4cp2qceytdh1" path="res://ui/hud/hud.tscn" id="2_1bvp3"]
 [ext_resource type="Script" uid="uid://mieqigl3aolc" path="res://globals/scene_cache_warmer.gd" id="3_h2yge"]
+[ext_resource type="AudioStream" uid="uid://eln5ts7niuni" path="res://common/music/kitbash_boss_theme_v1.wav" id="4_272bh"]
 [ext_resource type="AudioStream" uid="uid://blxvr8dpiu875" path="res://common/music/bounce.ogg" id="4_lquwl"]
+[ext_resource type="AudioStream" uid="uid://cp7dml4crqgem" path="res://common/music/kitbash_drone_focus_wip.wav" id="5_5vw27"]
+[ext_resource type="Script" uid="uid://beasbx5f3dty8" path="res://background_music.gd" id="6_5vw27"]
+
+[sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_lquwl"]
+clip_count = 3
+clip_0/name = &"bounce"
+clip_0/stream = ExtResource("4_lquwl")
+clip_0/auto_advance = 0
+clip_1/name = &"boss"
+clip_1/stream = ExtResource("4_272bh")
+clip_1/auto_advance = 0
+clip_2/name = &"focus"
+clip_2/stream = ExtResource("5_5vw27")
+clip_2/auto_advance = 0
+_transitions = {
+Vector2i(-1, -1): {
+"fade_beats": 1.0,
+"fade_mode": 3,
+"from_time": 0,
+"to_time": 1
+}
+}
 
 [node name="Main" type="Node3D" unique_id=1447503994]
 script = ExtResource("1_0xm2m")
@@ -12,9 +35,11 @@ script = ExtResource("1_0xm2m")
 [node name="HUD" parent="." unique_id=709233409 instance=ExtResource("2_1bvp3")]
 
 [node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1167209230]
-stream = ExtResource("4_lquwl")
+stream = SubResource("AudioStreamInteractive_lquwl")
 volume_db = -6.5
 autoplay = true
+bus = &"Music"
+script = ExtResource("6_5vw27")
 
 [node name="SceneContainer" type="Node3D" parent="." unique_id=329446184 groups=["scene_container"]]
 
