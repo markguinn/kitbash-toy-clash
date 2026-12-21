@@ -9,7 +9,7 @@ signal teleport_start(body: Player)
 signal teleport_complete(body: Player)
 
 @export var color: Color = Color("e93f02")
-@export var target: Node3D
+@export var target: Teleporter
 @export var cooldown_sec := 1.0
 @export var is_active := true
 
@@ -22,6 +22,8 @@ signal teleport_complete(body: Player)
 
 @onready var mesh_instance: MeshInstance3D = $MeshInstance3D
 @onready var particles: CPUParticles3D = $Particles
+@onready var sfx_enter: AudioStreamPlayer3D = $SFX/Enter
+@onready var sfx_arrive: AudioStreamPlayer3D = $SFX/Arrive
 
 # this lets teleporters that are close not look identical
 var randomizer: float = 0.0
@@ -44,6 +46,7 @@ func _on_body_entered(body: Node3D) -> void:
 			_do_teleport.call_deferred(body, target)
 		else:
 			particles.restart()
+			sfx_arrive.play()
 			VFX.shake(VFX.SHORT, VFX.TREMOR / 2)
 			body.velocity.y = BOUNCE_VELOCITY
 
@@ -53,7 +56,7 @@ func _do_teleport(body: Player, dest: Node3D) -> void:
 	var start_rot := body.rotation
 	var end_rot := start_rot + Vector3(0, PI * 2.0, 0)
 	
-	# TODO: fun sfx
+	sfx_enter.play()
 	particles.restart()
 	VFX.shake(VFX.SHORT, VFX.TREMOR / 2)
 	var tween := create_tween()
@@ -75,6 +78,7 @@ func _do_teleport(body: Player, dest: Node3D) -> void:
 
 	target.particles.restart()
 	target.extra_flash = EXTRA_FLASH_AMOUNT
+	target.sfx_arrive.play()
 	tween = create_tween()
 	tween.set_ease(Tween.EASE_OUT)
 	tween.set_trans(Tween.TRANS_QUAD)

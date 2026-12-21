@@ -33,9 +33,12 @@ var offset_vector: Vector3
 var cur_zoom_speed := 0.0
 var cur_move_speed := 0.0
 
+@onready var pp_mesh: PostProcessingMesh = $PostProcessingMesh
+
 
 func _ready() -> void:
 	_update_offset_vector()
+	make_current.call_deferred()
 
 
 func _process(delta: float) -> void:
@@ -48,6 +51,7 @@ func _process(delta: float) -> void:
 	if next_check <= 0.0:
 		next_check = check_cadence_sec
 		center_point = _find_center_point()
+		global_position = target_position
 		var overrun := _target_overrun()
 		if overrun > 1.0:
 			target_zoom = min(max_distance, target_zoom + inverse_lerp(0, edge_tolerance, overrun))
@@ -66,8 +70,12 @@ func _process(delta: float) -> void:
 		#cur_zoom_speed = move_toward(cur_zoom_speed, zoom_speed, delta * zoom_diff * 2.0)
 	#else:
 		#cur_zoom_speed = 0.0
-	global_position = target_position #global_position.move_toward(target_position, delta * cur_move_speed)
+	#global_position = target_position #global_position.move_toward(target_position, delta * cur_move_speed)
+
 	size = target_zoom # move_toward(size, target_zoom, delta * cur_zoom_speed)
+	global_position = target_position
+	if pp_mesh and pp_mesh.pixel_size != Vector2.ONE and pp_mesh.quantization_algorithm > 0:
+		_update_pixel_snapping()
 
 
 func _update_offset_vector() -> void:
@@ -75,6 +83,27 @@ func _update_offset_vector() -> void:
 	offset_vector = Vector3(0, 0, 1) \
 		.rotated(Vector3.RIGHT, deg_to_rad(x_rotation)) \
 		.rotated(Vector3.UP, deg_to_rad(y_rotation))
+
+
+func _update_pixel_snapping() -> void:
+	var unproj := unproject_position(target_position)
+	var proj := project_position(unproj + Vector2.ONE * pp_mesh.pixel_size, 0.0)
+	var proj_r := project_position(unproj + Vector2.RIGHT * pp_mesh.pixel_size, 0.0)
+	var proj_d := project_position(unproj + Vector2.DOWN * pp_mesh.pixel_size, 0.0)
+	var pix := proj - target_position
+	var pix_r := proj_r - target_position
+	var pix_d := proj_d - target_position
+	var snapped_pos := (target_position - pix * 0.49).snapped(pix)
+	var snapped_pos_r := (target_position - pix_r * 0.49).snapped(pix_r)
+	var snapped_pos_d := (target_position - pix_d * 0.49).snapped(pix_d)
+	var diff_r := target_position - snapped_pos_r
+	var diff_d := target_position - snapped_pos_d
+	var ratio_r := diff_r.length() / pix_r.length()
+	var ratio_d := diff_d.length() / pix_d.length()
+	var offset := Vector2(ratio_r, ratio_d)
+	#Log.info(self, target_position, proj, proj_d, snapped_pos, snapped_pos_d, pix, pix_d, diff_d, pix_d.length(), diff_d.length(), offset.y)
+	pp_mesh.mesh.material.set_shader_parameter("offset", offset)
+	global_position = snapped_pos
 
 
 func _target_overrun() -> float:

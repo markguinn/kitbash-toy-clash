@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bmbm231jv5a85" path="res://items/teleporter/teleporter.gd" id="1_abueq"]
 [ext_resource type="Material" uid="uid://btpoknpmy7qmm" path="res://common/projectile-trail-material.tres" id="2_82pv5"]
+[ext_resource type="AudioStream" uid="uid://bqbco6dgbu7gj" path="res://items/teleporter/sfx/teleporter_in.ogg" id="3_ftb8w"]
+[ext_resource type="AudioStream" uid="uid://bn1pp1csk8tc2" path="res://items/teleporter/sfx/teleporter_out.ogg" id="4_6gcs5"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_iynve"]
 radius = 1.0
@@ -93,3 +95,13 @@ initial_velocity_max = 1.0
 scale_amount_min = 0.1
 scale_amount_max = 0.1
 color_ramp = SubResource("Gradient_ftb8w")
+
+[node name="SFX" type="Node3D" parent="." unique_id=793702167]
+
+[node name="Enter" type="AudioStreamPlayer3D" parent="SFX" unique_id=1564705461]
+stream = ExtResource("3_ftb8w")
+bus = &"SFX"
+
+[node name="Arrive" type="AudioStreamPlayer3D" parent="SFX" unique_id=1379401595]
+stream = ExtResource("4_6gcs5")
+bus = &"SFX"

@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://clekgh5vnjbn5" path="res://common/building-blocks/block-rail.fbx" id="2_ftoqu"]
 [ext_resource type="Material" uid="uid://wleqlijjiaqp" path="res://common/building-blocks/mat-black-trim.tres" id="3_iux4v"]
 [ext_resource type="FontFile" uid="uid://2g03ikvmbjhk" path="res://common/fonts/Handjet-Medium.ttf" id="4_sux38"]
+[ext_resource type="AudioStream" uid="uid://bx02ti1h27dfw" path="res://common/sfx/woosh_med_1.wav" id="5_iux4v"]
+[ext_resource type="AudioStream" uid="uid://ducy8fmt803es" path="res://common/sfx/woosh_med_2.wav" id="6_sux38"]
+[ext_resource type="AudioStream" uid="uid://c31a0qcs0ymfe" path="res://enemies/robot/sfx/robot_newschool_6.wav" id="7_sux38"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_iynve"]
 size = Vector3(4, 4, 8)
@@ -46,5 +49,21 @@ font = ExtResource("4_sux38")
 font_size = 100
 outline_size = 20
 uppercase = true
+
+[node name="SFX" type="Node3D" parent="." unique_id=845810588]
+
+[node name="Open" type="AudioStreamPlayer3D" parent="SFX" unique_id=206576371]
+stream = ExtResource("5_iux4v")
+pitch_scale = 0.5
+bus = &"SFX"
+
+[node name="Close" type="AudioStreamPlayer3D" parent="SFX" unique_id=1727370689]
+stream = ExtResource("6_sux38")
+pitch_scale = 0.5
+bus = &"SFX"
+
+[node name="Locked" type="AudioStreamPlayer3D" parent="SFX" unique_id=209949739]
+stream = ExtResource("7_sux38")
+bus = &"SFX"
 
 [editable path="Mesh"]

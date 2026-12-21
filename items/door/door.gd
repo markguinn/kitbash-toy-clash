@@ -25,6 +25,10 @@ signal closed
 
 @onready var locked_label: Label3D = $LockedLabel
 @onready var mesh: Node3D = $Mesh
+@onready var sfx_open: AudioStreamPlayer3D = $SFX/Open
+@onready var sfx_close: AudioStreamPlayer3D = $SFX/Close
+@onready var sfx_locked: AudioStreamPlayer3D = $SFX/Locked
+
 
 var initial_mesh_position: Vector3
 var tween: Tween
@@ -60,6 +64,7 @@ func _on_body_entered(body: Node3D) -> void:
 				body.inventory.remove(Inventory.Type.key)
 		else:
 			locked_label.show()
+			sfx_locked.play()
 
 
 func _on_body_exited(body: Node3D) -> void:
@@ -102,6 +107,7 @@ func _tween_to_position() -> Tween:
 func open() -> Tween:
 	Log.debug(self, "door opening", name)
 	is_open = true
+	sfx_open.play()
 	opened.emit()
 	return _tween_to_position()
 
@@ -109,6 +115,7 @@ func open() -> Tween:
 func close() -> Tween:
 	Log.debug(self, "door closing", name)
 	is_open = false
+	sfx_close.play()
 	closed.emit()
 	return _tween_to_position()
 

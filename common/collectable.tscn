@@ -1,9 +1,24 @@
 [gd_scene format=3 uid="uid://d2b6x3h0ycf65"]
 
 [ext_resource type="Script" uid="uid://dq47v4lcu8ynx" path="res://common/collectable.gd" id="1_1ociu"]
+[ext_resource type="AudioStream" uid="uid://de4pwmqhb2vl0" path="res://enemies/robot/sfx/robot_newschool_11.wav" id="2_uq1xk"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_iynve"]
 radius = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uq1xk"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+disable_ambient_light = true
+disable_fog = true
+disable_specular_occlusion = true
+albedo_color = Color(1, 1, 1, 0.39215687)
+
+[sub_resource type="SphereMesh" id="SphereMesh_iynve"]
+material = SubResource("StandardMaterial3D_uq1xk")
+radial_segments = 12
+rings = 12
 
 [node name="Collectable" type="Area3D" unique_id=1849066248]
 collision_layer = 16
@@ -13,3 +28,11 @@ metadata/_custom_type_script = "uid://dq47v4lcu8ynx"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=70504578]
 shape = SubResource("SphereShape3D_iynve")
+
+[node name="CollectedSound" type="AudioStreamPlayer3D" parent="." unique_id=400080049]
+stream = ExtResource("2_uq1xk")
+pitch_scale = 1.5
+bus = &"Echo"
+
+[node name="CollectedFlash" type="MeshInstance3D" parent="." unique_id=504617824]
+mesh = SubResource("SphereMesh_iynve")
