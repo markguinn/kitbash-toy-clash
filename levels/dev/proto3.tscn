@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://cbnvd4p7i3nbc" path="res://items/key/key.tscn" id="9_ngk8h"]
 [ext_resource type="PackedScene" uid="uid://masq2gdr0im6" path="res://items/door/door.tscn" id="10_bj5u2"]
 [ext_resource type="PackedScene" uid="uid://558fsys0dmgs" path="res://items/switch/floor_switch.tscn" id="11_c58hy"]
-[ext_resource type="Texture2D" uid="uid://mg6lqudn1f05" path="res://common/vfx/pixelated/crt-effect.png" id="14_lbjwt"]
 [ext_resource type="Script" uid="uid://18fy30k87d84" path="res://player/player_input_source.gd" id="16_1akfh"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_iynve"]
@@ -42,6 +41,9 @@ script = ExtResource("1_c58hy")
 metadata/_custom_type_script = "uid://d0o1anlkqfg33"
 
 [node name="StandardCamera" parent="." unique_id=1236166285 instance=ExtResource("2_tc58u")]
+x_rotation = -60.0
+pix2 = Vector3(0, 298.5, 175)
+rot2 = -30.0
 
 [node name="ConfirmContinue" type="ConfirmationDialog" parent="." unique_id=20908460 groups=["confirm_dlg"]]
 unique_name_in_owner = true
@@ -49,27 +51,11 @@ process_mode = 3
 oversampling_override = 1.0
 title = "Continue?"
 initial_position = 2
-size = Vector2i(300, 168)
+size = Vector2i(508, 358)
 ok_button_text = "Continue"
 dialog_text = "You can end your run here or use a magic crystal to continue. Your character may absorb some traits of your attacker if you do."
 dialog_autowrap = true
 cancel_button_text = "End Run"
-
-[node name="[crt effect]" type="CanvasLayer" parent="." unique_id=2027285743]
-layer = 2
-visible = false
-
-[node name="TextureRect" type="TextureRect" parent="[crt effect]" unique_id=1583350516]
-texture_filter = 5
-texture_repeat = 2
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-offset_transform_position = Vector2(4, 4)
-texture = ExtResource("14_lbjwt")
-stretch_mode = 2
 
 [node name="Floor" type="StaticBody3D" parent="." unique_id=1360731257]
 

@@ -3,15 +3,7 @@
 [ext_resource type="Script" uid="uid://cgastprxi36ph" path="res://common/camera_manager.gd" id="1_01681"]
 [ext_resource type="Shader" uid="uid://blxa8pw8fsqvk" path="res://common/vfx/pixelated/pixelated-shader-3d.gdshader" id="2_8ifw7"]
 [ext_resource type="Texture2D" uid="uid://bx0f0ir5b8mna" path="res://palette.png" id="3_11uis"]
-[ext_resource type="Script" uid="uid://dft3fawera0dd" path="res://common/vfx/pixelated/post_processing_mesh.gd" id="4_abyr3"]
-[ext_resource type="Texture2D" uid="uid://b28byf47axofp" path="res://common/alt-palettes/aap-64-8x.png" id="5_scaes"]
-[ext_resource type="Texture2D" uid="uid://dwlxi55n0kapm" path="res://common/alt-palettes/brazilian-afternoon-8x.png" id="6_2c8k4"]
-[ext_resource type="Texture2D" uid="uid://36skmsxtep75" path="res://common/alt-palettes/lost-century-8x.png" id="7_85wn3"]
-[ext_resource type="Texture2D" uid="uid://ro2dmvnwekqc" path="res://common/alt-palettes/duel-8x.png" id="8_pyaou"]
-[ext_resource type="Texture2D" uid="uid://dfhwbnoi1bdid" path="res://common/alt-palettes/fantasy-24-8x.png" id="9_667hj"]
-[ext_resource type="Texture2D" uid="uid://50htn5xvn3el" path="res://common/alt-palettes/darkseed-16-8x.png" id="10_h21ma"]
-[ext_resource type="Texture2D" uid="uid://cyx72ioxi226b" path="res://common/alt-palettes/mojave20-8x.png" id="11_521fm"]
-[ext_resource type="Texture2D" uid="uid://2p5wmbj6psti" path="res://common/alt-palettes/soft4-8x.png" id="12_akryl"]
+[ext_resource type="Texture2D" uid="uid://mg6lqudn1f05" path="res://common/vfx/pixelated/crt-effect.png" id="13_8ifw7"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hchdm"]
 
@@ -36,7 +28,7 @@ adjustment_enabled = true
 render_priority = 0
 shader = ExtResource("2_8ifw7")
 shader_parameter/offset = Vector2(0, 0)
-shader_parameter/size = Vector2(4, 3)
+shader_parameter/size = Vector2(1, 1)
 shader_parameter/quantization_algorithm = 0
 shader_parameter/palette_texture = ExtResource("3_11uis")
 shader_parameter/palette_size = Vector2(9, 9)
@@ -53,18 +45,61 @@ material = SubResource("ShaderMaterial_751em")
 flip_faces = true
 size = Vector2(2, 2)
 
-[node name="StandardCamera" type="Camera3D" unique_id=1236166285 groups=["camera_options"]]
-transform = Transform3D(1, 0, 0, 0, 0.64278764, 0.76604444, 0, -0.76604444, 0.64278764, 0, 25, 27)
+[sub_resource type="ViewportTexture" id="ViewportTexture_iynve"]
+viewport_path = NodePath("SubViewport")
+
+[node name="CameraManager" type="Node3D" unique_id=1954057146]
+script = ExtResource("1_01681")
+x_rotation = -80.0
+outlines = true
+pixel_size = Vector2(4, 4)
+
+[node name="[crt effect]" type="CanvasLayer" parent="." unique_id=405154905]
+layer = 2
+visible = false
+
+[node name="TextureRect" type="TextureRect" parent="[crt effect]" unique_id=93785753]
+texture_filter = 5
+texture_repeat = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_position = Vector2(4, 4)
+texture = ExtResource("13_8ifw7")
+stretch_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=2074491194]
+snap_2d_transforms_to_pixel = true
+debug_draw = 4
+scaling_3d_mode = 5
+canvas_item_default_texture_filter = 0
+audio_listener_enable_3d = true
+oversampling = false
+size = Vector2i(480, 360)
+
+[node name="Camera3D" type="Camera3D" parent="SubViewport" unique_id=1535523740 groups=["camera_options"]]
+transform = Transform3D(1, 0, 0, 0, 0.17364821, 0.98480767, 0, -0.98480767, 0.17364821, 0, 25, 27)
 environment = SubResource("Environment_01681")
 projection = 1
 size = 40.0
 near = 0.001
-script = ExtResource("1_01681")
 metadata/_edit_lock_ = true
 
-[node name="PostProcessingMesh" type="MeshInstance3D" parent="." unique_id=740987773]
+[node name="PostProcessingMesh" type="MeshInstance3D" parent="SubViewport/Camera3D" unique_id=422939871]
+visible = false
 cast_shadow = 0
 extra_cull_margin = 16384.0
 mesh = SubResource("QuadMesh_yrna3")
-script = ExtResource("4_abyr3")
-palettes = Array[Texture2D]([ExtResource("3_11uis"), ExtResource("5_scaes"), ExtResource("6_2c8k4"), ExtResource("7_85wn3"), ExtResource("8_pyaou"), ExtResource("9_667hj"), ExtResource("10_h21ma"), ExtResource("11_521fm"), ExtResource("12_akryl")])
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=833403980]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=469143345]
+texture_filter = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("ViewportTexture_iynve")

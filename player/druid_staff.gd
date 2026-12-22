@@ -23,7 +23,7 @@ func little_tremor(intensity: float = VFX.TREMOR) -> void:
 func _on_special_start(dir: Vector3) -> void:
 	in_special = true
 	container.can_move = false
-	var cam := get_viewport().get_camera_3d()
+	var cam := CameraManager.get_active_camera()
 	var facing_cam := Coords.angle_to_vec3(-Coords.vec3_to_angle(dir) + cam.rotation.y)
 	special_forecast_particles.emission_ring_axis = facing_cam
 

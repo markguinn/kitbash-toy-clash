@@ -36,7 +36,7 @@ func _input(event: InputEvent) -> void:
 func get_move_dir() -> Vector2:
 	if not is_enabled:
 		return Vector2.ZERO
-	var cam: Camera3D = get_viewport().get_camera_3d()
+	var cam: Camera3D = CameraManager.get_active_camera()
 	var dir: Vector2 = Vector2.ZERO
 	if keyboard_arrows:
 		dir = Input.get_vector("k1_left", "k1_right", "k1_up", "k1_down")

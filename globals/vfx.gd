@@ -135,7 +135,7 @@ func fade_in(seconds = MID, node = null):
 
 
 func _get_env() -> Environment:
-	var cam = get_viewport().get_camera_3d()
+	var cam = CameraManager.get_active_camera()
 	if cam:
 		return cam.environment
 	return null
@@ -156,7 +156,7 @@ func get_smooth_shake_offset(strength: float = 1.0, speed: float = SHAKE_SPEED) 
 	)
 
 func _process(delta: float) -> void:
-	var cam: Camera3D = get_viewport().get_camera_3d()
+	var cam: Camera3D = CameraManager.get_active_camera()
 	if not cam: return
 	if shake_strength > 0.0:
 		shake_strength = move_toward(shake_strength, 0.0, shake_decay * delta)

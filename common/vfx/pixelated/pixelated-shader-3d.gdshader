@@ -178,7 +178,7 @@ void fragment() {
 		vec2 texel_size = size / VIEWPORT_SIZE;
 		vec2 pixel_size = 1.0 / VIEWPORT_SIZE;
 		vec2 uv = SCREEN_UV; // + vec2(texel_size.x, 0.0);
-		vec2 offset_uv = offset * texel_size;
+		vec2 offset_uv = vec2(0.0); //offset * texel_size;
 		vec2 final_uv = floor((uv + offset_uv) / texel_size) * texel_size;
 		vec2 shadow_uv = final_uv;
 
