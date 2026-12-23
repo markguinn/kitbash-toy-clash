@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://ccg67b3jyvale"]
+
+[ext_resource type="Script" uid="uid://d0o1anlkqfg33" path="res://levels/level.gd" id="1_h5k8k"]
+[ext_resource type="PackedScene" uid="uid://cw2lmpuyqr3hv" path="res://common/standard_camera.tscn" id="2_o4wsl"]
+[ext_resource type="MeshLibrary" uid="uid://65rebllnphay" path="res://common/building-blocks/gridmap_meshes.tres" id="3_a37ut"]
+[ext_resource type="Material" uid="uid://hcbbw62lrktr" path="res://levels/dev/worldspace_dark.tres" id="3_kqcxo"]
+[ext_resource type="Material" uid="uid://bgma2ixkut11o" path="res://common/building-blocks/mat-black-base.tres" id="3_pghks"]
+[ext_resource type="Script" uid="uid://cx3lb23jtvm13" path="res://levels/dev/level_generator.gd" id="4_o4wsl"]
+[ext_resource type="PackedScene" uid="uid://cd61n8wlni80b" path="res://player/player_druid.tscn" id="4_pghks"]
+[ext_resource type="Script" uid="uid://18fy30k87d84" path="res://player/player_input_source.gd" id="5_kqcxo"]
+[ext_resource type="PackedScene" uid="uid://dai37pik80w13" path="res://items/teleporter/teleporter.tscn" id="6_t54km"]
+[ext_resource type="PackedScene" uid="uid://cjbnfhwfk1ff3" path="res://items/health/cheeseburger_item.tscn" id="7_4ml5n"]
+[ext_resource type="PackedScene" uid="uid://cbnvd4p7i3nbc" path="res://items/key/key.tscn" id="8_xwcxe"]
+[ext_resource type="PackedScene" uid="uid://masq2gdr0im6" path="res://items/door/door.tscn" id="9_mf0ow"]
+[ext_resource type="PackedScene" uid="uid://558fsys0dmgs" path="res://items/switch/floor_switch.tscn" id="10_tlkwr"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_iynve"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_iynve"]
+material = ExtResource("3_pghks")
+size = Vector2(1000, 1000)
+
+[node name="PrototypeLevel" type="Node3D" unique_id=987540971]
+script = ExtResource("1_h5k8k")
+metadata/_custom_type_script = "uid://d0o1anlkqfg33"
+
+[node name="StandardCamera" parent="." unique_id=1236166285 instance=ExtResource("2_o4wsl")]
+x_rotation = -60.0
+pix2 = Vector3(0, 298.5, 175)
+rot2 = -30.0
+
+[node name="ConfirmContinue" type="ConfirmationDialog" parent="." unique_id=20908460 groups=["confirm_dlg"]]
+unique_name_in_owner = true
+process_mode = 3
+oversampling_override = 1.0
+title = "Continue?"
+initial_position = 2
+size = Vector2i(508, 358)
+ok_button_text = "Continue"
+dialog_text = "You can end your run here or use a magic crystal to continue. Your character may absorb some traits of your attacker if you do."
+dialog_autowrap = true
+cancel_button_text = "End Run"
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1360731257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.045, -1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=332006049]
+shape = SubResource("WorldBoundaryShape3D_iynve")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=692776542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0823364, -0.00012207031, -4.96167)
+material_override = ExtResource("3_kqcxo")
+mesh = SubResource("PlaneMesh_iynve")
+
+[node name="GridMap" type="GridMap" parent="." unique_id=795334978]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -50, 0, -50)
+mesh_library = ExtResource("3_a37ut")
+cell_center_y = false
+script = ExtResource("4_o4wsl")
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="Player" parent="." unique_id=1653260376 instance=ExtResource("4_pghks")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -13.146)
+
+[node name="PlayerInputSource" type="Node" parent="Player" unique_id=616797340]
+script = ExtResource("5_kqcxo")
+metadata/_custom_type_script = "uid://18fy30k87d84"
+
+[node name="Extra Gameplay Stuff" type="Node3D" parent="." unique_id=1510966062]
+
+[node name="Teleporter" parent="Extra Gameplay Stuff" unique_id=782563933 node_paths=PackedStringArray("target") instance=ExtResource("6_t54km")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.981941, 0, -9.434692)
+target = NodePath("../Teleporter2")
+
+[node name="Teleporter2" parent="Extra Gameplay Stuff" unique_id=1945720898 node_paths=PackedStringArray("target") instance=ExtResource("6_t54km")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.981941, 0, 6.953491)
+target = NodePath("../Teleporter")
+
+[node name="Teleporter3" parent="Extra Gameplay Stuff" unique_id=806053466 instance=ExtResource("6_t54km")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.725779, 0, 6.953491)
+color = Color(0.28216815, 0.6047233, 0.32195923, 1)
+
+[node name="CollectableBurger" parent="Extra Gameplay Stuff" unique_id=1849066248 instance=ExtResource("7_4ml5n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 5, 0)
+
+[node name="CollectableBurger2" parent="Extra Gameplay Stuff" unique_id=508338769 instance=ExtResource("7_4ml5n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.64733887, 1.435669, -29.905884)
+
+[node name="CollectableBurger3" parent="Extra Gameplay Stuff" unique_id=1855420715 instance=ExtResource("7_4ml5n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.87738, 1.3815918, -30.435913)
+
+[node name="CollectableBurger4" parent="Extra Gameplay Stuff" unique_id=1525651461 instance=ExtResource("7_4ml5n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.506531, 1.4897461, -29.363037)
+
+[node name="CollectableKey" parent="Extra Gameplay Stuff" unique_id=1303276442 instance=ExtResource("8_xwcxe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.102211, 2.4085083, -18.073608)
+
+[node name="Door - simple" parent="Extra Gameplay Stuff" unique_id=1215191364 instance=ExtResource("9_mf0ow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 8)
+requires_key = false
+close_after_seconds = 2.0
+
+[node name="Door - key" parent="Extra Gameplay Stuff" unique_id=1407175488 instance=ExtResource("9_mf0ow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.888805, 0, 8)
+
+[node name="Door - button" parent="Extra Gameplay Stuff" unique_id=742848459 node_paths=PackedStringArray("switch") instance=ExtResource("9_mf0ow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.934994, 0, 20.000692)
+requires_key = false
+switch = NodePath("../FloorSwitch")
+close_when_switch_rearms = true
+
+[node name="FloorSwitch" parent="Extra Gameplay Stuff" unique_id=1285190563 instance=ExtResource("10_tlkwr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65.99367, 5.003662, 13.933619)
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Extra Gameplay Stuff" unique_id=1720288672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.179497, 12.828768, -4.7030315)
+omni_range = 42.736
+omni_attenuation = -0.5
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="Extra Gameplay Stuff" unique_id=1882780412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.955574, 1.6618099, 28.421995)
+light_color = Color(0.9121407, 0.37068966, 0, 1)
+omni_range = 39.092
+omni_attenuation = -0.84
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="Extra Gameplay Stuff" unique_id=1838394166]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.88834, 6.9230957, -6.3280544)
+light_color = Color(0.94812816, 0.7636347, 2.3102762e-06, 1)
+omni_range = 20.0
+omni_attenuation = -0.12

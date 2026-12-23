@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://hcbbw62lrktr"]
+
+[ext_resource type="Texture2D" uid="uid://bgco7860mgdle" path="res://common/building-blocks/tex-block-box.png" id="1_wm03r"]
+
+[resource]
+albedo_color = Color(0.1584723, 0.15847233, 0.1584723, 1)
+albedo_texture = ExtResource("1_wm03r")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
