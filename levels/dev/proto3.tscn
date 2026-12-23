@@ -41,6 +41,7 @@ script = ExtResource("1_c58hy")
 metadata/_custom_type_script = "uid://d0o1anlkqfg33"
 
 [node name="StandardCamera" parent="." unique_id=1236166285 instance=ExtResource("2_tc58u")]
+quantization_algorithm = 3
 
 [node name="ConfirmContinue" type="ConfirmationDialog" parent="." unique_id=20908460 groups=["confirm_dlg"]]
 unique_name_in_owner = true
@@ -91,6 +92,7 @@ metadata/_editor_floor_ = Vector3(0, 0, 0)
 
 [node name="Player" parent="." unique_id=1653260376 instance=ExtResource("5_pgw5k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -13.146)
+fps = 12.0
 
 [node name="PlayerInputSource" type="Node" parent="Player" unique_id=616797340]
 script = ExtResource("16_1akfh")

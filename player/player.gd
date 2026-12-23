@@ -27,6 +27,7 @@ var override_blend_tween: Tween
 ## game)
 @export var fps := 0.0
 var advance_delta := 0.0
+@export var quantize_pos := false
 
 @onready var body_mesh: Node3D = $Body
 @onready var body_root: BodyPartContainer = $Body
@@ -69,6 +70,9 @@ func _process(delta: float) -> void:
 		if advance_delta >= 1.0 / fps:
 			animation_tree.advance(advance_delta)
 			advance_delta = 0.0
+	if quantize_pos and CameraManager.singleton:
+		body_mesh.position = Vector3.ZERO
+		body_mesh.global_position = CameraManager.singleton.quantize_position(body_mesh.global_position)
 
 
 func _physics_process(delta: float) -> void:

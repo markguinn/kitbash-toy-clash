@@ -175,6 +175,39 @@ func _get_active_pixel_size() -> Vector2:
 	return pixel_size if quantization_algorithm > 0 else Vector2.ONE
 
 
+func quantize_position(p: Vector3) -> Vector3:
+	var cam_dist := cam.global_position.distance_to(p)
+	# TODO: if this works, we can cache the pixel size
+	var screen_space_target := cam.unproject_position(p)
+	# then we move one pixel over and down in 2d screen space and reproject back 
+	# to 3d world space.
+	var reprojected_pixel_offset := cam.project_position(screen_space_target + Vector2.ONE, cam_dist)
+	# then we find that same pixel offset as a vector from the origin
+	# this gives us a square polygon corresponding to one screen pixel, but
+	# still on the same plane as the camera itself
+	var reprojected_screen_pixel := reprojected_pixel_offset - p
+	# we can then negate the rotation of the camera and we have a clean
+	# representation of a screen pixel in x and y of the vector
+	var normalized_pixel := reprojected_screen_pixel \
+		.rotated(Vector3.UP, -deg_to_rad(y_rotation)) \
+		.rotated(Vector3.RIGHT, -deg_to_rad(x_rotation))
+	# if we then apply the same negative rotation to the target position
+	# of the camera, we get the x/y position of the camera on its own plane
+	var normalized_target_pos := p \
+		.rotated(Vector3.UP, -deg_to_rad(y_rotation)) \
+		.rotated(Vector3.RIGHT, -deg_to_rad(x_rotation))
+	# we can then apply snapping within that plane to find the closest
+	# render location that's cleanly on a texel boundary
+	var normalized_snapped_pos := (normalized_target_pos - normalized_pixel / 2.0).snapped(normalized_pixel)	
+
+	Log.d_info(self, "qp", p, screen_space_target, cam_dist, reprojected_pixel_offset, reprojected_screen_pixel, normalized_pixel, normalized_target_pos, normalized_snapped_pos)
+
+	# after reapplying the camera's rotation we have the final render location
+	return normalized_snapped_pos \
+		.rotated(Vector3.RIGHT, deg_to_rad(x_rotation)) \
+		.rotated(Vector3.UP, deg_to_rad(y_rotation))
+
+
 # if we only pixelate, the pixels jump around as the camera moves around
 # here, we snap the actual camera position to a point that sits exactly on
 # the texel boundary. 

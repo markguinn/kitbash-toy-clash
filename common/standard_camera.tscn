@@ -3,6 +3,13 @@
 [ext_resource type="Script" uid="uid://cgastprxi36ph" path="res://common/camera_manager.gd" id="1_01681"]
 [ext_resource type="Shader" uid="uid://blxa8pw8fsqvk" path="res://common/vfx/pixelated/pixelated-shader-3d.gdshader" id="2_8ifw7"]
 [ext_resource type="Texture2D" uid="uid://bx0f0ir5b8mna" path="res://palette.png" id="3_11uis"]
+[ext_resource type="Texture2D" uid="uid://cxew3i8clcl70" path="res://common/alt-palettes/lost-century-24-8x.png" id="3_615yd"]
+[ext_resource type="Texture2D" uid="uid://dfhwbnoi1bdid" path="res://common/alt-palettes/fantasy-24-8x.png" id="4_01681"]
+[ext_resource type="Texture2D" uid="uid://dwlxi55n0kapm" path="res://common/alt-palettes/brazilian-afternoon-8x.png" id="5_8ifw7"]
+[ext_resource type="Texture2D" uid="uid://cyx72ioxi226b" path="res://common/alt-palettes/mojave20-8x.png" id="6_11uis"]
+[ext_resource type="Texture2D" uid="uid://b28byf47axofp" path="res://common/alt-palettes/aap-64-8x.png" id="7_abyr3"]
+[ext_resource type="Texture2D" uid="uid://50htn5xvn3el" path="res://common/alt-palettes/darkseed-16-8x.png" id="8_scaes"]
+[ext_resource type="Texture2D" uid="uid://2p5wmbj6psti" path="res://common/alt-palettes/soft4-8x.png" id="9_2c8k4"]
 [ext_resource type="Texture2D" uid="uid://mg6lqudn1f05" path="res://common/vfx/pixelated/crt-effect.png" id="13_8ifw7"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hchdm"]
@@ -51,6 +58,7 @@ viewport_path = NodePath("SubViewport")
 [node name="CameraManager" type="Node3D" unique_id=1954057146]
 script = ExtResource("1_01681")
 outlines = true
+palettes = Array[Texture2D]([ExtResource("3_11uis"), ExtResource("3_615yd"), ExtResource("4_01681"), ExtResource("5_8ifw7"), ExtResource("6_11uis"), ExtResource("7_abyr3"), ExtResource("8_scaes"), ExtResource("9_2c8k4")])
 pixel_size = Vector2(4, 4)
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=2074491194]

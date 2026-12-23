@@ -39,7 +39,6 @@ fadeout_time = 0.1
 [sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_vu6vm"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_7mkx2"]
-graph_offset = Vector2(767.0415, 68.1599)
 nodes/output/position = Vector2(1590, 70)
 nodes/Animation/node = SubResource("AnimationNodeAnimation_g6k8r")
 nodes/Animation/position = Vector2(-310, 140)
@@ -93,7 +92,6 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [node name="Player" unique_id=1653260376 instance=ExtResource("1_lhtrt")]
-fps = 0.0
 
 [node name="CollisionShape3D" parent="." index="0" unique_id=497236600]
 shape = SubResource("CapsuleShape3D_5yshj")
