@@ -83,7 +83,6 @@ node_connections = [&"output", 0, &"overrides", &"moving", 0, &"Animation", &"mo
 collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_nvxhs")
-cur_dir = null
 fps = null
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=497236600]
@@ -152,6 +151,7 @@ parameters/attack/request = 0
 parameters/overrides/blend_amount = 0.0
 
 [node name="SwapPartsDialog" parent="." unique_id=1465497708 instance=ExtResource("6_g6k8r")]
+layer = 3
 visible = false
 
 [node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="." unique_id=1061761809]

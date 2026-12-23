@@ -41,7 +41,6 @@ script = ExtResource("1_c58hy")
 metadata/_custom_type_script = "uid://d0o1anlkqfg33"
 
 [node name="StandardCamera" parent="." unique_id=1236166285 instance=ExtResource("2_tc58u")]
-x_rotation = -60.0
 
 [node name="ConfirmContinue" type="ConfirmationDialog" parent="." unique_id=20908460 groups=["confirm_dlg"]]
 unique_name_in_owner = true

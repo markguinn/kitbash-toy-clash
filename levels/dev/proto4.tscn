@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://d0o1anlkqfg33" path="res://levels/level.gd" id="1_aae72"]
 [ext_resource type="PackedScene" uid="uid://cw2lmpuyqr3hv" path="res://common/standard_camera.tscn" id="2_m3skr"]
-[ext_resource type="Texture2D" uid="uid://mg6lqudn1f05" path="res://common/vfx/pixelated/crt-effect.png" id="3_4rkma"]
 [ext_resource type="MeshLibrary" uid="uid://65rebllnphay" path="res://common/building-blocks/gridmap_meshes.tres" id="4_mphau"]
 [ext_resource type="PackedScene" uid="uid://cd61n8wlni80b" path="res://player/player_druid.tscn" id="5_swkeb"]
 [ext_resource type="Script" uid="uid://18fy30k87d84" path="res://player/player_input_source.gd" id="6_32yff"]
@@ -45,7 +44,6 @@ script = ExtResource("1_aae72")
 metadata/_custom_type_script = "uid://d0o1anlkqfg33"
 
 [node name="StandardCamera" parent="." unique_id=1236166285 instance=ExtResource("2_m3skr")]
-transform = Transform3D(1, 0, 0, 0, 0.64278764, 0.76604444, 0, -0.76604444, 0.64278764, 0, 25, 27)
 min_distance = 30.0
 
 [node name="ConfirmContinue" type="ConfirmationDialog" parent="." unique_id=20908460 groups=["confirm_dlg"]]
@@ -59,22 +57,6 @@ ok_button_text = "Continue"
 dialog_text = "You can end your run here or use a magic crystal to continue. Your character may absorb some traits of your attacker if you do."
 dialog_autowrap = true
 cancel_button_text = "End Run"
-
-[node name="[crt effect]" type="CanvasLayer" parent="." unique_id=2027285743]
-layer = 2
-visible = false
-
-[node name="TextureRect" type="TextureRect" parent="[crt effect]" unique_id=1583350516]
-texture_filter = 5
-texture_repeat = 2
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-offset_transform_position = Vector2(4, 4)
-texture = ExtResource("3_4rkma")
-stretch_mode = 2
 
 [node name="Floor" type="StaticBody3D" parent="." unique_id=1360731257]
 

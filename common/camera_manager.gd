@@ -9,7 +9,7 @@ const DISTANCE_FROM_TARGET = 40.0
 	set(v):
 		y_rotation = v
 		_update_offset_vector()
-@export var x_rotation := -50.0:
+@export var x_rotation := -60.0:
 	set(v):
 		x_rotation = v
 		_update_offset_vector()

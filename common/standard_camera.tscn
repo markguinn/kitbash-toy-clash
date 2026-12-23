@@ -50,25 +50,8 @@ viewport_path = NodePath("SubViewport")
 
 [node name="CameraManager" type="Node3D" unique_id=1954057146]
 script = ExtResource("1_01681")
-x_rotation = -80.0
 outlines = true
 pixel_size = Vector2(4, 4)
-
-[node name="[crt effect]" type="CanvasLayer" parent="." unique_id=405154905]
-layer = 2
-visible = false
-
-[node name="TextureRect" type="TextureRect" parent="[crt effect]" unique_id=93785753]
-texture_filter = 5
-texture_repeat = 2
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-offset_transform_position = Vector2(4, 4)
-texture = ExtResource("13_8ifw7")
-stretch_mode = 2
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=2074491194]
 snap_2d_transforms_to_pixel = true
@@ -103,3 +86,19 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("ViewportTexture_iynve")
+
+[node name="[crt effect]" type="CanvasLayer" parent="." unique_id=405154905]
+layer = 2
+visible = false
+
+[node name="TextureRect" type="TextureRect" parent="[crt effect]" unique_id=93785753]
+texture_filter = 5
+texture_repeat = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_position = Vector2(4, 4)
+texture = ExtResource("13_8ifw7")
+stretch_mode = 2
