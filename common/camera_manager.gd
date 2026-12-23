@@ -174,64 +174,51 @@ func _get_pixelated_size() -> Vector2:
 func _get_active_pixel_size() -> Vector2:
 	return pixel_size if quantization_algorithm > 0 else Vector2.ONE
 
-# (0.597014, 0.000492, 0.68803) 
-@export var pix2:Vector3 = Vector3.ZERO
-@export var rot2:float = 0.0
-var ltp := Vector3.ZERO
+
+# if we only pixelate, the pixels jump around as the camera moves around
+# here, we snap the actual camera position to a point that sits exactly on
+# the texel boundary. 
+# the camera is rendering to a subviewport, with the the resolution set to 
+# match the level of pixelation. this keeps the individual texels stable for
+# any rendered point in world space.
+# the subviewport is then rendered to a canvaslayer+texturerect, which we then
+# move around to get smooth sub-texel scrolling.
 func _update_pixel_snapping() -> void:
-	var unproj := cam.unproject_position(target_position)
-	#var proj: Vector3 = target_position
-	#while 
-	#var depth := Vector3.FORWARD.rotated(Vector3.RIGHT, deg_to_rad(x_rotation))
-	var proj := cam.project_position(unproj + Vector2.ONE, 0)#depth.z)
-	var proj_r := cam.project_position(unproj + Vector2.RIGHT, 0)# depth.z)
-	var proj_d := cam.project_position(unproj + Vector2.DOWN, 0)# depth.z)
-	var pix := proj - target_position #+ pix2 / 1000
-	var pix_r := proj_r - target_position #+ pix2 / 1000
-	var pix_d := proj_d - target_position# + pix2 / 1000
-	#pix.y = 0
-	var p1 = pix
-	var p2 = pix + pix2 / 1000.0
-	#pix = pix.rotated(Vector3.RIGHT, deg_to_rad(rot2)) # deg_to_rad(-90 - x_rotation))
-	pix = Vector3(
-		pix.x,
-		0.0,
-		(absf(pix.z) + sin(deg_to_rad(90 + x_rotation)) * absf(pix.y)) * 1.04
-	)
-	pix_d = Vector3(
-		pix_d.x,
-		0.0,
-		(absf(pix_d.z) + sin(deg_to_rad(90 + x_rotation)) * absf(pix_d.y)) * 1.04
-	)
-	#pix_r = pix_r.rotated(Vector3.RIGHT, deg_to_rad(90 + x_rotation))
-	#pix_d = pix_d.rotated(Vector3.RIGHT, deg_to_rad(90 + x_rotation))
-	#pix.y=0
-	#pix_r.y=0
-	#pix_d.y=0
-	#pix.z = pix.x
-	var snapped_pos := (target_position - pix * 0.5).snapped(pix)
-	var snapped_pos_r := (target_position - pix_r * 0.5).snapped(pix_r)
-	var snapped_pos_d := (target_position - pix_d * 0.5).snapped(pix_d)
-	var diff_r := target_position - snapped_pos_r
-	var diff_d := target_position - snapped_pos_d
-	var ratio_r := diff_r.length() / pix_r.length()
-	var ratio_d := diff_d.length() / pix_d.length()
-	var offset := Vector2(ratio_r, ratio_d)
-	#if ltp != snapped_pos:
-		#Log.info(self, 
-			##"tp", target_position, 
-			##"\tunproj", unproj,
-			##"\tsnapped", snapped_pos, 
-			#"\tpix", target_position,
-			#"\tsnapped_pos_d", snapped_pos_r,
-			#"\tdiff_d", diff_r,
-			#"\toffset", offset,
-			#)
-		#ltp = snapped_pos
-	pp_shader_mat.set_shader_parameter("offset", offset)
-	cam.global_position = snapped_pos
-	texture_rect.position.x = lerpf(0.0, -pixel_size.x, ratio_r)
-	texture_rect.position.y = lerpf(0.0, -pixel_size.y, ratio_d)
+	# this should always be the exact middle of the subviewport
+	var screen_space_target := cam.unproject_position(target_position)
+	# then we move one pixel over and down in 2d screen space and reproject back 
+	# to 3d world space.
+	var reprojected_pixel_offset := cam.project_position(screen_space_target + Vector2.ONE, 0)
+	# then we find that same pixel offset as a vector from the origin
+	# this gives us a square polygon corresponding to one screen pixel, but
+	# still on the same plane as the camera itself
+	var reprojected_screen_pixel := reprojected_pixel_offset - target_position
+	# we can then negate the rotation of the camera and we have a clean
+	# representation of a screen pixel in x and y of the vector
+	var normalized_pixel := reprojected_screen_pixel \
+		.rotated(Vector3.UP, -deg_to_rad(y_rotation)) \
+		.rotated(Vector3.RIGHT, -deg_to_rad(x_rotation))
+	# if we then apply the same negative rotation to the target position
+	# of the camera, we get the x/y position of the camera on its own plane
+	var normalized_target_pos := target_position \
+		.rotated(Vector3.UP, -deg_to_rad(y_rotation)) \
+		.rotated(Vector3.RIGHT, -deg_to_rad(x_rotation))
+	# we can then apply snapping within that plane to find the closest
+	# render location that's cleanly on a texel boundary
+	var normalized_snapped_pos := (normalized_target_pos - normalized_pixel / 2.0).snapped(normalized_pixel)	
+
+	# after reapplying the camera's rotation we have the final render location
+	cam.global_position = normalized_snapped_pos \
+		.rotated(Vector3.RIGHT, deg_to_rad(x_rotation)) \
+		.rotated(Vector3.UP, deg_to_rad(y_rotation))
+
+	# then we isolate the offset of the ideal target position from the
+	# snapped position and apply it to the TextureRect that's scaling and
+	# rendering the SubViewport. it has a 1px overflow on all sides so there's
+	# no gapping at the edges
+	var subtexel_offset := (normalized_target_pos - normalized_snapped_pos) / normalized_pixel
+	texture_rect.position.x = lerpf(0.0, -pixel_size.x, subtexel_offset.x)
+	texture_rect.position.y = lerpf(0.0, -pixel_size.y, absf(subtexel_offset.y))
 
 
 func _target_overrun() -> float:

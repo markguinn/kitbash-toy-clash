@@ -37,7 +37,7 @@ shader_parameter/crease_slope_tol = 0.1
 shader_parameter/outline = false
 shader_parameter/use_closest_point_in_pixel = false
 shader_parameter/outline_color = Color(0, 0, 0, 1)
-shader_parameter/depth_threshold = 0.8
+shader_parameter/depth_threshold = 1.5
 shader_parameter/min_depth_for_outlines = 1940.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_yrna3"]
@@ -72,6 +72,7 @@ stretch_mode = 2
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=2074491194]
 snap_2d_transforms_to_pixel = true
+snap_2d_vertices_to_pixel = true
 debug_draw = 4
 scaling_3d_mode = 5
 canvas_item_default_texture_filter = 0
@@ -88,7 +89,6 @@ near = 0.001
 metadata/_edit_lock_ = true
 
 [node name="PostProcessingMesh" type="MeshInstance3D" parent="SubViewport/Camera3D" unique_id=422939871]
-visible = false
 cast_shadow = 0
 extra_cull_margin = 16384.0
 mesh = SubResource("QuadMesh_yrna3")
