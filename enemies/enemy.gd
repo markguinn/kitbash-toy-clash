@@ -20,6 +20,7 @@ extends CharacterBody3D
 
 var last_projectile := 0
 var is_dying := false
+var is_dashing := false
 
 @onready var hit_box: HitBox = $HitBox
 @onready var hurt_box: HurtBox = $HurtBox
@@ -46,11 +47,12 @@ func _ready() -> void:
 
 var last_dir: Vector3
 func _physics_process(delta: float) -> void:
-	var dir := Coords.vec2_to_vec3(input_source.get_move_dir())
+	var dir := Coords.vec2_to_vec3(input_source.get_move_dir()) if !is_dashing else last_dir
+	var speed := body.stats.dash_speed if is_dashing else body.stats.move_speed
 	if body and rotate_to_move_direction:
 		body.rotation.y = Coords.vec3_to_angle(dir)
 	var prev_y_vel := velocity.y
-	velocity = dir * body.stats.move_speed
+	velocity = dir * speed
 	last_dir = dir.normalized()
 	if not is_on_floor():
 		velocity.y = prev_y_vel + get_gravity().y * weight_factor * delta
@@ -69,7 +71,15 @@ func _on_special() -> void:
 
 func _on_dash() -> void:
 	if body and body.can_dash:
+		if body.animation_player and body.animation_player.has_animation(&"dash"):
+			body.animation_player.play(&"dash", 0.2)
 		body.dash_start.emit(last_dir)
+		is_dashing = true
+		await get_tree().create_timer(body.stats.dash_length).timeout
+		is_dashing = false
+		body.dash_end.emit(last_dir)
+		if body.animation_player and body.animation_player.has_animation(&"walk"):
+			body.animation_player.play(&"walk", 0.2)
 
 
 # TODO: do something fun - animation, sounds, etc

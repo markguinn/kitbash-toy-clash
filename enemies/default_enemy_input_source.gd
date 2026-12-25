@@ -25,6 +25,9 @@ signal retarget(target_gpos: Vector3)
 @export var attack_min_seconds := 0.0
 @export var attack_max_seconds := 0.0
 
+@export var dash_min_seconds := 0.0
+@export var dash_max_seconds := 0.0
+
 @export_group("Optional Overrides")
 @export var host: Node3D
 @export var host_body: BodyPartContainer
@@ -45,6 +48,7 @@ func _ready() -> void:
 			host_body = host.get_node_or_null("Body")
 	_start_attack_timer.call_deferred()
 	_start_retarget_timer.call_deferred()
+	_start_dash_timer.call_deferred()
 
 
 func _retarget() -> void:
@@ -85,8 +89,9 @@ func get_move_dir() -> Vector2:
 func _start_attack_timer() -> void:
 	if attack_max_seconds > 0.0:
 		var seconds = randf_range(attack_min_seconds, attack_max_seconds)
-		Log.debug(self, "starting attack timer", seconds)
+		Log.debug(self, name, "starting attack timer", seconds)
 		await get_tree().create_timer(seconds).timeout
+		Log.debug(self, name, "attacking")
 		attack.emit.call_deferred()
 		_start_attack_timer.call_deferred()
 
@@ -94,7 +99,18 @@ func _start_attack_timer() -> void:
 func _start_retarget_timer() -> void:
 	if retarget_max_seconds > 0.0:
 		var seconds = randf_range(retarget_min_seconds, retarget_max_seconds)
-		Log.debug(self, "starting retarget timer", seconds)
+		Log.debug(self, name, "starting retarget timer", seconds)
 		await get_tree().create_timer(seconds).timeout
+		Log.debug(self, name, "retargeting")
 		_retarget()
 		_start_retarget_timer.call_deferred()
+
+
+func _start_dash_timer() -> void:
+	if dash_max_seconds > 0.0:
+		var seconds = randf_range(dash_min_seconds, dash_max_seconds)
+		Log.debug(self, name, "starting dash timer", seconds)
+		await get_tree().create_timer(seconds).timeout
+		Log.debug(self, name, "dashing")
+		dash.emit.call_deferred()
+		_start_dash_timer.call_deferred()

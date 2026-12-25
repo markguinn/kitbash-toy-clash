@@ -20,10 +20,10 @@ const TAKE_MAX = [
 @export var move_speed: float = 0.0
 
 ## meters/sec, averaged
-@export var dash_speed: float = 70.0
+@export var dash_speed: float = 0.0
 
 ## length of dash action in seconds, averaged
-@export var dash_length: float = 0.3
+@export var dash_length: float = 0.0
 
 ## milliseconds, averaged across parts
 ## 0 means this part doesn't impact the cooldown at all

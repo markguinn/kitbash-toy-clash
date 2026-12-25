@@ -200,7 +200,7 @@ func quantize_position(p: Vector3) -> Vector3:
 	# render location that's cleanly on a texel boundary
 	var normalized_snapped_pos := (normalized_target_pos - normalized_pixel / 2.0).snapped(normalized_pixel)	
 
-	Log.d_info(self, "qp", p, screen_space_target, cam_dist, reprojected_pixel_offset, reprojected_screen_pixel, normalized_pixel, normalized_target_pos, normalized_snapped_pos)
+	#Log.d_info(self, "qp", p, screen_space_target, cam_dist, reprojected_pixel_offset, reprojected_screen_pixel, normalized_pixel, normalized_target_pos, normalized_snapped_pos)
 
 	# after reapplying the camera's rotation we have the final render location
 	return normalized_snapped_pos \
