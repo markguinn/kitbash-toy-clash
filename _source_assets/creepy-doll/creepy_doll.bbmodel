@@ -18,7 +18,7 @@
   },
   "elements": [
     {
-      "name": "head",
+      "name": "head_mesh",
       "color": 9,
       "origin": [0, 35, 0],
       "rotation": [0, 0, 0],
@@ -2371,7 +2371,7 @@
       "uuid": "031c76d9-e11d-6786-0e54-9ff6bb26deec"
     },
     {
-      "name": "arm_r",
+      "name": "arm_r_mesh",
       "color": 4,
       "origin": [-7, 29, 0],
       "rotation": [0, 0, 0],
@@ -2572,7 +2572,7 @@
       "uuid": "2a9c7aa2-d105-137a-c480-8430ec8cc67a"
     },
     {
-      "name": "arm_l",
+      "name": "arm_l_mesh",
       "color": 4,
       "origin": [7, 29, 0],
       "rotation": [0, 0, 0],

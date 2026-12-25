@@ -9,6 +9,8 @@ extends CharacterBody3D
 ## Does the enemy always look in the direction its moving?
 @export var rotate_to_move_direction := true
 
+@export var weight_factor := 10.0
+
 @export var min_animation_speed := 0.8
 @export var max_animation_speed := 1.2
 
@@ -43,12 +45,15 @@ func _ready() -> void:
 
 
 var last_dir: Vector3
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	var dir := Coords.vec2_to_vec3(input_source.get_move_dir())
 	if body and rotate_to_move_direction:
 		body.rotation.y = Coords.vec3_to_angle(dir)
+	var prev_y_vel := velocity.y
 	velocity = dir * body.stats.move_speed
 	last_dir = dir.normalized()
+	if not is_on_floor():
+		velocity.y = prev_y_vel + get_gravity().y * weight_factor * delta
 	move_and_slide()
 
 

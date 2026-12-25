@@ -1,10 +1,7 @@
 class_name Player extends CharacterBody3D
 
-const GRAVITY = 100.0
-
-
 @export var inventory: Inventory = Inventory.new()
-
+@export var weight_factor := 10.0
 
 var cur_dir := Vector3(0.0, 0.0, 1.0)
 var cur_cam := 0
@@ -115,7 +112,7 @@ func _physics_process(delta: float) -> void:
 
 	velocity.y = prev_y_vel
 	if not is_on_floor():
-		velocity.y -= GRAVITY * delta
+		velocity += get_gravity() * weight_factor * delta
 
 	move_and_slide()
 
