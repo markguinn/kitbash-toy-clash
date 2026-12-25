@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://ckpbj55uaoygi"]
+
+[ext_resource type="PackedScene" uid="uid://c5e1xidjh4txk" path="res://enemies/enemy.tscn" id="1_hncw3"]
+[ext_resource type="PackedScene" uid="uid://c23lcoavf84px" path="res://enemies/creepy_doll/art/creepy_doll.gltf" id="2_d413t"]
+[ext_resource type="Script" uid="uid://db0pangcdjqgw" path="res://common/body_parts/body_part_container.gd" id="3_3vvpv"]
+[ext_resource type="Script" uid="uid://do6mjhni753bt" path="res://enemies/default_enemy_input_source.gd" id="3_mpxsu"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_d413t"]
+viewport_path = NodePath("HealthBar/the/health")
+
+[node name="CreepyDollEnemy" unique_id=1807322689 instance=ExtResource("1_hncw3")]
+
+[node name="the" parent="HealthBar" parent_id_path=PackedInt32Array(38360166) index="0" unique_id=216841935]
+texture = SubResource("ViewportTexture_d413t")
+
+[node name="Body" parent="." index="6" unique_id=413582933 instance=ExtResource("2_d413t")]
+script = ExtResource("3_3vvpv")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Body" index="1" unique_id=1401332421]
+
+[node name="InputSource" type="Node" parent="." index="7" unique_id=1396097364]
+script = ExtResource("3_mpxsu")
+metadata/_custom_type_script = "uid://do6mjhni753bt"
+
+[editable path="Body"]

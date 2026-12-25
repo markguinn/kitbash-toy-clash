@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://cval3opchqdx4" path="res://enemies/robot/robot_spawner.tscn" id="12_m3skr"]
 [ext_resource type="PackedScene" uid="uid://bs2y64dw5rmag" path="res://enemies/robot/robot_tank.tscn" id="13_4rkma"]
 [ext_resource type="PackedScene" uid="uid://6kthxvx2vud2" path="res://enemies/robot/basic_robot.tscn" id="13_mphau"]
+[ext_resource type="PackedScene" uid="uid://ckpbj55uaoygi" path="res://enemies/creepy_doll/creepy_doll_enemy.tscn" id="14_mphau"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_iynve"]
 
@@ -44,7 +45,8 @@ script = ExtResource("1_aae72")
 metadata/_custom_type_script = "uid://d0o1anlkqfg33"
 
 [node name="StandardCamera" parent="." unique_id=1236166285 instance=ExtResource("2_m3skr")]
-min_distance = 30.0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -134, 0, -61)
+min_distance = 20.0
 
 [node name="ConfirmContinue" type="ConfirmationDialog" parent="." unique_id=20908460 groups=["confirm_dlg"]]
 unique_name_in_owner = true
@@ -258,3 +260,6 @@ spawn_min_seconds = 5.0
 [node name="Teleporter6" parent="." unique_id=835333692 instance=ExtResource("7_bro1l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1, -90)
 color = Color(3.946722e-06, 0.63469166, 0.09437112, 1)
+
+[node name="CreepyDollEnemy" parent="." unique_id=1807322689 instance=ExtResource("14_mphau")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -127.48279, 0, -53)
