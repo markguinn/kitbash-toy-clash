@@ -119,23 +119,28 @@ func get_available_slots() -> Array[BodyPart.Slot]:
 
 func explode() -> void:
 	for part in parts:
-		var bouncing_part: BouncingPart = bouncing_part_scene.instantiate()
-		var dir := Coords.angle_to_vec3(randf() * PI * 2.0, EXPLODING_PART_HEIGHT)
-		bouncing_part.tree_entered.connect(
-			bouncing_part.apply_impulse.bind(dir * EXPLODING_PART_SPEED),
-			CONNECT_ONE_SHOT
-		)
-
-		var cur_gpos := part.global_position
-		var cur_grot := part.global_rotation
-		part.reparent(bouncing_part, false)
-		part.position = Vector3.ZERO
-		part.rotation = Vector3.ZERO
-		Level.add_to_scene(bouncing_part, cur_gpos)
-		bouncing_part.global_rotation = cur_grot
-		bouncing_part.start_particles()
-
+		explode_part(part)
+	# TODO: is there a safer, more reliable way?
 	await get_tree().create_timer(1.0).timeout
+
+
+func explode_part(part: BodyPart) -> BouncingPart:
+	var bouncing_part: BouncingPart = bouncing_part_scene.instantiate()
+	var dir := Coords.angle_to_vec3(randf() * PI * 2.0, EXPLODING_PART_HEIGHT)
+	bouncing_part.tree_entered.connect(
+		bouncing_part.apply_impulse.bind(dir * EXPLODING_PART_SPEED),
+		CONNECT_ONE_SHOT
+	)
+	var cur_gpos := part.global_position
+	var cur_grot := part.global_rotation
+	part.reparent(bouncing_part, false)
+	part.position = Vector3.ZERO
+	part.rotation = Vector3.ZERO
+	Level.add_to_scene(bouncing_part, cur_gpos)
+	bouncing_part.global_rotation = cur_grot
+	bouncing_part.start_particles()
+	return bouncing_part
+
 
 func _find_body_parts(node: Node) -> void:
 	for n in node.get_children():
@@ -151,7 +156,7 @@ func _update_leading_part() -> void:
 	if not leading_part:
 		leading_part = _find_body_part(BodyPart.Slot.head)
 	Log.debug(self, host.name, "torso part", leading_part)
-	
+
 
 func _find_body_part(slot: BodyPart.Slot) -> BodyPart:
 	var idx := parts.find_custom(func (p: BodyPart): return p.can_occupy_slots.find(slot) >= 0)
@@ -182,7 +187,9 @@ func _calc_height() -> float:
 	return 5.0
 
 func _on_parts_changed(old_part: BodyPart, new_part: BodyPart) -> void:
-	Log.debug(self, host.name, "Parts changed. old", old_part.name, "new", new_part.name)
+	var op_name: StringName = old_part.name if old_part else &"none"
+	var np_name: StringName = new_part.name if new_part else &"unknown"
+	Log.debug(self, host.name, "Parts changed. old", op_name, "new", np_name)
 	parts = []
 	_find_body_parts(self)
 	_update_leading_part()

@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://18fy30k87d84" path="res://player/player_input_source.gd" id="5_cbhlw"]
 [ext_resource type="PackedScene" uid="uid://ckpbj55uaoygi" path="res://enemies/creepy_doll/creepy_doll_enemy.tscn" id="8_ee7gq"]
 [ext_resource type="PackedScene" uid="uid://cval3opchqdx4" path="res://enemies/robot/robot_spawner.tscn" id="8_uwsrs"]
+[ext_resource type="PackedScene" uid="uid://c877bgnxyo7ma" path="res://enemies/creepy_doll/creepy_doll_alt.tscn" id="9_ee7gq"]
 [ext_resource type="PackedScene" uid="uid://masq2gdr0im6" path="res://items/door/door.tscn" id="9_i6osc"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_iynve"]
@@ -152,13 +153,13 @@ spawn_min_seconds = 5.0
 
 [node name="RobotSpawner3" parent="." unique_id=1365449149 instance=ExtResource("8_uwsrs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41, 0, -34)
-enemy_types = Array[PackedScene]([ExtResource("8_ee7gq")])
+enemy_types = Array[PackedScene]([ExtResource("9_ee7gq")])
 enemy_type_weight = Array[int]([1])
 
 [node name="RobotSpawner4" parent="." unique_id=538056022 instance=ExtResource("8_uwsrs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 0, 52)
-enemy_types = Array[PackedScene]([ExtResource("8_ee7gq")])
-enemy_type_weight = Array[int]([1])
+enemy_types = Array[PackedScene]([ExtResource("8_ee7gq"), ExtResource("9_ee7gq")])
+enemy_type_weight = Array[int]([1, 1])
 
 [node name="CreepyDollEnemy" parent="." unique_id=1807322689 instance=ExtResource("8_ee7gq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.76619, 0, 13.736572)

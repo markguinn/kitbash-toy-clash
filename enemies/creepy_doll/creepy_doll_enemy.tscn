@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c5e1xidjh4txk" path="res://enemies/enemy.tscn" id="1_hncw3"]
 [ext_resource type="PackedScene" uid="uid://c23lcoavf84px" path="res://enemies/creepy_doll/art/creepy_doll.gltf" id="2_d413t"]
+[ext_resource type="Script" uid="uid://yfac3cqki3xy" path="res://enemies/creepy_doll/creepy_doll_enemy.gd" id="2_l207p"]
 [ext_resource type="Script" uid="uid://db0pangcdjqgw" path="res://common/body_parts/body_part_container.gd" id="3_3vvpv"]
 [ext_resource type="Script" uid="uid://do6mjhni753bt" path="res://enemies/default_enemy_input_source.gd" id="3_mpxsu"]
 [ext_resource type="Script" uid="uid://0ksdxe4wfcij" path="res://common/body_parts/body_part.gd" id="4_18a3h"]
@@ -381,10 +382,10 @@ tracks/6/path = NodePath("root/legs:rotation")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.39999998),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0)]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
@@ -393,10 +394,10 @@ tracks/7/path = NodePath("root/legs:position")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.39999998),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_yww6a"]
@@ -423,6 +424,7 @@ metadata/_custom_type_script = "uid://dwctbgtrj80mq"
 
 [node name="CreepyDollEnemy" unique_id=1807322689 instance=ExtResource("1_hncw3")]
 input_ray_pickable = false
+script = ExtResource("2_l207p")
 
 [node name="InputSource" type="Node" parent="." index="0" unique_id=1396097364]
 script = ExtResource("3_mpxsu")
@@ -461,23 +463,34 @@ autoplay = &"walk"
 [node name="torso" parent="Body/root" parent_id_path=PackedInt32Array(413582933, 1754599003) index="0" unique_id=1240891673]
 transform = Transform3D(0.9964935, 0.083671674, 0, -0.08367168, 0.9964934, 0, 0, 0, 1, 0, 1, 0)
 script = ExtResource("4_18a3h")
+has_slots = Array[int]([0, 2, 3])
+can_occupy_slots = Array[int]([1])
 stats = SubResource("Resource_l207p")
+active_slot = 1
 
 [node name="head" parent="Body/root/torso" index="0" unique_id=1782445263]
 transform = Transform3D(0.98570347, -0.16849144, 0, 0.16849145, 0.98570335, 0, 0, 0, 0.99999994, 0, 1.125, 0)
 script = ExtResource("4_18a3h")
+can_occupy_slots = Array[int]([0])
 
 [node name="arm_l" parent="Body/root/torso" index="1" unique_id=298641016]
 transform = Transform3D(0.30645767, 0.0028247177, -0.9518804, -0.9518842, 0.0009094481, -0.30645645, 3.2945536e-08, 0.99999523, 0.0029675136, 0.5, 0.8125, 5.9604645e-08)
 script = ExtResource("4_18a3h")
+can_occupy_slots = Array[int]([2])
+active_slot = 2
 
 [node name="arm_r" parent="Body/root/torso" index="2" unique_id=42517083]
 transform = Transform3D(0.34497994, -0.1273167, 0.92993516, 0.93861, 0.04679434, -0.34179157, 7.0780516e-08, 0.99075735, 0.1356439, -0.5, 0.8125, 0)
 script = ExtResource("4_18a3h")
+can_occupy_slots = Array[int]([3])
+active_slot = 3
 
 [node name="legs" parent="Body/root" parent_id_path=PackedInt32Array(413582933, 1754599003) index="1" unique_id=985430052]
 script = ExtResource("4_18a3h")
+has_slots = Array[int]([0])
+can_occupy_slots = Array[int]([4])
 stats = SubResource("Resource_yww6a")
+active_slot = 4
 
 [node name="leg_r" parent="Body/root/legs" index="0" unique_id=1016164109]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -0.25, 0.93750006, 0)

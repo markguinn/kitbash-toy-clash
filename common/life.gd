@@ -51,6 +51,11 @@ func _ready() -> void:
 		label_seconds_remaining = -1.0
 
 
+func reset() -> void:
+	hp = max_hp
+	_update_label.call_deferred()
+
+
 func add_health(incoming_healing: float) -> float:
 	var healing := incoming_healing
 	hp += healing
