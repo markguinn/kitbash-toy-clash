@@ -13,7 +13,7 @@ size = Vector3(8, 10, 8)
 [sub_resource type="BoxShape3D" id="BoxShape3D_tm7aj"]
 size = Vector3(8.2, 10, 8.2)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_6kx27"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_itf83"]
 viewport_path = NodePath("HealthBar/the/health")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6kx27"]
@@ -232,9 +232,8 @@ _data = {
 }
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_itf83"]
-transparency = 2
-alpha_scissor_threshold = 0.1
-alpha_antialiasing_mode = 0
+render_priority = 1
+transparency = 1
 shading_mode = 0
 diffuse_mode = 3
 specular_mode = 2
@@ -260,6 +259,9 @@ _data = [Vector2(0, 0.2), 0.0, 0.8000001, 0, 1, Vector2(1, 1), 0.8000001, 0.0, 1
 point_count = 2
 metadata/_snap_enabled = true
 
+[sub_resource type="Gradient" id="Gradient_rak4g"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
 [node name="RobotSpawner" unique_id=1330096657 instance=ExtResource("1_f0pr2")]
 enemy_types = Array[PackedScene]([ExtResource("2_a612p"), ExtResource("3_itf83")])
 enemy_type_weight = Array[int]([20, 1])
@@ -282,7 +284,7 @@ transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 13.680382, 0)
 [node name="the" parent="HealthBar" index="0" unique_id=1753161793]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5135441, 0)
 render_priority = 2
-texture = SubResource("ViewportTexture_6kx27")
+texture = SubResource("ViewportTexture_itf83")
 
 [node name="HealthLabel" parent="." index="4" unique_id=506479108]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.361246, 0)
@@ -347,6 +349,7 @@ angle_max = 15.0
 scale_amount_min = 2.0
 scale_amount_max = 4.0
 scale_amount_curve = SubResource("Curve_i2kbu")
+color_ramp = SubResource("Gradient_rak4g")
 anim_speed_min = 1.0
 anim_speed_max = 1.0
 

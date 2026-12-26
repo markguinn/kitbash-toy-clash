@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://cqnhh2fvushtx"]
+
+[ext_resource type="PackedScene" uid="uid://ckpbj55uaoygi" path="res://enemies/creepy_doll/creepy_doll_enemy.tscn" id="1_3v0r8"]
+[ext_resource type="Material" uid="uid://ckq3fywce3j3e" path="res://enemies/creepy_doll/alt_doll_texture2.tres" id="2_1lven"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_3v0r8"]
+viewport_path = NodePath("HealthBar/the/health")
+
+[node name="CreepyDollEnemy" unique_id=1807322689 instance=ExtResource("1_3v0r8")]
+
+[node name="the" parent="HealthBar" parent_id_path=PackedInt32Array(38360166) index="0" unique_id=216841935]
+texture = SubResource("ViewportTexture_3v0r8")
+
+[node name="head_mesh" parent="Body/root/torso/head" parent_id_path=PackedInt32Array(413582933, 1782445263) index="0" unique_id=1257054831]
+surface_material_override/0 = ExtResource("2_1lven")
+
+[node name="hair" parent="Body/root/torso/head" parent_id_path=PackedInt32Array(413582933, 1782445263) index="1" unique_id=545313356]
+surface_material_override/0 = ExtResource("2_1lven")
+
+[node name="arm_l" parent="Body/root/torso" parent_id_path=PackedInt32Array(413582933, 1240891673) index="1" unique_id=298641016]
+transform = Transform3D(0.3064576, 0.0028247172, -0.9518804, -0.951884, 0.00090944796, -0.30645645, 3.294553e-08, 0.99999505, 0.0029675136, 0.5, 0.8125, 5.9604645e-08)
+
+[node name="arm_l_mesh" parent="Body/root/torso/arm_l" index="0" unique_id=106113689]
+surface_material_override/0 = ExtResource("2_1lven")
+
+[node name="hand_l" parent="Body/root/torso/arm_l" index="1" unique_id=2016953015]
+surface_material_override/0 = ExtResource("2_1lven")
+
+[node name="arm_r" parent="Body/root/torso" parent_id_path=PackedInt32Array(413582933, 1240891673) index="2" unique_id=42517083]
+transform = Transform3D(0.34497988, -0.12731668, 0.9299349, 0.93860984, 0.046794333, -0.3417915, 7.07805e-08, 0.99075717, 0.13564387, -0.5, 0.8125, 0)
+
+[node name="arm_r_mesh" parent="Body/root/torso/arm_r" index="0" unique_id=2112668178]
+surface_material_override/0 = ExtResource("2_1lven")
+
+[node name="hand_r" parent="Body/root/torso/arm_r" index="1" unique_id=807878400]
+surface_material_override/0 = ExtResource("2_1lven")
+
+[node name="dress" parent="Body/root/torso" parent_id_path=PackedInt32Array(413582933, 1240891673) index="3" unique_id=1793257841]
+surface_material_override/0 = ExtResource("2_1lven")
+
+[node name="leg_r" parent="Body/root/legs" parent_id_path=PackedInt32Array(413582933, 985430052) index="0" unique_id=1016164109]
+surface_material_override/0 = ExtResource("2_1lven")
+
+[node name="leg_l" parent="Body/root/legs" parent_id_path=PackedInt32Array(413582933, 985430052) index="1" unique_id=142541914]
+surface_material_override/0 = ExtResource("2_1lven")
+
+[node name="diaper" parent="Body/root/legs" parent_id_path=PackedInt32Array(413582933, 985430052) index="2" unique_id=1786741227]
+surface_material_override/0 = ExtResource("2_1lven")
+
+[editable path="Body"]
