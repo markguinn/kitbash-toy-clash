@@ -31,6 +31,7 @@ signal retarget(target_gpos: Vector3)
 @export_group("Optional Overrides")
 @export var host: Node3D
 @export var host_body: BodyPartContainer
+@export var nav_agent: NavigationAgent3D
 
 var target_node: Node3D
 var target_gpos: Vector3
@@ -46,6 +47,9 @@ func _ready() -> void:
 			host_body = host.body
 		if not host_body:
 			host_body = host.get_node_or_null("Body")
+	if host and not nav_agent:
+		nav_agent = host.get_node_or_null("NavigationAgent3D")
+		Log.debug(self, "found nav agent", nav_agent)
 	_start_attack_timer.call_deferred()
 	_start_retarget_timer.call_deferred()
 	_start_dash_timer.call_deferred()
@@ -54,6 +58,8 @@ func _ready() -> void:
 func _retarget() -> void:
 	target_node = _find_nearest_player()
 	if target_node:
+		if nav_agent:
+			nav_agent.target_position = target_node.global_position
 		target_gpos = target_node.global_position
 		target_dir = host.global_position.direction_to(target_gpos)
 	else:
@@ -74,7 +80,10 @@ func _find_nearest_player() -> Node3D:
 	return closest
 
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	if nav_agent and !nav_agent.is_navigation_finished():
+		target_gpos = nav_agent.get_next_path_position()
+		target_dir = host.global_position.direction_to(target_gpos)
 	if not cur_dir.is_equal_approx(target_dir):
 		var adjusted_target_dir = target_dir
 		if not cur_dir.normalized().is_equal_approx(target_dir):

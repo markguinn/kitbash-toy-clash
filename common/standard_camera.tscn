@@ -72,7 +72,7 @@ audio_listener_enable_3d = true
 oversampling = false
 size = Vector2i(480, 360)
 
-[node name="Camera3D" type="Camera3D" parent="SubViewport" unique_id=1535523740 groups=["camera_options"]]
+[node name="Camera3D" type="Camera3D" parent="SubViewport" unique_id=1535523740]
 transform = Transform3D(1, 0, 0, 0, 0.17364821, 0.98480767, 0, -0.98480767, 0.17364821, 0, 25, 27)
 environment = SubResource("Environment_01681")
 projection = 1

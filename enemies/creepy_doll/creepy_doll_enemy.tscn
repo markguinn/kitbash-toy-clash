@@ -426,25 +426,27 @@ metadata/_custom_type_script = "uid://dwctbgtrj80mq"
 input_ray_pickable = false
 script = ExtResource("2_l207p")
 
-[node name="InputSource" type="Node" parent="." index="0" unique_id=1396097364]
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." index="0" unique_id=1039514707]
+
+[node name="InputSource" type="Node" parent="." index="1" unique_id=1396097364]
 script = ExtResource("3_mpxsu")
 retarget_max_seconds = 0.4
 dash_min_seconds = 4.0
 dash_max_seconds = 10.0
 metadata/_custom_type_script = "uid://do6mjhni753bt"
 
-[node name="CollisionShape3D" parent="." index="1" unique_id=723521642]
+[node name="CollisionShape3D" parent="." index="2" unique_id=723521642]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("CapsuleShape3D_yww6a")
 
-[node name="HurtBox" parent="." index="2" unique_id=813712142]
+[node name="HurtBox" parent="." index="3" unique_id=813712142]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
 
 [node name="CollisionShape3D" parent="HurtBox" index="0" unique_id=911874032]
 shape = SubResource("CapsuleShape3D_l207p")
 debug_color = Color(0.24282476, 0.63215715, 0.17597273, 0.41960785)
 
-[node name="HitBox" parent="." index="3" unique_id=1735173916]
+[node name="HitBox" parent="." index="4" unique_id=1735173916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 
 [node name="CollisionShape3D" parent="HitBox" index="0" unique_id=285443484]
@@ -453,7 +455,7 @@ shape = SubResource("CapsuleShape3D_r1pi7")
 [node name="the" parent="HealthBar" parent_id_path=PackedInt32Array(38360166) index="0" unique_id=216841935]
 texture = SubResource("ViewportTexture_yww6a")
 
-[node name="Body" parent="." index="7" unique_id=413582933 instance=ExtResource("2_d413t")]
+[node name="Body" parent="." index="8" unique_id=413582933 instance=ExtResource("2_d413t")]
 script = ExtResource("3_3vvpv")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Body" index="0" unique_id=1401332421]

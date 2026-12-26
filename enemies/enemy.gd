@@ -79,7 +79,7 @@ func _on_dash() -> void:
 		is_dashing = false
 		body.dash_end.emit(last_dir)
 		if body.animation_player and body.animation_player.has_animation(&"walk"):
-			body.animation_player.play(&"walk", 0.2)
+			body.animation_player.play(&"walk", 0.4)
 
 
 # TODO: do something fun - animation, sounds, etc
